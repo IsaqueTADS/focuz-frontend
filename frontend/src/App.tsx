@@ -8,8 +8,8 @@ import PaginaSignup from "./pages/signup/pagina-signup";
 
 function App() {
   return (
-    <UsuariosProvider>
-      <ThemeProvider>
+    <ThemeProvider>
+      <UsuariosProvider>
         <BrowserRouter>
           <Routes>
             <Route path="/auth">
@@ -19,8 +19,8 @@ function App() {
             <Route path="/" element={<PaginaPrincipal />} />
           </Routes>
         </BrowserRouter>
-      </ThemeProvider>
-    </UsuariosProvider>
+      </UsuariosProvider>
+    </ThemeProvider>
   );
 }
 export default App;
