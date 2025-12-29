@@ -1,5 +1,5 @@
-import { GalleryVerticalEnd } from "lucide-react";
 
+import { LogoFocuz } from "@/components/logo-focuz";
 import { ModeToggle } from "@/components/mode-toggle";
 import { SignupForm } from "@/components/signup-form";
 import ImagemSignup from "@/svgs/imagem-signup";
@@ -10,13 +10,7 @@ export default function PaginaSignup() {
       <div className="md:p-10 flex flex-col gap-4 p-6">
         <div className="md:justify-between flex justify-center gap-2">
           <ModeToggle />
-
-          <a href="#" className="flex items-center gap-2 font-medium">
-            <div className="bg-primary text-primary-foreground size-6 flex items-center justify-center rounded-md">
-              <GalleryVerticalEnd className="size-4" />
-            </div>
-            Acme Inc.
-          </a>
+          <LogoFocuz />
         </div>
         <div className="flex items-center justify-center flex-1">
           <div className="w-full max-w-xs">
