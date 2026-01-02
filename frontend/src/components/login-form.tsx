@@ -11,6 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useUsuario } from "@/contexts/usuario-context";
 import Error from "@/helpers/error";
+import useForm from "@/hooks/use-form";
 import { cn } from "@/lib/utils";
 
 import { BotaoLoading } from "./botao-loading";
@@ -19,16 +20,16 @@ export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
-  const [email, setEmail] = React.useState("");
-  const [senha, setSenha] = React.useState("");
+  const email = useForm("email");
+  const senha = useForm("obrigatorio");
 
   const { usuarioLogin, error, data, loading } = useUsuario();
 
   console.log(data);
 
   function handleClick() {
-    if (email.length > 0 && senha.length > 0) {
-      usuarioLogin({ email, senha });
+    if (email.validate() && senha.validate()) {
+      usuarioLogin({ email: email.value, senha: senha.value });
     }
   }
 
@@ -51,10 +52,13 @@ export function LoginForm({
             id="email"
             type="email"
             placeholder="seu@exemplo.com"
-            value={email}
-            onChange={({ currentTarget }) => setEmail(currentTarget.value)}
-            required
+            value={email.value}
+            onChange={({ currentTarget }) =>
+              email.setValue(currentTarget.value)
+            }
+            onBlur={email.onBlur}
           />
+          <Error>{email.error}</Error>
         </Field>
         <Field>
           <div className="flex items-center">
@@ -63,10 +67,13 @@ export function LoginForm({
           <Input
             id="password"
             type="password"
-            value={senha}
-            onChange={({ currentTarget }) => setSenha(currentTarget.value)}
-            required
+            value={senha.value}
+            onChange={({ currentTarget }) =>
+              senha.setValue(currentTarget.value)
+            }
+            onBlur={senha.onBlur}
           />
+          <Error>{senha.error}</Error>
         </Field>
         <Field>
           {loading ? (
