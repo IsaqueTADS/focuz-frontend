@@ -1,3 +1,5 @@
+import { Outlet } from "react-router-dom";
+
 import { AppSidebar } from "@/components/app-sidebar";
 import { ChartAreaInteractive } from "@/components/chart-area-interactive";
 import { DataTable } from "@/components/data-table";
@@ -6,6 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 import data from "../../../data.json";
+import PaginaFooter from "./pagina-footer";
 
 export default function PaginaPrincipal() {
   return (
@@ -30,6 +33,10 @@ export default function PaginaPrincipal() {
               <DataTable data={data} />
             </div>
           </div>
+
+          <Outlet />
+
+          <PaginaFooter />
         </div>
       </SidebarInset>
     </SidebarProvider>

@@ -22,6 +22,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { useUsuario } from "@/contexts/usuario-context";
 
 export function NavUser({
   user,
@@ -33,6 +34,7 @@ export function NavUser({
   };
 }) {
   const { isMobile } = useSidebar();
+  const { usuarioLogout } = useUsuario();
 
   return (
     <SidebarMenu>
@@ -92,7 +94,7 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={usuarioLogout}>
               <IconLogout />
               Sair
             </DropdownMenuItem>

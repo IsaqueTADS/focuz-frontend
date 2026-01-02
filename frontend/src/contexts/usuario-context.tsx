@@ -8,7 +8,7 @@ import { api } from "@/services/api";
 interface IUsuarioContexto {
   data: Usuario | null;
   error: string | null;
-  loading: boolean 
+  loading: boolean;
   login: boolean | null;
   usuarioLogin({
     email,
@@ -17,6 +17,7 @@ interface IUsuarioContexto {
     email: string;
     senha: string;
   }): Promise<void>;
+  usuarioLogout(): void;
 }
 
 const usuarioContexto = React.createContext<IUsuarioContexto | null>(null);
@@ -32,14 +33,16 @@ export function useUsuario() {
 export function UsuariosProvider({ children }: React.PropsWithChildren) {
   const [data, setData] = React.useState<Usuario | null>(null);
   const [error, setError] = React.useState<string | null>(null);
-  const [loading, setLoading] = React.useState<boolean >(false);
+  const [loading, setLoading] = React.useState<boolean>(false);
   const [login, setLogin] = React.useState<boolean | null>(null);
 
+  const navigate = useNavigate();
 
-  async function buscarUsuarios() {
+  async function buscarUsuario() {
     const response = await api.get<Usuario>("/usuarios/me");
     console.log(data);
     setData(response.data);
+    setLogin(true);
   }
 
   async function usuarioLogin({
@@ -56,7 +59,8 @@ export function UsuariosProvider({ children }: React.PropsWithChildren) {
         senha,
       });
       window.localStorage.setItem("token", response.data.token);
-      buscarUsuarios();
+      navigate("/");
+      buscarUsuario();
       setLogin(true);
     } catch (err) {
       setLogin(false);
@@ -68,13 +72,38 @@ export function UsuariosProvider({ children }: React.PropsWithChildren) {
     }
   }
 
+  function usuarioLogout() {
+    setData(null);
+    setLogin(false);
+    setError(null);
+    setLoading(false);
+    window.localStorage.removeItem("token");
+  }
+
   React.useEffect(() => {
-    console.log("oi");
+    async function autoLogin() {
+      const token = window.localStorage.getItem("token");
+
+      if (token) {
+        try {
+          await api.get("/usuarios/me");
+          await buscarUsuario();
+        } catch {
+          usuarioLogout();
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        setLogin(false);
+      }
+    }
+
+    autoLogin();
   }, []);
 
   return (
     <usuarioContexto.Provider
-      value={{ usuarioLogin, data, error, loading, login }}
+      value={{ usuarioLogin, data, error, loading, login, usuarioLogout }}
     >
       {children}
     </usuarioContexto.Provider>

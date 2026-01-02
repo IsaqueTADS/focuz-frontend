@@ -29,7 +29,9 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { useUsuario } from "@/contexts/usuario-context";
 
+import { BotaoLoginCadastro } from "./botao-login-cadastro";
 import { LogoFocuz } from "./logo-focuz";
 
 const data = {
@@ -150,6 +152,7 @@ const data = {
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { login } = useUsuario();
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
@@ -170,7 +173,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        {login ? <NavUser user={data.user} /> : <BotaoLoginCadastro />}
       </SidebarFooter>
     </Sidebar>
   );

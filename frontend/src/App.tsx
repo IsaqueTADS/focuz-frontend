@@ -9,17 +9,20 @@ import PaginaSignup from "./pages/signup/pagina-signup";
 function App() {
   return (
     <ThemeProvider>
-      <UsuariosProvider>
-        <BrowserRouter>
+      <BrowserRouter>
+        <UsuariosProvider>
           <Routes>
             <Route path="/auth">
               <Route path="login" element={<PaginaLogin />} />
               <Route path="signup" element={<PaginaSignup />} />
             </Route>
-            <Route path="/" element={<PaginaPrincipal />} />
+            <Route path="/" element={<PaginaPrincipal />}>
+            
+            
+            </Route>
           </Routes>
-        </BrowserRouter>
-      </UsuariosProvider>
+        </UsuariosProvider>
+      </BrowserRouter>
     </ThemeProvider>
   );
 }

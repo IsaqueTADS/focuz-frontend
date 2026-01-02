@@ -13,6 +13,8 @@ import { useUsuario } from "@/contexts/usuario-context";
 import Error from "@/helpers/error";
 import { cn } from "@/lib/utils";
 
+import { BotaoLoading } from "./botao-loading";
+
 export function LoginForm({
   className,
   ...props
@@ -20,7 +22,7 @@ export function LoginForm({
   const [email, setEmail] = React.useState("");
   const [senha, setSenha] = React.useState("");
 
-  const { usuarioLogin, error, data } = useUsuario();
+  const { usuarioLogin, error, data, loading } = useUsuario();
 
   console.log(data);
 
@@ -67,9 +69,13 @@ export function LoginForm({
           />
         </Field>
         <Field>
-          <Button type="submit" onClick={handleClick}>
-            Entrar
-          </Button>
+          {loading ? (
+            <BotaoLoading />
+          ) : (
+            <Button type="submit" onClick={handleClick}>
+              Entrar
+            </Button>
+          )}
         </Field>
         <FieldDescription>
           <Error> {error} </Error>
