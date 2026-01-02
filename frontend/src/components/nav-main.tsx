@@ -1,7 +1,6 @@
-import { type Icon, IconCirclePlusFilled, IconMail } from "@tabler/icons-react";
-import { Link, NavLink } from "react-router-dom";
+import { type Icon, IconCirclePlusFilled } from "@tabler/icons-react";
+import { NavLink } from "react-router-dom";
 
-import { Button } from "@/components/ui/button";
 import {
   SidebarGroup,
   SidebarGroupContent,

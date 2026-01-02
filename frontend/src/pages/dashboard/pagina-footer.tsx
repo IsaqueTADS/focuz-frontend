@@ -1,6 +1,6 @@
 const PaginaFooter = () => {
   return (
-    <footer className="border-border/50 bg-background/50 rounded-b-2xl border-t px-6 py-9 backdrop-blur-sm">
+    <footer className="border-border/50 bg-background/50 rounded-b-2xl border-t px-6 py-9 backdrop-blur-sm mt-auto">
       <div className="flex flex-col items-center justify-center space-y-2">
         <p className="text-muted-foreground text-sm">
           © 2025 Focuz. Todos os direitos reservados.
