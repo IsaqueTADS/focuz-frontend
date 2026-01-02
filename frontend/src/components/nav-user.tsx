@@ -24,17 +24,11 @@ import {
 } from "@/components/ui/sidebar";
 import { useUsuario } from "@/contexts/usuario-context";
 
-export function NavUser({
-  user,
-}: {
-  user: {
-    name: string;
-    email: string;
-    avatar: string;
-  };
-}) {
+export function NavUser() {
   const { isMobile } = useSidebar();
   const { usuarioLogout } = useUsuario();
+
+  const { data } = useUsuario();
 
   return (
     <SidebarMenu>
@@ -45,14 +39,14 @@ export function NavUser({
               size="lg"
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
-              <Avatar className="grayscale w-8 h-8 rounded-lg">
-                <AvatarImage src={user.avatar} alt={user.name} />
+              <Avatar className=" w-8 h-8 rounded-lg">
+                <AvatarImage src={data?.foto_url} alt={data?.nome} />
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-sm leading-tight text-left">
-                <span className="font-medium truncate">{user.name}</span>
+                <span className="font-medium truncate">{data?.nome}</span>
                 <span className="text-muted-foreground text-xs truncate">
-                  {user.email}
+                  {data?.email}
                 </span>
               </div>
               <IconDotsVertical className="size-4 ml-auto" />
@@ -67,13 +61,13 @@ export function NavUser({
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="w-8 h-8 rounded-lg">
-                  <AvatarImage src={user.avatar} alt={user.name} />
+                  <AvatarImage src={data?.foto_url} alt={data?.nome} />
                   <AvatarFallback className="rounded-lg">CN</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-sm leading-tight text-left">
-                  <span className="font-medium truncate">{user.name}</span>
+                  <span className="font-medium truncate">{data?.nome}</span>
                   <span className="text-muted-foreground text-xs truncate">
-                    {user.email}
+                    {data?.email}
                   </span>
                 </div>
               </div>

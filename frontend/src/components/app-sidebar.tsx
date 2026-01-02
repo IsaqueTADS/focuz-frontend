@@ -42,28 +42,28 @@ const data = {
   },
   navMain: [
     {
-      title: "Dashboard",
-      url: "#",
+      title: "Home",
+      url: "/",
       icon: IconDashboard,
     },
     {
       title: "Lifecycle",
-      url: "#",
+      url: "/a",
       icon: IconListDetails,
     },
     {
       title: "Analytics",
-      url: "#",
+      url: "/ff",
       icon: IconChartBar,
     },
     {
       title: "Projects",
-      url: "#",
+      url: "/gg",
       icon: IconFolder,
     },
     {
       title: "Team",
-      url: "#",
+      url: "/team",
       icon: IconUsers,
     },
   ],
@@ -169,11 +169,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        <NavDocuments items={data.documents} />
+        {/* <NavDocuments items={data.documents} /> */}
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
-        {login ? <NavUser user={data.user} /> : <BotaoLoginCadastro />}
+        {login ? <NavUser /> : <BotaoLoginCadastro />}
       </SidebarFooter>
     </Sidebar>
   );
