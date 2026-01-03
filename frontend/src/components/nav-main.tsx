@@ -34,9 +34,9 @@ export function NavMain({
         </SidebarMenu>
         <SidebarMenu>
           {items.map((item) => (
-            <NavLink to={item.url}>
+            <NavLink to={item.url} key={item.title}>
               {({ isActive }) => (
-                <SidebarMenuItem key={item.title}>
+                <SidebarMenuItem>
                   <SidebarMenuButton
                     tooltip={item.title}
                     className={isActive ? "text-primary" : ""}
