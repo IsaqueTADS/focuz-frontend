@@ -15,6 +15,7 @@ import useForm from "@/hooks/use-form";
 import { cn } from "@/lib/utils";
 
 import { BotaoLoading } from "./botao-loading";
+import { InputMostrarSenha } from "./input-mostrar-senha";
 
 export function LoginForm({
   className,
@@ -61,12 +62,9 @@ export function LoginForm({
           <Error>{email.error}</Error>
         </Field>
         <Field>
-          <div className="flex items-center">
-            <FieldLabel htmlFor="password">Senha</FieldLabel>
-          </div>
-          <Input
+          <InputMostrarSenha
+            label="Senha"
             id="password"
-            type="password"
             value={senha.value}
             onChange={({ currentTarget }) =>
               senha.setValue(currentTarget.value)
