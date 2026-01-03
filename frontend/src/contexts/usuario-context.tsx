@@ -40,7 +40,6 @@ export function UsuariosProvider({ children }: React.PropsWithChildren) {
 
   async function buscarUsuario() {
     const response = await api.get<Usuario>("/usuarios/me");
-    console.log(data);
     setData(response.data);
     setLogin(true);
   }
@@ -81,15 +80,23 @@ export function UsuariosProvider({ children }: React.PropsWithChildren) {
   }
 
   React.useEffect(() => {
+    const controller = new AbortController();
     async function autoLogin() {
       const token = window.localStorage.getItem("token");
 
       if (token) {
         try {
-          await api.get("/usuarios/me");
+          await api.get("/usuarios/me", { signal: controller.signal });
           await buscarUsuario();
-        } catch {
-          usuarioLogout();
+        } catch (err) {
+          console.log(err);
+          if (err instanceof AxiosError) {
+            if (err.code !== "ERR_CANCELED") {
+              usuarioLogout();
+            }
+          } else {
+            usuarioLogout();
+          }
         } finally {
           setLoading(false);
         }
@@ -99,6 +106,10 @@ export function UsuariosProvider({ children }: React.PropsWithChildren) {
     }
 
     autoLogin();
+
+    return () => {
+      controller.abort();
+    };
   }, []);
 
   return (

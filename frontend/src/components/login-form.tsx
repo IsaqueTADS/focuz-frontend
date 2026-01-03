@@ -24,9 +24,7 @@ export function LoginForm({
   const email = useForm("email");
   const senha = useForm("obrigatorio");
 
-  const { usuarioLogin, error, data, loading } = useUsuario();
-
-  console.log(data);
+  const { usuarioLogin, error, loading } = useUsuario();
 
   function handleClick() {
     if (email.validate() && senha.validate()) {
