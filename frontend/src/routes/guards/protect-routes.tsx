@@ -5,8 +5,7 @@ import Loading from "@/helpers/loading";
 
 export function ProtectRoute({ children }: React.PropsWithChildren) {
   const { login } = useUsuario();
-
-  if (login) return children;
-  if (!login) return <Navigate to={"/auth/login"} />;
+  if (login === true) return children;
+  if (login === false) return <Navigate to={"/auth/login"} />;
   else <Loading />;
 }

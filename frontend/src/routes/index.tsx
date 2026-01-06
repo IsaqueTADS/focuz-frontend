@@ -6,6 +6,8 @@ import { PaginaPrincipal } from "@/pages/home/pagina-principal";
 import { Login } from "@/pages/login/login";
 import PaginaLogin from "@/pages/login/pagina-login";
 import PaginaSignup from "@/pages/login/pagina-signup";
+import { EventosUsuarios } from "@/pages/usuarios/eventos-usuario";
+import { PerfilUsuario } from "@/pages/usuarios/perfil-usuario";
 import { Usuarios } from "@/pages/usuarios/usuarios";
 
 import { ProtectRoute } from "./guards/protect-routes";
@@ -20,9 +22,17 @@ export function AppRoutes() {
       <Route path="/" element={<PaginaDashboard />}>
         <Route path="" element={<PaginaPrincipal />} />
         <Route path="/*" element={<PaginaNotFound />} />
-      </Route>
-      <Route path="/perfil" element={<ProtectRoute> <Usuarios /> </ProtectRoute>}>
-        <Route path="" />
+        <Route
+          path="/perfil"
+          element={
+            <ProtectRoute>
+              <Usuarios />
+            </ProtectRoute>
+          }
+        >
+          <Route path="" element={<PerfilUsuario />} />
+          <Route path="/perfil/eventos" element={<EventosUsuarios />} />
+        </Route>
       </Route>
     </Routes>
   );
