@@ -89,7 +89,6 @@ export function UsuarioProvider({ children }: React.PropsWithChildren) {
           await api.get("/usuarios/me", { signal: controller.signal });
           await buscarUsuario();
         } catch (err) {
-          console.log(err);
           if (err instanceof AxiosError) {
             if (err.code !== "ERR_CANCELED") {
               usuarioLogout();

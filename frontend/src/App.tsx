@@ -1,3 +1,5 @@
+import "./services/interceptors";
+
 import { BrowserRouter } from "react-router-dom";
 
 import { ThemeProvider } from "./components/theme-provider";
