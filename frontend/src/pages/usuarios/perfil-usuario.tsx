@@ -8,7 +8,7 @@ export function PerfilUsuario() {
   const { data } = useUsuario();
   return (
     <div className="grid grid-cols-2">
-      <Card className="h-175 w-140">
+      <Card className="h-175 w-120">
         <CardHeader className="justify-center text-center">
           <Avatar className="flex items-center justify-center">
             <AvatarImage

@@ -41,25 +41,11 @@ const data = {
       icon: IconDashboard,
     },
     {
-      title: "Lifecycle",
+      title: "Eventos",
       url: "/a",
       icon: IconListDetails,
     },
-    {
-      title: "Analytics",
-      url: "/ff",
-      icon: IconChartBar,
-    },
-    {
-      title: "Projects",
-      url: "/gg",
-      icon: IconFolder,
-    },
-    {
-      title: "Team",
-      url: "/team",
-      icon: IconUsers,
-    },
+    
   ],
   navClouds: [
     {
