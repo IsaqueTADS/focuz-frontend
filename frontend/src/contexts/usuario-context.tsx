@@ -30,7 +30,7 @@ export function useUsuario() {
   return contexto;
 }
 
-export function UsuariosProvider({ children }: React.PropsWithChildren) {
+export function UsuarioProvider({ children }: React.PropsWithChildren) {
   const [data, setData] = React.useState<Usuario | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState<boolean>(false);
