@@ -1,18 +1,15 @@
 import {
   IconCamera,
-  IconChartBar,
   IconDashboard,
   IconDatabase,
   IconFileAi,
   IconFileDescription,
   IconFileWord,
-  IconFolder,
   IconHelp,
   IconListDetails,
   IconReport,
   IconSearch,
   IconSettings,
-  IconUsers,
 } from "@tabler/icons-react";
 import * as React from "react";
 
@@ -42,10 +39,9 @@ const data = {
     },
     {
       title: "Eventos",
-      url: "/a",
+      url: "/eventos",
       icon: IconListDetails,
     },
-    
   ],
   navClouds: [
     {

@@ -2,6 +2,8 @@ import { Route, Routes } from "react-router-dom";
 
 import PaginaNotFound from "@/components/pagina-notfound";
 import PaginaDashboard from "@/pages/dashboard/pagina-dashboard";
+import { Eventos } from "@/pages/eventos/eventos";
+import { FeedEventos } from "@/pages/eventos/feed-eventos";
 import { PaginaPrincipal } from "@/pages/home/pagina-principal";
 import { Login } from "@/pages/login/login";
 import PaginaLogin from "@/pages/login/pagina-login";
@@ -32,6 +34,9 @@ export function AppRoutes() {
         >
           <Route path="" element={<PerfilUsuario />} />
           <Route path="/perfil/eventos" element={<EventosUsuarios />} />
+        </Route>
+        <Route path="/eventos" element={<Eventos />}>
+          <Route path="" element={<FeedEventos />} />
         </Route>
       </Route>
     </Routes>

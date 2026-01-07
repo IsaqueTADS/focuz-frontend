@@ -6,11 +6,12 @@ export async function buscarEventos(
   titulo?: string,
   cidadeId?: string,
   categoriaEventoId?: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  itemsPorPagina?: number
 ) {
   const response = await api.get<Evento[]>(`/eventos/`, {
     params: {
-      total: 8,
+      total: itemsPorPagina || 8,
       pagina,
       pesquisaTitulo: titulo,
       cidadeId,

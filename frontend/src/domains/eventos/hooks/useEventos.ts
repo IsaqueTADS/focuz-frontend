@@ -5,27 +5,37 @@ import type { Evento } from "@/@types/eventos";
 import { buscarEventos } from "../services/eventos";
 
 interface IUseEventos {
-  data: Evento[] 
+  data: Evento[];
   loading: boolean;
   error: string | null;
 }
 
-export function useEventos(
-  pagina: number,
-  titulo?: string,
-  cidadeId?: string,
-  categoriaEventoId?: string
-): IUseEventos {
+export function useEventos({
+  pagina,
+  titulo,
+  cidadeId,
+  categoriaEventoId,
+  itemsPorPagina,
+}: {
+  pagina: number;
+  titulo?: string;
+  cidadeId?: string;
+  categoriaEventoId?: string;
+  itemsPorPagina?: number;
+}): IUseEventos {
   const [data, setData] = React.useState<Evento[]>([]);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     const controller = new AbortController();
+    const delay = titulo ? 500 : 0;
 
-    async function fetchEventos() {
+    const timeoutId = setTimeout(async () => {
       try {
         setLoading(true);
+        setError(null);
+
         const data = await buscarEventos(
           pagina,
           titulo,
@@ -33,20 +43,26 @@ export function useEventos(
           categoriaEventoId,
           controller.signal
         );
-        setData(data);
+
+        setData((prev) => (pagina === 1 ? data : [...prev, ...data]));
+
+       
       } catch (err) {
+
+        console.log(err)
         if (err instanceof Error && err.name !== "CanceledError") {
           setError(err.message);
         }
       } finally {
         setLoading(false);
       }
-    }
+    }, delay);
 
-    fetchEventos();
-
-    return () => controller.abort();
-  }, [pagina, cidadeId, categoriaEventoId, titulo]);
+    return () => {
+      controller.abort();
+      clearTimeout(timeoutId);
+    };
+  }, [pagina, titulo, cidadeId, categoriaEventoId]);
 
   return { loading, data, error };
 }
