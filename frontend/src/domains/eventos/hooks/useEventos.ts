@@ -16,6 +16,7 @@ interface IUseEventosProps {
   cidadeId?: string;
   categoriaEventoId?: string;
   itemsPorPagina?: number;
+  usuarioId?: string;
   statusEvento?: StatusEventos;
 }
 
@@ -26,6 +27,7 @@ export function useEventos({
   categoriaEventoId,
   itemsPorPagina,
   statusEvento,
+  usuarioId,
 }: IUseEventosProps): IUseEventos {
   const [data, setData] = React.useState<Evento[]>([]);
   const [loading, setLoading] = React.useState(false);
@@ -47,7 +49,8 @@ export function useEventos({
           categoriaEventoId,
           controller.signal,
           itemsPorPagina,
-          statusEvento
+          statusEvento,
+          usuarioId
         );
 
         setData((prev) => (pagina === 1 ? data : [...prev, ...data]));
@@ -72,6 +75,7 @@ export function useEventos({
     categoriaEventoId,
     statusEvento,
     itemsPorPagina,
+    usuarioId,
   ]);
 
   return { loading, data, error };

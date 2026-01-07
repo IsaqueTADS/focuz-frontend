@@ -26,12 +26,11 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 import { Feed } from "./feed";
 
-export function FeedEventos() {
+export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
   const [abrirFiltro, setAbriFiltro] = React.useState(false);
   const [pesquisar, setPesquisar] = React.useState("");
   const [pagina, setPagina] = React.useState(1);
-  const [statusEvento, setStatusEvento] =
-    React.useState<StatusEventos>("todos");
+  const [statusEvento, setStatusEvento] = React.useState<StatusEventos>("todos");
 
   const [temMais, setTemMais] = React.useState(true);
   const isMobile = useIsMobile();
@@ -74,6 +73,7 @@ export function FeedEventos() {
     titulo: pesquisar,
     itemsPorPagina,
     statusEvento,
+    usuarioId
   });
 
   React.useEffect(() => {
