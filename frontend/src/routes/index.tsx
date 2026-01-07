@@ -4,7 +4,9 @@ import PaginaNotFound from "@/components/pagina-notfound";
 import PaginaDashboard from "@/pages/dashboard/pagina-dashboard";
 import { Eventos } from "@/pages/eventos/eventos";
 import { FeedEventos } from "@/pages/eventos/feed-eventos";
+import { MapaEventoUnico } from "@/pages/eventos/mapa-evento-unico";
 import { PaginaEvento } from "@/pages/eventos/pagina-evento";
+import { PaginaEventoUnico } from "@/pages/eventos/pagina-evento-unico";
 import { PaginaPrincipal } from "@/pages/home/pagina-principal";
 import { Login } from "@/pages/login/login";
 import PaginaLogin from "@/pages/login/pagina-login";
@@ -18,28 +20,41 @@ import { ProtectRoute } from "./guards/protect-routes";
 export function AppRoutes() {
   return (
     <Routes>
+      {/* Auth */}
       <Route path="/auth" element={<Login />}>
-        <Route path="signup" element={<PaginaSignup />} />
         <Route path="login" element={<PaginaLogin />} />
+        <Route path="signup" element={<PaginaSignup />} />
       </Route>
+
+      {/* App */}
       <Route path="/" element={<PaginaDashboard />}>
-        <Route path="" element={<PaginaPrincipal />} />
-        <Route path="/*" element={<PaginaNotFound />} />
+        <Route index element={<PaginaPrincipal />} />
+
+        {/* Perfil */}
         <Route
-          path="/perfil"
+          path="perfil"
           element={
             <ProtectRoute>
               <Usuarios />
             </ProtectRoute>
           }
         >
-          <Route path="" element={<PerfilUsuario />} />
-          <Route path="/perfil/eventos" element={<EventosUsuarios />} />
+          <Route index element={<PerfilUsuario />} />
+          <Route path="eventos" element={<EventosUsuarios />} />
         </Route>
-        <Route path="/eventos" element={<Eventos />}>
-          <Route path="" element={<FeedEventos />} />
-          <Route path=":eventoId" element={<PaginaEvento />} />
+
+        {/* Eventos */}
+        <Route path="eventos" element={<Eventos />}>
+          <Route index element={<FeedEventos />} />
+
+          <Route path=":eventoId" element={<PaginaEvento />}>
+            <Route index element={<PaginaEventoUnico />} />
+            <Route path="mapa" element={<MapaEventoUnico />} />
+          </Route>
         </Route>
+
+        {/* Not found */}
+        <Route path="*" element={<PaginaNotFound />} />
       </Route>
     </Routes>
   );

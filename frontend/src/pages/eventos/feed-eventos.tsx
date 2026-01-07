@@ -26,7 +26,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 import { Feed } from "./feed";
 
-export function FeedEventos({ tituloPagina }: { tituloPagina: string }) {
+export function FeedEventos() {
   const [abrirFiltro, setAbriFiltro] = React.useState(false);
   const [pesquisar, setPesquisar] = React.useState("");
   const [pagina, setPagina] = React.useState(1);
@@ -84,7 +84,7 @@ export function FeedEventos({ tituloPagina }: { tituloPagina: string }) {
 
   return (
     <div>
-      <h2 className="mb-4 text-xl font-semibold">{tituloPagina}</h2>
+      {/* <h2 className="mb-4 text-xl font-semibold">{tituloPagina}</h2> */}
 
       <div className="flex flex-col gap-4">
         <div className=" flex flex-row justify-between p-2">

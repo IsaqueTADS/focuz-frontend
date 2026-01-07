@@ -115,7 +115,7 @@ export function EventoCard({ evento, size = "md" }: EventoCardProps) {
           <span className={clsx("font-bold", styles.day)}>{dia}</span>
         </div>
 
-        <div className="flex-1 min-w-[0]">
+        <div className="flex-1 min-w-0">
           <h2
             className={clsx("line-clamp-2 font-bold break-words", styles.title)}
           >
