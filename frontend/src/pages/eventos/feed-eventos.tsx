@@ -1,9 +1,18 @@
 import { ListFilterPlus, Search } from "lucide-react";
 import React from "react";
 
+import type { StatusEventos } from "@/@types/eventos";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
 import {
   Sheet,
   SheetContent,
@@ -21,6 +30,9 @@ export function FeedEventos() {
   const [abrirFiltro, setAbriFiltro] = React.useState(false);
   const [pesquisar, setPesquisar] = React.useState("");
   const [pagina, setPagina] = React.useState(1);
+  const [statusEvento, setStatusEvento] =
+    React.useState<StatusEventos>("todos");
+
   const [temMais, setTemMais] = React.useState(true);
   const isMobile = useIsMobile();
 
@@ -61,6 +73,7 @@ export function FeedEventos() {
     pagina: pagina,
     titulo: pesquisar,
     itemsPorPagina,
+    statusEvento,
   });
 
   React.useEffect(() => {
@@ -92,11 +105,23 @@ export function FeedEventos() {
         <Sheet open={abrirFiltro} onOpenChange={setAbriFiltro}>
           <SheetContent>
             <SheetHeader>
-              <SheetTitle>O que você deseja ver?</SheetTitle>
+              <SheetTitle className="text-2xl">Filters</SheetTitle>
+              <Separator />
               <SheetDescription>
-                Os filtros selecionados abaixo serão aplicados à pesquisa e
-                definirão quais eventos serão exibidos. As escolhas permanecem
-                ativas até que a página seja atualizada.
+                <div className="flex flex-col gap-2">
+                  <span>Status Evento</span>
+                  <Select value={statusEvento} onValueChange={setStatusEvento}>
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="todos">Todos</SelectItem>
+                      <SelectItem value="futuro">Futuro</SelectItem>
+                      <SelectItem value="passado">Passado</SelectItem>
+                      <SelectItem value="agora">Agora</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
               </SheetDescription>
             </SheetHeader>
           </SheetContent>

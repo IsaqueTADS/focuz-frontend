@@ -1,4 +1,4 @@
-import type { Evento } from "@/@types/eventos";
+import type { Evento, StatusEventos } from "@/@types/eventos";
 import { api } from "@/services/api";
 
 export async function buscarEventos(
@@ -7,7 +7,8 @@ export async function buscarEventos(
   cidadeId?: string,
   categoriaEventoId?: string,
   signal?: AbortSignal,
-  itemsPorPagina?: number
+  itemsPorPagina?: number,
+  statusEventos?: StatusEventos
 ) {
   const response = await api.get<Evento[]>(`/eventos/`, {
     params: {
@@ -16,6 +17,7 @@ export async function buscarEventos(
       pesquisaTitulo: titulo,
       cidadeId,
       categoriaEventoId,
+      statusEventos,
     },
     signal,
   });

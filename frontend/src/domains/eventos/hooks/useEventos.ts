@@ -1,6 +1,6 @@
 import React from "react";
 
-import type { Evento } from "@/@types/eventos";
+import type { Evento, StatusEventos } from "@/@types/eventos";
 
 import { buscarEventos } from "../services/eventos";
 
@@ -10,19 +10,23 @@ interface IUseEventos {
   error: string | null;
 }
 
+interface IUseEventosProps {
+  pagina: number;
+  titulo?: string;
+  cidadeId?: string;
+  categoriaEventoId?: string;
+  itemsPorPagina?: number;
+  statusEvento?: StatusEventos;
+}
+
 export function useEventos({
   pagina,
   titulo,
   cidadeId,
   categoriaEventoId,
   itemsPorPagina,
-}: {
-  pagina: number;
-  titulo?: string;
-  cidadeId?: string;
-  categoriaEventoId?: string;
-  itemsPorPagina?: number;
-}): IUseEventos {
+  statusEvento,
+}: IUseEventosProps): IUseEventos {
   const [data, setData] = React.useState<Evento[]>([]);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -41,15 +45,14 @@ export function useEventos({
           titulo,
           cidadeId,
           categoriaEventoId,
-          controller.signal
+          controller.signal,
+          itemsPorPagina,
+          statusEvento
         );
 
         setData((prev) => (pagina === 1 ? data : [...prev, ...data]));
-
-       
       } catch (err) {
-
-        console.log(err)
+        console.log(err);
         if (err instanceof Error && err.name !== "CanceledError") {
           setError(err.message);
         }
@@ -62,7 +65,14 @@ export function useEventos({
       controller.abort();
       clearTimeout(timeoutId);
     };
-  }, [pagina, titulo, cidadeId, categoriaEventoId]);
+  }, [
+    pagina,
+    titulo,
+    cidadeId,
+    categoriaEventoId,
+    statusEvento,
+    itemsPorPagina,
+  ]);
 
   return { loading, data, error };
 }

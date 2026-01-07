@@ -34,3 +34,5 @@ export interface EventoImpulsionado {
   banner_url: string;
   evento: Evento;
 }
+
+export type StatusEventos = "futuro" | "passado" | "agora" | "todos";
