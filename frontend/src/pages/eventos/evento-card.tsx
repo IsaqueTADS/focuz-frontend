@@ -65,7 +65,7 @@ export function EventoCard({ evento, size = "md" }: EventoCardProps) {
         styles.card
       )}
     >
-      <Link to={`/evento/${evento.id}`} className="p-0">
+      <Link to={`/eventos/${evento.id}`} className="p-0">
         <CardHeader className="p-0">
           <div
             className={clsx("bg-cover bg-center", styles.banner)}
