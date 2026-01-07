@@ -56,7 +56,7 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
       const scroll = scrollElement.scrollTop;
       const altura = scrollElement.scrollHeight - window.innerHeight;
 
-      if (scroll > altura * 0.65 && !esperando) {
+      if (scroll > altura * 0.65 && !esperando && temMais) {
         setPagina((pagina) => pagina + 1);
         esperando = true;
         setTimeout(() => (esperando = false), 500);

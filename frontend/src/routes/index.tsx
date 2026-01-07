@@ -3,10 +3,10 @@ import { Route, Routes } from "react-router-dom";
 import PaginaNotFound from "@/components/pagina-notfound";
 import PaginaDashboard from "@/pages/dashboard/pagina-dashboard";
 import { Eventos } from "@/pages/eventos/eventos";
-import { FeedEventos } from "@/pages/eventos/feed-eventos";
 import { MapaEventoUnico } from "@/pages/eventos/mapa-evento-unico";
 import { PaginaEvento } from "@/pages/eventos/pagina-evento";
 import { PaginaEventoUnico } from "@/pages/eventos/pagina-evento-unico";
+import { PaginaEventoPrincipal } from "@/pages/eventos/pagina-eventos-principal";
 import { PaginaPrincipal } from "@/pages/home/pagina-principal";
 import { Login } from "@/pages/login/login";
 import PaginaLogin from "@/pages/login/pagina-login";
@@ -40,12 +40,12 @@ export function AppRoutes() {
           }
         >
           <Route index element={<PerfilUsuario />} />
-          <Route path="eventos" element={<EventosUsuarios />} />
+          <Route path="eventos/:usuarioId" element={<EventosUsuarios />} />
         </Route>
 
         {/* Eventos */}
         <Route path="eventos" element={<Eventos />}>
-          <Route index element={<FeedEventos />} />
+          <Route index element={<PaginaEventoPrincipal />} />
 
           <Route path=":eventoId" element={<PaginaEvento />}>
             <Route index element={<PaginaEventoUnico />} />

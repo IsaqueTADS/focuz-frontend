@@ -1,15 +1,13 @@
-import { useUsuario } from "@/contexts/usuario-context";
+import { useParams } from "react-router-dom";
 
 import { FeedEventos } from "../eventos/feed-eventos";
 
 export function EventosUsuarios() {
-  const { data } = useUsuario();
-
-  if (!data) return null;
+  const { usuarioId } = useParams();
 
   return (
     <div>
-      <FeedEventos usuarioId={data.id} />
+      <FeedEventos usuarioId={usuarioId} />
     </div>
   );
 }
