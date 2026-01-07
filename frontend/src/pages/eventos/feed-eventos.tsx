@@ -5,6 +5,7 @@ import type { StatusEventos } from "@/@types/eventos";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -20,6 +21,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { Switch } from "@/components/ui/switch";
 import { useEventos } from "@/domains/eventos/hooks/useEventos";
 import Loading from "@/helpers/loading";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -30,7 +32,9 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
   const [abrirFiltro, setAbriFiltro] = React.useState(false);
   const [pesquisar, setPesquisar] = React.useState("");
   const [pagina, setPagina] = React.useState(1);
-  const [statusEvento, setStatusEvento] = React.useState<StatusEventos>("todos");
+  const [statusEvento, setStatusEvento] =
+    React.useState<StatusEventos>("todos");
+  const [eventoPago, setEventoPago] = React.useState(false);
 
   const [temMais, setTemMais] = React.useState(true);
   const isMobile = useIsMobile();
@@ -73,8 +77,10 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
     titulo: pesquisar,
     itemsPorPagina,
     statusEvento,
-    usuarioId
+    usuarioId,
   });
+
+  console.log("data", data);
 
   React.useEffect(() => {
     if (data.length > itemsPorPagina) {
@@ -109,10 +115,15 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
             <SheetHeader>
               <SheetTitle className="text-2xl">Filters</SheetTitle>
               <Separator />
-              <SheetDescription>
+              <SheetDescription className="">
                 <div className="flex flex-col gap-2">
                   <span>Status Evento</span>
-                  <Select value={statusEvento} onValueChange={setStatusEvento}>
+                  <Select
+                    value={statusEvento}
+                    onValueChange={(value) =>
+                      setStatusEvento(value as StatusEventos)
+                    }
+                  >
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="status" />
                     </SelectTrigger>
@@ -123,15 +134,25 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
                       <SelectItem value="agora">Agora</SelectItem>
                     </SelectContent>
                   </Select>
+
+                  <div className="flex items-center mt-3 space-x-2">
+                    <Switch
+                      id="airplane-mode"
+                      checked={eventoPago}
+                      onCheckedChange={setEventoPago}
+                    />
+                    <Label htmlFor="airplane-mode">Evento Pago</Label>
+                  </div>
                 </div>
               </SheetDescription>
             </SheetHeader>
           </SheetContent>
         </Sheet>
-        <Card className="min-h-screen">
+
+        <div className="flex flex-col items-center justify-center">
           <Feed eventos={data} />
           {loading && <Loading />}
-        </Card>
+        </div>
       </div>
     </div>
   );

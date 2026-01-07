@@ -4,7 +4,7 @@ import { EventoCard } from "./evento-card";
 
 export function Feed({ eventos }: { eventos: Evento[] }) {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4 mt-10">
+    <div className="flex flex-wrap items-center gap-4 ">
       {eventos.map((evento) => (
         <EventoCard key={evento.id} evento={evento} size="sm" />
       ))}
