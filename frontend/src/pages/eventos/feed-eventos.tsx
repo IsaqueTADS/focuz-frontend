@@ -81,10 +81,6 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
     setTemMais
   });
 
-  console.log("data", data);
-
- 
-
   return (
     <div>
       {/* <h2 className="mb-4 text-xl font-semibold">{tituloPagina}</h2> */}

@@ -67,7 +67,7 @@ export function PerfilUsuario() {
 
         <CardContent>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Calendar className="h-4 w-4 flex-shrink-0" />
+            <Calendar className="h-4 w-4 shrink-0" />
             <span>Membro desde {formartarData(data?.criado_em || "")}</span>
           </div>
         </CardContent>

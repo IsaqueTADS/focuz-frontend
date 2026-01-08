@@ -58,8 +58,6 @@ export function useEventos({
           isPago
         );
 
-        console.log("data effect", data);
-
         if (data.length < itemsPorPagina) {
           setTemMais(false);
         }
@@ -91,7 +89,7 @@ export function useEventos({
     itemsPorPagina,
     usuarioId,
     isPago,
-    setTemMais
+    setTemMais,
   ]);
 
   return { loading, data, error };

@@ -11,6 +11,7 @@ import { PaginaPrincipal } from "@/pages/home/pagina-principal";
 import { Login } from "@/pages/login/login";
 import PaginaLogin from "@/pages/login/pagina-login";
 import PaginaSignup from "@/pages/login/pagina-signup";
+import { ConfigUsuario } from "@/pages/usuarios/config-usuario";
 import { EventosUsuarios } from "@/pages/usuarios/eventos-usuario";
 import { PerfilUsuario } from "@/pages/usuarios/perfil-usuario";
 import { Usuarios } from "@/pages/usuarios/usuarios";
@@ -41,6 +42,7 @@ export function AppRoutes() {
         >
           <Route index element={<PerfilUsuario />} />
           <Route path="eventos/:usuarioId" element={<EventosUsuarios />} />
+          <Route path="config" element={<ConfigUsuario />} />
         </Route>
 
         {/* Eventos */}
