@@ -1,18 +1,24 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
-import { Calendar, Clock } from "lucide-react";
+import { ptBR } from "date-fns/locale";
+import {
+  Calendar as IconeCalendario,
+  Clock as IconeRelogio,
+} from "lucide-react";
 
 import { GraficoAcessosEventos } from "@/components/graficos/grafico-acessos-eventos";
+import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useUsuario } from "@/contexts/usuario-context";
 import { useEventosUsuario } from "@/domains/eventos/hooks/use-eventos-usuario";
 import { useClock } from "@/hooks/useClock";
+import { abreviarNumero } from "@/utils/abreviar-numero";
 import { formartarData } from "@/utils/formatar-data";
 
 export function PerfilUsuario() {
   const { data } = useUsuario();
-  const time = useClock();
+  const horarioAtual = useClock();
 
-  const getInitials = (nome?: string) => {
+  const obterIniciais = (nome?: string) => {
     if (!nome) return "U";
     return nome
       .split(" ")
@@ -22,15 +28,15 @@ export function PerfilUsuario() {
       .slice(0, 2);
   };
 
-  const getDayPeriod = () => {
-    const hour = time.getHours();
-    if (hour < 12) return "Bom dia";
-    if (hour < 18) return "Boa tarde";
+  const obterPeriodoDia = () => {
+    const hora = horarioAtual.getHours();
+    if (hora < 12) return "Bom dia";
+    if (hora < 18) return "Boa tarde";
     return "Boa noite";
   };
 
-  const formatDate = () => {
-    return time.toLocaleDateString("pt-BR", {
+  const formatarData = () => {
+    return horarioAtual.toLocaleDateString("pt-BR", {
       weekday: "long",
       day: "numeric",
       month: "long",
@@ -41,14 +47,16 @@ export function PerfilUsuario() {
     maisAcessados: 8,
   });
 
-  console.log(evento);
+  const eventosUsuario = useEventosUsuario({});
+
+  const totalEventos = eventosUsuario.evento?.length || 0;
 
   return (
-    <div className="lg:grid-cols-3 grid w-full grid-cols-1 grid-rows-3 gap-4">
-      {/* Card do Perfil - ocupa 2 colunas */}
-      <Card className="row-start-1">
-        <CardHeader className="pb-4">
-          <div className="flex items-center gap-4">
+    <div className="lg:grid-cols-3 grid w-full grid-cols-1 gap-4">
+      {/* Card do Perfil */}
+      <Card className=" flex flex-col">
+        <CardHeader className=" pb-4">
+          <div className=" flex flex-col items-center justify-center gap-4">
             <Avatar className="border-border w-16 h-16 overflow-hidden border-2 rounded-full shadow-sm">
               <AvatarImage
                 src={data?.foto_url}
@@ -56,39 +64,56 @@ export function PerfilUsuario() {
                 className="object-cover w-full h-full"
               />
               <AvatarFallback className="bg-linear-to-br from-primary/20 to-primary/10 text-primary flex items-center justify-center w-full h-full text-lg font-semibold">
-                {getInitials(data?.nome)}
+                {obterIniciais(data?.nome)}
               </AvatarFallback>
             </Avatar>
 
-            <div className="flex flex-col gap-1">
-              <h2 className="text-2xl font-semibold tracking-tight">
+            <div className=" flex flex-col flex-1 min-w-0 gap-1">
+              <h2 className="text-xl font-semibold tracking-tight">
                 {data?.nome || "Usuário"}
               </h2>
               {data?.email && (
-                <p className="text-muted-foreground text-sm">{data.email}</p>
+                <p className="text-muted-foreground text-sm truncate">
+                  {data.email}
+                </p>
               )}
             </div>
           </div>
         </CardHeader>
 
-        <CardContent>
-          <div className="text-muted-foreground flex items-center gap-2 text-sm">
-            <Calendar className="shrink-0 w-4 h-4" />
-            <span>Membro desde {formartarData(data?.criado_em || "")}</span>
+        <CardContent className="mt-auto">
+          <div className=" flex flex-col gap-3">
+            <div className="text-muted-foreground flex items-center gap-2 text-sm">
+              <IconeCalendario className="shrink-0 w-4 h-4" />
+              <span>Membro desde {formartarData(data?.criado_em || "")}</span>
+            </div>
+
+            <div className="flex items-center gap-2 pt-2 border-t">
+              <div className="flex items-center gap-2">
+                <div className="min-w-10 bg-primary/10 flex items-center justify-center h-10 px-2 rounded-full">
+                  <span className="text-primary tabular-nums text-sm font-bold">
+                    {abreviarNumero(totalEventos)}
+                  </span>
+                </div>
+                <span className="text-sm font-medium">
+                  {totalEventos === 1 ? "Evento criado" : "Eventos criados"}
+                </span>
+              </div>
+            </div>
           </div>
         </CardContent>
       </Card>
 
-      {/* Card do Relógio - ocupa 1 coluna */}
-      <Card className="lg:col-span-2 lg:row-1 row-2">
-        <CardHeader className="flex flex-col items-center justify-center h-full pb-6 space-y-3">
+      {/* Card do Relógio */}
+      <Card className="flex flex-col">
+        <CardHeader className="flex flex-col items-center justify-center flex-1 pb-6 space-y-3">
           <div className="text-muted-foreground flex items-center gap-2 text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            <span className="capitalize">{formatDate()}</span>
+            <IconeRelogio className="h-3.5 w-3.5" />
+            <span className="capitalize">{formatarData()}</span>
           </div>
 
-          <div className="tabular-nums font-mono text-4xl font-bold tracking-tight">
-            {time.toLocaleTimeString("pt-BR", {
+          <div className="lg:text-5xl tabular-nums font-mono text-4xl font-bold tracking-tight">
+            {horarioAtual.toLocaleTimeString("pt-BR", {
               hour: "2-digit",
               minute: "2-digit",
               second: "2-digit",
@@ -96,12 +121,42 @@ export function PerfilUsuario() {
           </div>
 
           <p className="text-muted-foreground text-sm font-medium text-center">
-            {getDayPeriod()}, {data?.nome?.split(" ")[0] || "visitante"}!
+            {obterPeriodoDia()}, {data?.nome?.split(" ")[0] || "visitante"}!
           </p>
         </CardHeader>
       </Card>
-      <Card className="lg:row-2 row-3 col-span-3 p-5">
-        <h3 className="text-2xl">Eventos mais acessados</h3>
+
+      {/* Card do Calendário */}
+      <Card className="flex flex-col">
+        <CardContent className="flex items-center justify-center =pb-4">
+          <Calendar
+            mode="single"
+            locale={ptBR}
+            selected={new Date()}
+            disabled={false}
+            className="min-h-80"
+            classNames={{
+              table: "w-full border-collapse space-y-1",
+              head_row: "flex",
+              head_cell:
+                "text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]",
+              row: "flex w-full mt-2",
+              cell: "h-9 w-9 text-center text-sm p-0 relative",
+              day: "h-9 w-9 p-0 font-normal rounded-md",
+              day_selected: "bg-transparent",
+              day_today:
+                "bg-orange-500 text-white font-bold hover:bg-orange-500",
+              day_outside: "text-muted-foreground opacity-30",
+              day_disabled: "text-muted-foreground opacity-50",
+              day_hidden: "invisible",
+            }}
+          />
+        </CardContent>
+      </Card>
+
+      {/* Card do Gráfico */}
+      <Card className="lg:col-span-3 col-span-1 p-5">
+        <h3 className="mb-4 text-2xl font-semibold">Eventos mais acessados</h3>
         <GraficoAcessosEventos eventos={evento || []} />
       </Card>
     </div>
