@@ -1,6 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
 import { Calendar, Clock } from "lucide-react";
 
+import { GraficoAcessosEventos } from "@/components/graficos/grafico-acessos-eventos";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useUsuario } from "@/contexts/usuario-context";
 import { useClock } from "@/hooks/useClock";
@@ -34,6 +35,7 @@ export function PerfilUsuario() {
       month: "long",
     });
   };
+
 
   return (
     <div className="lg:grid-cols-3 grid w-full grid-cols-1 gap-4">
@@ -92,6 +94,9 @@ export function PerfilUsuario() {
           </p>
         </CardHeader>
       </Card>
+      <div>
+        <GraficoAcessosEventos />
+      </div>
     </div>
   );
 }

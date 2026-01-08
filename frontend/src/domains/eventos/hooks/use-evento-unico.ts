@@ -2,7 +2,7 @@ import React from "react";
 
 import type { Evento } from "@/@types/eventos";
 
-import { buscarEventoUnico } from "../services/eventoUnico";
+import { buscarEventoUnico } from "../services/evento-unico";
 
 interface IUseEventos {
   evento: Evento | null;
@@ -22,7 +22,7 @@ export function useEventoUnico({
   React.useEffect(() => {
     const controller = new AbortController();
 
-    async function buscarUsuarioUnico() {
+    async function buscarEventoUnicoFetch() {
       try {
         setLoading(true);
 
@@ -40,7 +40,7 @@ export function useEventoUnico({
       }
     }
 
-    buscarUsuarioUnico();
+    buscarEventoUnicoFetch();
 
     return () => {
       controller.abort();

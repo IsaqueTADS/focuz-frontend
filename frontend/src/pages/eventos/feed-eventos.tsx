@@ -21,7 +21,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
-import { useEventos } from "@/domains/eventos/hooks/useEventos";
+import { useEventos } from "@/domains/eventos/hooks/use-eventos";
 import Loading from "@/helpers/loading";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -78,7 +78,7 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
     statusEvento,
     usuarioId,
     isPago: eventoPago,
-    setTemMais
+    setTemMais,
   });
 
   return (

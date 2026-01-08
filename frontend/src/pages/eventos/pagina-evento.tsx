@@ -1,16 +1,10 @@
 import { Sparkles } from "lucide-react";
-import {
-  Link,
-  NavLink,
-  Outlet,
-  useNavigate,
-  useParams,
-} from "react-router-dom";
+import { Link, NavLink, Outlet, useParams } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useUsuario } from "@/contexts/usuario-context";
-import { useEventoUnico } from "@/domains/eventos/hooks/useEventoUnico";
+import { useEventoUnico } from "@/domains/eventos/hooks/use-evento-unico";
 
 export function PaginaEvento() {
   const { eventoId } = useParams();
@@ -18,8 +12,6 @@ export function PaginaEvento() {
   const { data } = useUsuario();
 
   const { evento } = useEventoUnico({ eventoId: eventoId || "" });
-
-  const navigate = useNavigate();
 
   // async function handleDelete() {
 
