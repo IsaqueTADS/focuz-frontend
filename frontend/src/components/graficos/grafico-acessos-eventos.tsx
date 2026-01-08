@@ -1,11 +1,4 @@
-import {
-  Bar,
-  BarChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, XAxis, YAxis } from "recharts";
 
 import type { Evento } from "@/@types/eventos";
 import {
@@ -28,30 +21,35 @@ const chartConfig = {
 
 export function GraficoAcessosEventos({ eventos }: PropsGraficoAcessosEventos) {
   return (
-    <div className="h-75 w-full">
-      <ResponsiveContainer width="100%" height="100%">
-        <ChartContainer config={chartConfig} className="h-[300px] w-full">
-          <BarChart data={eventos} layout="vertical">
-            <XAxis
-              type="number"
-              tickLine={false}
-              axisLine={false}
-              tickMargin={10}
-            />
-            <YAxis type="category" dataKey="titulo" />
-            <ChartTooltip
-              cursor={false}
-              content={
-                <ChartTooltipContent
-                  labelFormatter={(_, payload) => payload?.[0]?.payload?.titulo}
-                />
-              }
-            />
+    <div className="h-85 w-full">
+      <ChartContainer config={chartConfig} className="h-75 w-full">
+        <BarChart data={eventos} layout="vertical">
+          <XAxis
+            type="number"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={7}
+          />
+          <YAxis
+            type="category"
+            dataKey="titulo"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={7}
+            width={100}
+          />
+          <ChartTooltip
+            cursor={false}
+            content={
+              <ChartTooltipContent
+                labelFormatter={(_, payload) => payload?.[0]?.payload?.titulo}
+              />
+            }
+          />
 
-            <Bar dataKey="acessos" fill="var(--color-acessos)" radius={5} />
-          </BarChart>
-        </ChartContainer>
-      </ResponsiveContainer>
+          <Bar dataKey="acessos" fill="var(--color-acessos)" radius={5} />
+        </BarChart>
+      </ChartContainer>
     </div>
   );
 }
