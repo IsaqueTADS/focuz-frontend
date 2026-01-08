@@ -3,7 +3,6 @@ import React from "react";
 
 import type { StatusEventos } from "@/@types/eventos";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -44,7 +43,7 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
   React.useEffect(() => {
     setPagina(1);
     setTemMais(true);
-  }, [pesquisar]);
+  }, [pesquisar, eventoPago, statusEvento]);
 
   React.useEffect(() => {
     if (!temMais) return;
@@ -56,7 +55,7 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
       const scroll = scrollElement.scrollTop;
       const altura = scrollElement.scrollHeight - window.innerHeight;
 
-      if (scroll > altura * 0.65 && !esperando && temMais) {
+      if (scroll > altura * 0.65 && !esperando) {
         setPagina((pagina) => pagina + 1);
         esperando = true;
         setTimeout(() => (esperando = false), 500);
@@ -78,15 +77,13 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
     itemsPorPagina,
     statusEvento,
     usuarioId,
+    isPago: eventoPago,
+    setTemMais
   });
 
   console.log("data", data);
 
-  React.useEffect(() => {
-    if (data.length > itemsPorPagina) {
-      setTemMais(false);
-    }
-  }, [data]);
+ 
 
   return (
     <div>

@@ -18,6 +18,8 @@ interface IUseEventosProps {
   itemsPorPagina?: number;
   usuarioId?: string;
   statusEvento?: StatusEventos;
+  isPago?: boolean;
+  setTemMais: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export function useEventos({
@@ -25,9 +27,11 @@ export function useEventos({
   titulo,
   cidadeId,
   categoriaEventoId,
-  itemsPorPagina,
+  itemsPorPagina = 8,
   statusEvento,
   usuarioId,
+  isPago,
+  setTemMais,
 }: IUseEventosProps): IUseEventos {
   const [data, setData] = React.useState<Evento[]>([]);
   const [loading, setLoading] = React.useState(false);
@@ -50,10 +54,20 @@ export function useEventos({
           controller.signal,
           itemsPorPagina,
           statusEvento,
-          usuarioId
+          usuarioId,
+          isPago
         );
 
-        setData((prev) => (pagina === 1 ? data : [...prev, ...data]));
+        console.log("data effect", data);
+
+        if (data.length < itemsPorPagina) {
+          setTemMais(false);
+        }
+        if (pagina === 1) {
+          setData(data);
+        } else {
+          setData((prev) => (pagina === 1 ? data : [...prev, ...data]));
+        }
       } catch (err) {
         console.log(err);
         if (err instanceof Error && err.name !== "CanceledError") {
@@ -76,6 +90,8 @@ export function useEventos({
     statusEvento,
     itemsPorPagina,
     usuarioId,
+    isPago,
+    setTemMais
   ]);
 
   return { loading, data, error };
