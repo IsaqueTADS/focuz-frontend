@@ -5,7 +5,7 @@ export async function buscarEventosUsuario(
   signal?: AbortSignal,
   maisAcessados?: number
 ) {
-  const response = await api.get<Evento>(`/eventos/me`, {
+  const response = await api.get<Evento[]>(`/eventos/me`, {
     params: {
       maisAcessados : maisAcessados,
     },

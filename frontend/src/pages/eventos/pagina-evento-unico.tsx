@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Separator } from "@/components/ui/separator";
 import { useUsuario } from "@/contexts/usuario-context";
-import { useEventoUnico } from "@/domains/eventos/hooks/useEventoUnico";
+import { useEventoUnico } from "@/domains/eventos/hooks/use-evento-unico";
 
 export function PaginaEventoUnico() {
   const { eventoId } = useParams();

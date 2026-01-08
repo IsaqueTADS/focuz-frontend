@@ -4,6 +4,7 @@ import { Calendar, Clock } from "lucide-react";
 import { GraficoAcessosEventos } from "@/components/graficos/grafico-acessos-eventos";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useUsuario } from "@/contexts/usuario-context";
+import { useEventosUsuario } from "@/domains/eventos/hooks/use-eventos-usuario";
 import { useClock } from "@/hooks/useClock";
 import { formartarData } from "@/utils/formatar-data";
 
@@ -36,11 +37,16 @@ export function PerfilUsuario() {
     });
   };
 
+  const { evento } = useEventosUsuario({
+    maisAcessados: 8,
+  });
+
+  console.log(evento);
 
   return (
-    <div className="lg:grid-cols-3 grid w-full grid-cols-1 gap-4">
+    <div className="lg:grid-cols-3 grid w-full grid-cols-1 grid-rows-3 gap-4">
       {/* Card do Perfil - ocupa 2 colunas */}
-      <Card className="">
+      <Card className="row-start-1">
         <CardHeader className="pb-4">
           <div className="flex items-center gap-4">
             <Avatar className="border-border w-16 h-16 overflow-hidden border-2 rounded-full shadow-sm">
@@ -49,7 +55,7 @@ export function PerfilUsuario() {
                 alt={data?.nome}
                 className="object-cover w-full h-full"
               />
-              <AvatarFallback className="bg-gradient-to-br from-primary/20 to-primary/10 text-primary flex items-center justify-center w-full h-full text-lg font-semibold">
+              <AvatarFallback className="bg-linear-to-br from-primary/20 to-primary/10 text-primary flex items-center justify-center w-full h-full text-lg font-semibold">
                 {getInitials(data?.nome)}
               </AvatarFallback>
             </Avatar>
@@ -74,7 +80,7 @@ export function PerfilUsuario() {
       </Card>
 
       {/* Card do Relógio - ocupa 1 coluna */}
-      <Card className="lg:col-span-2">
+      <Card className="lg:col-span-2 lg:row-1 row-2">
         <CardHeader className="flex flex-col items-center justify-center h-full pb-6 space-y-3">
           <div className="text-muted-foreground flex items-center gap-2 text-xs">
             <Clock className="h-3.5 w-3.5" />
@@ -94,9 +100,10 @@ export function PerfilUsuario() {
           </p>
         </CardHeader>
       </Card>
-      <div>
-        <GraficoAcessosEventos />
-      </div>
+      <Card className="lg:row-2 row-3 col-span-3 p-5">
+        <h3 className="text-2xl">Eventos mais acessados</h3>
+        <GraficoAcessosEventos eventos={evento || []} />
+      </Card>
     </div>
   );
 }

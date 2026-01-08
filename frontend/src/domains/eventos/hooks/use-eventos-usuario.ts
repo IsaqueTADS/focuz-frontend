@@ -5,7 +5,7 @@ import type { Evento } from "@/@types/eventos";
 import { buscarEventosUsuario } from "../services/eventos-usuario";
 
 interface IUseEventos {
-  evento: Evento | null;
+  evento: Evento[] | null;
   loading: boolean;
   error: string | null;
 }
@@ -15,7 +15,7 @@ export function useEventosUsuario({
 }: {
   maisAcessados?: number;
 }): IUseEventos {
-  const [evento, setEvento] = React.useState<Evento | null>(null);
+  const [evento, setEvento] = React.useState<Evento[] | null>(null);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
