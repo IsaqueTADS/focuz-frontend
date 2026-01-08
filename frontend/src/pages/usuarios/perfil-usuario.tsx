@@ -36,18 +36,18 @@ export function PerfilUsuario() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 w-full">
+    <div className="lg:grid-cols-3 grid w-full grid-cols-1 gap-4">
       {/* Card do Perfil - ocupa 2 colunas */}
       <Card className="">
         <CardHeader className="pb-4">
           <div className="flex items-center gap-4">
-            <Avatar className="h-16 w-16 rounded-full overflow-hidden border-2 border-border shadow-sm">
+            <Avatar className="border-border w-16 h-16 overflow-hidden border-2 rounded-full shadow-sm">
               <AvatarImage
                 src={data?.foto_url}
                 alt={data?.nome}
-                className="h-full w-full object-cover"
+                className="object-cover w-full h-full"
               />
-              <AvatarFallback className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/20 to-primary/10 text-lg font-semibold text-primary">
+              <AvatarFallback className="bg-gradient-to-br from-primary/20 to-primary/10 text-primary flex items-center justify-center w-full h-full text-lg font-semibold">
                 {getInitials(data?.nome)}
               </AvatarFallback>
             </Avatar>
@@ -57,17 +57,15 @@ export function PerfilUsuario() {
                 {data?.nome || "Usuário"}
               </h2>
               {data?.email && (
-                <p className="text-sm text-muted-foreground">
-                  {data.email}
-                </p>
+                <p className="text-muted-foreground text-sm">{data.email}</p>
               )}
             </div>
           </div>
         </CardHeader>
 
         <CardContent>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Calendar className="h-4 w-4 shrink-0" />
+          <div className="text-muted-foreground flex items-center gap-2 text-sm">
+            <Calendar className="shrink-0 w-4 h-4" />
             <span>Membro desde {formartarData(data?.criado_em || "")}</span>
           </div>
         </CardContent>
@@ -75,21 +73,21 @@ export function PerfilUsuario() {
 
       {/* Card do Relógio - ocupa 1 coluna */}
       <Card className="lg:col-span-2">
-        <CardHeader className="flex flex-col items-center justify-center space-y-3 h-full pb-6">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+        <CardHeader className="flex flex-col items-center justify-center h-full pb-6 space-y-3">
+          <div className="text-muted-foreground flex items-center gap-2 text-xs">
             <Clock className="h-3.5 w-3.5" />
             <span className="capitalize">{formatDate()}</span>
           </div>
-          
-          <div className="font-mono text-4xl font-bold tracking-tight tabular-nums">
+
+          <div className="tabular-nums font-mono text-4xl font-bold tracking-tight">
             {time.toLocaleTimeString("pt-BR", {
               hour: "2-digit",
               minute: "2-digit",
               second: "2-digit",
             })}
           </div>
-          
-          <p className="text-sm font-medium text-muted-foreground text-center">
+
+          <p className="text-muted-foreground text-sm font-medium text-center">
             {getDayPeriod()}, {data?.nome?.split(" ")[0] || "visitante"}!
           </p>
         </CardHeader>
