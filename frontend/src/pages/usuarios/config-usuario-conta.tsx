@@ -1,4 +1,4 @@
-import { KeyRound, Lock, Save, Trash2, User } from "lucide-react";
+import { KeyRound, Lock, Save, Trash2 } from "lucide-react";
 import React from "react";
 
 import { InputMostrarSenha } from "@/components/input-mostrar-senha";
@@ -22,12 +22,21 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { useAtualizarSenha } from "@/domains/usuarios/hooks/use-atualizar-senha";
 import Error from "@/helpers/error";
 import useForm from "@/hooks/use-form";
 
 export function ConfigUsuarioConta() {
   const senhaAntiga = useForm("obrigatorio");
   const novaSenha = useForm("senha");
+
+  const { atualizarSenha, error, loading } = useAtualizarSenha();
+
+  function lidarAtualizarSenha() {
+    if (senhaAntiga.validate() && novaSenha.validate()) {
+      atualizarSenha(senhaAntiga.value, novaSenha.value);
+    }
+  }
 
   return (
     <div className=" container max-w-2xl p-0 pb-2 mt-0">
@@ -61,7 +70,7 @@ export function ConfigUsuarioConta() {
                   }
                   onBlur={senhaAntiga.onBlur}
                 />
-                <div className="min-h-5 mt-1">
+                <div className="min-h-5 mt-1 mb-5">
                   <Error>{senhaAntiga.error}</Error>
                 </div>
               </Field>
@@ -88,11 +97,14 @@ export function ConfigUsuarioConta() {
                   }
                   onBlur={novaSenha.onBlur}
                 />
-                <div className="min-h-5 mt-1">
+                <div className="min-h-15 mt-1">
                   <Error>{novaSenha.error}</Error>
                 </div>
               </Field>
             </FieldGroup>
+            <div className="min-h-5 mt-1">
+              <Error>{error}</Error>
+            </div>
 
             <div className="sm:flex-row flex flex-col-reverse gap-3 pt-4">
               <Button variant="outline" className="sm:w-auto w-full">
@@ -100,7 +112,14 @@ export function ConfigUsuarioConta() {
               </Button>
 
               <AlertDialog>
-                <AlertDialogTrigger asChild>
+                <AlertDialogTrigger
+                  asChild
+                  disabled={
+                    !!senhaAntiga.error ||
+                    !!novaSenha.error ||
+                    novaSenha.value === ""
+                  }
+                >
                   <Button className="sm:flex-1 w-full">
                     <Save className="w-4 h-4 mr-2" />
                     Alterar Senha
@@ -119,7 +138,9 @@ export function ConfigUsuarioConta() {
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                    <AlertDialogAction>Confirmar Alteração</AlertDialogAction>
+                    <AlertDialogAction onClick={lidarAtualizarSenha}>
+                      Confirmar Alteração
+                    </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>

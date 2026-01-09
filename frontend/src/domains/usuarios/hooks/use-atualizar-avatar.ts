@@ -1,16 +1,17 @@
+import axios from "axios";
 import React from "react";
 
 import { atualizarAvatarUsuario } from "../services/atualizar-avatar-usuario";
 
 interface RetornoUseAtualizarAvatar {
   loading: boolean;
-  erro: string | null;
+  error: string | null;
   atualizarAvatar: (arquivo: File) => Promise<void>;
 }
 
 export function useAtualizarAvatar(): RetornoUseAtualizarAvatar {
   const [loading, setLoading] = React.useState(false);
-  const [erro, setErro] = React.useState<string | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
 
   const atualizarAvatar = React.useCallback(async (arquivo: File) => {
     const controller = new AbortController();
@@ -21,10 +22,16 @@ export function useAtualizarAvatar(): RetornoUseAtualizarAvatar {
     try {
       setLoading(true);
       await atualizarAvatarUsuario(formData, controller.signal);
-      setErro(null);
+      setError(null);
     } catch (err) {
-      if (err instanceof Error && err.name !== "CanceledError") {
-        setErro(err.message);
+      if (axios.isAxiosError(err)) {
+        if (err.code === "ERR_CANCELED") {
+          return;
+        }
+
+        setError(err.response?.data?.error ?? "Erro ao processar requisição");
+      } else {
+        setError("Erro inesperado");
       }
     } finally {
       setLoading(false);
@@ -33,7 +40,7 @@ export function useAtualizarAvatar(): RetornoUseAtualizarAvatar {
 
   return {
     loading,
-    erro,
+    error,
     atualizarAvatar,
   };
 }

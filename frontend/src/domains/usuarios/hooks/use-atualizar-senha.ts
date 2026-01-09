@@ -1,26 +1,33 @@
+import axios, { AxiosError } from "axios";
 import React from "react";
 
 import { atualizarSenhaUsuario } from "../services/atualizar-senha-usuario";
 
 interface RetornoUseAtualizarNome {
   loading: boolean;
-  erro: string | null;
+  error: string | null;
   atualizarSenha: (senhaAntiga: string, novaSenha: string) => Promise<void>;
 }
 
 export function useAtualizarSenha(): RetornoUseAtualizarNome {
   const [loading, setLoading] = React.useState(false);
-  const [error, setErro] = React.useState<string | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
 
   const atualizarSenha = React.useCallback(
     async (senhaAntiga: string, novaSenha: string) => {
       try {
         setLoading(true);
         await atualizarSenhaUsuario(senhaAntiga, novaSenha);
-        setErro(null);
+        setError(null);
       } catch (err) {
-        if (err instanceof Error && err.name !== "CanceledError") {
-          setErro(err.message);
+        if (axios.isAxiosError(err)) {
+          if (err.code === "ERR_CANCELED") {
+            return;
+          }
+
+          setError(err.response?.data?.error ?? "Erro ao processar requisição");
+        } else {
+          setError("Erro inesperado");
         }
       } finally {
         setLoading(false);
