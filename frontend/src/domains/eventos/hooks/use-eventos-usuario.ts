@@ -1,6 +1,6 @@
 import React from "react";
 
-import type { Evento } from "@/@types/eventos";
+import type { Evento, PeriodoFiltroEvento } from "@/@types/eventos";
 
 import { buscarEventosUsuario } from "../services/eventos-usuario";
 
@@ -12,8 +12,10 @@ interface IUseEventos {
 
 export function useEventosUsuario({
   maisAcessados,
+  periodo,
 }: {
   maisAcessados?: number;
+  periodo?: PeriodoFiltroEvento;
 }): IUseEventos {
   const [evento, setEvento] = React.useState<Evento[] | null>(null);
   const [loading, setLoading] = React.useState(false);
@@ -28,7 +30,8 @@ export function useEventosUsuario({
 
         const data = await buscarEventosUsuario(
           controller.signal,
-          maisAcessados
+          maisAcessados,
+          periodo
         );
 
         setEvento(data);
@@ -47,7 +50,7 @@ export function useEventosUsuario({
     return () => {
       controller.abort();
     };
-  }, [maisAcessados]);
+  }, [maisAcessados, periodo]);
 
   return { loading, evento, error };
 }

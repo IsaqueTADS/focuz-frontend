@@ -1,5 +1,4 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
-import { ToggleGroupItem } from "@radix-ui/react-toggle-group";
 import { ptBR } from "date-fns/locale";
 import {
   Calendar as IconeCalendario,
@@ -7,6 +6,7 @@ import {
 } from "lucide-react";
 import React from "react";
 
+import type { PeriodoFiltroEvento } from "@/@types/eventos";
 import { GraficoAcessosEventos } from "@/components/graficos/grafico-acessos-eventos";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -24,7 +24,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ToggleGroup } from "@/components/ui/toggle-group";
 import { useUsuario } from "@/contexts/usuario-context";
 import { useEventosUsuario } from "@/domains/eventos/hooks/use-eventos-usuario";
 import { useClock } from "@/hooks/useClock";
@@ -34,7 +33,8 @@ import { formartarData } from "@/utils/formatar-data";
 export function PerfilUsuario() {
   const { data } = useUsuario();
   const horarioAtual = useClock();
-  const [periodo, setPeriodo] = React.useState("todo_periodo");
+  const [periodo, setPeriodo] =
+    React.useState<PeriodoFiltroEvento>("todo_periodo");
 
   const obterIniciais = (nome?: string) => {
     if (!nome) return "U";
@@ -63,6 +63,7 @@ export function PerfilUsuario() {
 
   const { evento } = useEventosUsuario({
     maisAcessados: 8,
+    periodo,
   });
 
   const eventosUsuario = useEventosUsuario({});
@@ -178,14 +179,19 @@ export function PerfilUsuario() {
           <CardTitle>Eventos mais acessados</CardTitle>
           <CardDescription>
             <span className="hidden @[540px]/card:block">
-              Total for the last 3 months
+              Total nos últimos 3 meses ou todo periodo
             </span>
             <span className="@[540px]/card:hidden">Last 3 months</span>
           </CardDescription>
           <CardAction>
-            <Select value={periodo} onValueChange={setPeriodo}>
+            <Select
+              value={periodo}
+              onValueChange={(value) =>
+                setPeriodo(value as PeriodoFiltroEvento)
+              }
+            >
               <SelectTrigger
-                className="flex w-40  truncate "
+                className=" flex w-40 truncate"
                 size="sm"
                 aria-label="Select a value"
               >

@@ -36,3 +36,10 @@ export interface EventoImpulsionado {
 }
 
 export type StatusEventos = "futuro" | "passado" | "agora" | "todos";
+
+export type PeriodoFiltroEvento =
+  | "todo_periodo"
+  | "ultima_semana"
+  | "ultimo_mes"
+  | "ultimos_2_meses"
+  | "ultimos_3_meses";
