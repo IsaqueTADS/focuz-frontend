@@ -1,13 +1,10 @@
-import { api } from "@/services/api";
+import { apiUpload } from "@/services/api";
 
 export async function criarAvatarUsuario(
   formData: FormData,
   signal?: AbortSignal
 ) {
-  const response = await api.post(`/usuarios/me/avatar`, formData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
+  const response = await apiUpload.post(`/usuarios/me/avatar`, formData, {
     signal,
   });
 
