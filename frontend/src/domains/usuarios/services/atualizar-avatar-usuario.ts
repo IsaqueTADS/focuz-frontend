@@ -4,7 +4,7 @@ export async function atualizarAvatarUsuario(
   formData: FormData,
   signal?: AbortSignal
 ) {
-  const response = await apiUpload.post(`/usuarios/me/avatar`, formData, {
+  const response = await apiUpload.patch(`/usuarios/me/avatar`, formData, {
     signal,
   });
 

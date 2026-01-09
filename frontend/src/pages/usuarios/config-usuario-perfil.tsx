@@ -15,6 +15,7 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useUsuario } from "@/contexts/usuario-context";
+import { useAtualizarAvatar } from "@/domains/usuarios/hooks/use-atualizar-avatar";
 import useForm from "@/hooks/use-form";
 import { obterIniciais } from "@/utils/obter-iniciais";
 
@@ -27,11 +28,19 @@ export function ConfigUsuarioPerfil() {
   const { data } = useUsuario();
   const inputFileRef = React.useRef<HTMLInputElement>(null);
 
+  const { atualizarAvatar } = useAtualizarAvatar();
+
   React.useEffect(() => {
     if (data?.nome) {
       nomeUsuario.setValue(data.nome);
     }
   }, [data?.nome, nomeUsuario]);
+
+  function atualizarPerfil() {
+    if (avatar.arquivo && nomeUsuario) {
+      atualizarAvatar(avatar.arquivo);
+    }
+  }
 
   const imagemAtual =
     avatar.arquivo !== null && avatar.vizualizacao
@@ -152,7 +161,7 @@ export function ConfigUsuarioPerfil() {
           <Button variant="outline" className="sm:w-auto w-full">
             Cancelar
           </Button>
-          <Button className="sm:w-auto w-full">
+          <Button className="sm:w-auto w-full" onClick={atualizarPerfil}>
             <Save className="w-4 h-4 mr-2" />
             Salvar Alterações
           </Button>
