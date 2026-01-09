@@ -1,13 +1,30 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
+import { ToggleGroupItem } from "@radix-ui/react-toggle-group";
 import { ptBR } from "date-fns/locale";
 import {
   Calendar as IconeCalendario,
   Clock as IconeRelogio,
 } from "lucide-react";
+import React from "react";
 
 import { GraficoAcessosEventos } from "@/components/graficos/grafico-acessos-eventos";
 import { Calendar } from "@/components/ui/calendar";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { ToggleGroup } from "@/components/ui/toggle-group";
 import { useUsuario } from "@/contexts/usuario-context";
 import { useEventosUsuario } from "@/domains/eventos/hooks/use-eventos-usuario";
 import { useClock } from "@/hooks/useClock";
@@ -17,6 +34,7 @@ import { formartarData } from "@/utils/formatar-data";
 export function PerfilUsuario() {
   const { data } = useUsuario();
   const horarioAtual = useClock();
+  const [periodo, setPeriodo] = React.useState("todo_periodo");
 
   const obterIniciais = (nome?: string) => {
     if (!nome) return "U";
@@ -57,11 +75,11 @@ export function PerfilUsuario() {
       <Card className=" flex flex-col">
         <CardHeader className=" pb-4">
           <div className=" flex flex-col items-center justify-center gap-4">
-            <Avatar className="border-border w-16 h-16 overflow-hidden border-2 rounded-full shadow-sm">
+            <Avatar className="border-border w-30 h-30 overflow-hidden border-2 rounded-full shadow-sm">
               <AvatarImage
                 src={data?.foto_url}
                 alt={data?.nome}
-                className="object-cover w-full h-full"
+                className="w-30 h-30 object-cover"
               />
               <AvatarFallback className="bg-linear-to-br from-primary/20 to-primary/10 text-primary flex items-center justify-center w-full h-full text-lg font-semibold">
                 {obterIniciais(data?.nome)}
@@ -134,7 +152,7 @@ export function PerfilUsuario() {
             locale={ptBR}
             selected={new Date()}
             disabled={false}
-            className="min-h-80"
+            className="min-h-90"
             classNames={{
               table: "w-full border-collapse space-y-1",
               head_row: "flex",
@@ -155,9 +173,51 @@ export function PerfilUsuario() {
       </Card>
 
       {/* Card do Gráfico */}
-      <Card className="lg:col-span-3 col-span-1 p-5">
-        <h3 className="mb-4 text-2xl font-semibold">Eventos mais acessados</h3>
-        <GraficoAcessosEventos eventos={evento || []} />
+      <Card className="lg:col-span-3 col-span-1 p-5 @container/card">
+        <CardHeader className="mb-3">
+          <CardTitle>Eventos mais acessados</CardTitle>
+          <CardDescription>
+            <span className="hidden @[540px]/card:block">
+              Total for the last 3 months
+            </span>
+            <span className="@[540px]/card:hidden">Last 3 months</span>
+          </CardDescription>
+          <CardAction>
+            <Select value={periodo} onValueChange={setPeriodo}>
+              <SelectTrigger
+                className="flex w-40  truncate "
+                size="sm"
+                aria-label="Select a value"
+              >
+                <SelectValue placeholder="Last 3 months" />
+              </SelectTrigger>
+              <SelectContent className="rounded-xl">
+                <SelectItem value="todo_periodo" className="rounded-lg">
+                  Todo período
+                </SelectItem>
+
+                <SelectItem value="ultima_semana" className="rounded-lg">
+                  Última semana
+                </SelectItem>
+
+                <SelectItem value="ultimo_mes" className="rounded-lg">
+                  Último mês
+                </SelectItem>
+
+                <SelectItem value="ultimos_2_meses" className="rounded-lg">
+                  Últimos 2 meses
+                </SelectItem>
+
+                <SelectItem value="ultimos_3_meses" className="rounded-lg">
+                  Últimos 3 meses
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <GraficoAcessosEventos eventos={evento || []} />
+        </CardContent>
       </Card>
     </div>
   );
