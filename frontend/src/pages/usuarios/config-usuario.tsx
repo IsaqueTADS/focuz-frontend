@@ -14,7 +14,7 @@ export function ConfigUsuario() {
           className={({ isActive }) =>
             clsx(
               "flex gap-1.5 p-2  rounded-md text-md items-center justify-start",
-              isActive && "bg-accent text-white"
+              isActive && "bg-accent "
             )
           }
         >
@@ -25,7 +25,7 @@ export function ConfigUsuario() {
           className={({ isActive }) =>
             clsx(
               "flex gap-1.5 p-2  rounded-md text-md items-center justify-start",
-              isActive && "bg-accent text-white"
+              isActive && "bg-accent "
             )
           }
         >
@@ -33,9 +33,9 @@ export function ConfigUsuario() {
         </NavLink>
       </Card>
 
-      <Card className="min-h-100 col-span-3">
+      <div className=" flex items-start justify-start col-span-3 p-0">
         <Outlet />
-      </Card>
+      </div>
     </div>
   );
 }

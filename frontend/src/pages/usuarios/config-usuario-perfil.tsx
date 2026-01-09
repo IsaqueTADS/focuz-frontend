@@ -32,8 +32,13 @@ export function ConfigUsuarioPerfil() {
     vizualizacao: "",
     arquivo: null,
   });
+  const [atualizou, setAtualizou] = React.useState(true);
   const { buscarUsuario } = useUsuario();
-  const nomeUsuario = useForm("obrigatorio");
+  const nomeUsuario = useForm({
+    tipo: "obrigatorioMinMax",
+    min: 3,
+    max: 25,
+  });
   const { data } = useUsuario();
   const inputFileRef = React.useRef<HTMLInputElement>(null);
 
@@ -51,14 +56,20 @@ export function ConfigUsuarioPerfil() {
   }, []);
 
   async function atualizarPerfil() {
-    if (avatar.arquivo) {
+    if (avatar.arquivo !== null) {
       await atualizarAvatar(avatar.arquivo);
+      setAtualizou(true);
+      await buscarUsuario();
+      setAvatar({
+        vizualizacao: "",
+        arquivo: null,
+      });
     }
     if (nomeUsuario.validate()) {
       await atualizarNome(nomeUsuario.value);
+      setAtualizou(true);
+      await buscarUsuario();
     }
-
-    await buscarUsuario();
   }
 
   const imagemAtual =
@@ -67,7 +78,7 @@ export function ConfigUsuarioPerfil() {
       : data?.foto_url;
 
   return (
-    <div className="container max-w-2xl px-4 py-8 mx-auto">
+    <div className=" container max-w-2xl p-0 mt-0 pb-2">
       <div className="space-y-6">
         {/* Card de Foto do Perfil */}
         <Card>
@@ -98,14 +109,16 @@ export function ConfigUsuarioPerfil() {
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={({ currentTarget }) =>
+                onChange={({ currentTarget }) => {
                   setAvatar({
                     vizualizacao: currentTarget.files?.[0]
                       ? URL.createObjectURL(currentTarget.files[0])
                       : "",
                     arquivo: currentTarget.files?.[0] || null,
-                  })
-                }
+                  });
+
+                  setAtualizou(false);
+                }}
               />
               <Button
                 variant="outline"
@@ -152,9 +165,10 @@ export function ConfigUsuarioPerfil() {
                   id="nome-usuario"
                   placeholder="Digite seu nome completo"
                   value={nomeUsuario.value}
-                  onChange={({ currentTarget }) =>
-                    nomeUsuario.setValue(currentTarget.value)
-                  }
+                  onChange={({ currentTarget }) => {
+                    nomeUsuario.setValue(currentTarget.value);
+                    setAtualizou(false);
+                  }}
                   onBlur={nomeUsuario.onBlur}
                   className="mt-1.5"
                   min={3}
@@ -198,7 +212,11 @@ export function ConfigUsuarioPerfil() {
           {loading || carregando ? (
             <BotaoLoading className="sm:w-45 w-full">Salvando..</BotaoLoading>
           ) : (
-            <Button className="sm:w-45 w-full" onClick={atualizarPerfil}>
+            <Button
+              className="sm:w-45 w-full"
+              onClick={atualizarPerfil}
+              disabled={atualizou}
+            >
               <Save className="w-4 h-4 mr-2" />
               Salvar Alterações
             </Button>
