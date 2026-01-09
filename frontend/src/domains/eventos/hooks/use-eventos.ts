@@ -77,7 +77,6 @@ export function useEventos({
     }, delay);
 
     return () => {
-      controller.abort();
       clearTimeout(timeoutId);
     };
   }, [
