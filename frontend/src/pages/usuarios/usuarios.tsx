@@ -32,7 +32,11 @@ export function Usuarios() {
   return (
     <div>
       <h2 className="mb-4 text-xl font-semibold">Perfil</h2>
-      <TabsNavegacao abas={abas} className="md:mb-6 mb-4" />
+      <TabsNavegacao
+        abas={abas}
+        className="md:mb-6 flex mb-4"
+        tabsListClassName="!flex !flex-warap  !h-auto  "
+      />
       <div>
         <Outlet />
       </div>
