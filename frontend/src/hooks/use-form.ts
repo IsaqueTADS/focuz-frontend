@@ -1,6 +1,11 @@
-// useForm.ts
 import React from "react";
 import { z } from "zod";
+
+type ValidacaoObrigatorioMinMax = {
+  tipo: "obrigatorioMinMax";
+  min: number;
+  max: number;
+};
 
 type TipoValidacao =
   | "cep"
@@ -9,6 +14,7 @@ type TipoValidacao =
   | "telefone"
   | "instagram"
   | "obrigatorio"
+  | ValidacaoObrigatorioMinMax
   | false;
 
 interface UseFormRetorno {
@@ -20,7 +26,7 @@ interface UseFormRetorno {
   setValue: (valor: string) => void;
 }
 
-const schemas: Record<string, z.ZodString> = {
+const schemasFixos: Record<string, z.ZodString> = {
   cep: z.string().regex(/^\d{5}-?\d{3}$/, "CEP inválido"),
 
   email: z.string().email("Email inválido"),
@@ -29,46 +35,56 @@ const schemas: Record<string, z.ZodString> = {
     .string()
     .regex(
       /^(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{6,16}$/,
-      "A senha deve conter entre 6 e 16 caracteres, incluir pelo menos um número e pelo menos um dos seguintes caracteres especiais: ! @ # $ % ^ & *."
+      "A senha deve conter entre 6 e 16 caracteres, incluir pelo menos um número e um caractere especial."
     ),
 
   telefone: z
     .string()
     .regex(
       /^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$/,
-      "O telefone deve conter o DDD (2 dígitos) seguido do número, podendo ter 8 ou 9 dígitos, ex: (11) 91234-5678 ou 11912345678."
+      "Telefone inválido. Ex: (11) 91234-5678"
     ),
 
   instagram: z
     .string()
     .regex(
       /^@(?!.*\.\.)(?!.*\.$)[a-zA-Z0-9._]{1,30}$/,
-      "O usuário do Instagram deve ter 1 a 30 caracteres, podendo conter letras, números, underscores e pontos, sem pontos no início/fim ou consecutivos, e tem que ter um @ no inicio."
+      "Usuário do Instagram inválido."
     ),
 
   obrigatorio: z.string().min(1, "Preencha um valor"),
 };
 
+function obterSchema(tipoValidacao: TipoValidacao): z.ZodString | null {
+  if (tipoValidacao === false) return null;
+
+  if (typeof tipoValidacao === "string") {
+    return schemasFixos[tipoValidacao] ?? null;
+  }
+
+  if (tipoValidacao.tipo === "obrigatorioMinMax") {
+    return z
+      .string()
+      .min(tipoValidacao.min, `Mínimo de ${tipoValidacao.min} caracteres`)
+      .max(tipoValidacao.max, `Máximo de ${tipoValidacao.max} caracteres`);
+  }
+
+  return null;
+}
+
 const useForm = (tipoValidacao: TipoValidacao): UseFormRetorno => {
-  const [value, setValue] = React.useState<string>("");
+  const [value, setValue] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
 
-  function validar(valorParaValidar: string): boolean {
-    // Validação desabilitada
-    if (tipoValidacao === false) {
-      setError(null);
-      return true;
-    }
-
-    // Validação com Zod
-    const schema = schemas[tipoValidacao];
+  function validar(valor: string): boolean {
+    const schema = obterSchema(tipoValidacao);
 
     if (!schema) {
       setError(null);
       return true;
     }
 
-    const resultado = schema.safeParse(valorParaValidar);
+    const resultado = schema.safeParse(valor);
 
     if (!resultado.success) {
       setError(resultado.error.issues[0].message);
@@ -79,7 +95,7 @@ const useForm = (tipoValidacao: TipoValidacao): UseFormRetorno => {
     return true;
   }
 
-  function onChange(event: React.ChangeEvent<HTMLInputElement>): void {
+  function onChange(event: React.ChangeEvent<HTMLInputElement>) {
     const novoValor = event.target.value;
     if (error) validar(novoValor);
     setValue(novoValor);
