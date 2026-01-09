@@ -1,6 +1,6 @@
 import { apiUpload } from "@/services/api";
 
-export async function criarAvatarUsuario(
+export async function atualizarAvatarUsuario(
   formData: FormData,
   signal?: AbortSignal
 ) {

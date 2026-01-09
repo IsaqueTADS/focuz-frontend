@@ -1,24 +1,24 @@
 import React from "react";
 
-import { criarAvatarUsuario } from "../services/criar-avatar-usuario";
+import { atualizarAvatarUsuario } from "../services/atualizar-avatar-usuario";
 
 interface IUseAvatar {
   loading: boolean;
   error: string | null;
 }
 
-export function useEventoUnico(formData: FormData): IUseAvatar {
+export function useAtualziarAvatar(formData: FormData): IUseAvatar {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     const controller = new AbortController();
 
-    async function criarAvatarUsuarioFetch() {
+    async function atualizarAvatarUsuarioFetch() {
       try {
         setLoading(true);
 
-        await criarAvatarUsuario(formData, controller.signal);
+        await atualizarAvatarUsuario(formData, controller.signal);
 
         setError(null);
       } catch (err) {
@@ -31,7 +31,7 @@ export function useEventoUnico(formData: FormData): IUseAvatar {
       }
     }
 
-    criarAvatarUsuarioFetch();
+    atualizarAvatarUsuarioFetch();
 
     return () => {
       controller.abort();
