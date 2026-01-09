@@ -29,22 +29,13 @@ import { useEventosUsuario } from "@/domains/eventos/hooks/use-eventos-usuario";
 import { useClock } from "@/hooks/useClock";
 import { abreviarNumero } from "@/utils/abreviar-numero";
 import { formartarData } from "@/utils/formatar-data";
+import { obterIniciais } from "@/utils/obter-iniciais";
 
 export function PerfilUsuario() {
   const { data } = useUsuario();
   const horarioAtual = useClock();
   const [periodo, setPeriodo] =
     React.useState<PeriodoFiltroEvento>("todo_periodo");
-
-  const obterIniciais = (nome?: string) => {
-    if (!nome) return "U";
-    return nome
-      .split(" ")
-      .map((n) => n[0])
-      .join("")
-      .toUpperCase()
-      .slice(0, 2);
-  };
 
   const obterPeriodoDia = () => {
     const hora = horarioAtual.getHours();

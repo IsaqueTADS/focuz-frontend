@@ -3,6 +3,7 @@ import { Camera, Save, User } from "lucide-react";
 import React from "react";
 
 import type { ImagemState } from "@/@types/imagem";
+import { BotaoLoading } from "@/components/botao-loading";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -11,11 +12,18 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useUsuario } from "@/contexts/usuario-context";
 import { useAtualizarAvatar } from "@/domains/usuarios/hooks/use-atualizar-avatar";
+import { useAtualizarNome } from "@/domains/usuarios/hooks/use-atualizar-nome";
+import Error from "@/helpers/error";
 import useForm from "@/hooks/use-form";
 import { obterIniciais } from "@/utils/obter-iniciais";
 
@@ -24,22 +32,33 @@ export function ConfigUsuarioPerfil() {
     vizualizacao: "",
     arquivo: null,
   });
+  const { buscarUsuario } = useUsuario();
   const nomeUsuario = useForm("obrigatorio");
   const { data } = useUsuario();
   const inputFileRef = React.useRef<HTMLInputElement>(null);
 
-  const { atualizarAvatar } = useAtualizarAvatar();
+  const { atualizarAvatar, loading } = useAtualizarAvatar();
+  const { atualizarNome, carregando } = useAtualizarNome();
 
-  React.useEffect(() => {
+  const nomeAntigo = React.useEffectEvent(() => {
     if (data?.nome) {
       nomeUsuario.setValue(data.nome);
     }
-  }, [data?.nome, nomeUsuario]);
+  });
 
-  function atualizarPerfil() {
-    if (avatar.arquivo && nomeUsuario) {
-      atualizarAvatar(avatar.arquivo);
+  React.useEffect(() => {
+    nomeAntigo();
+  }, []);
+
+  async function atualizarPerfil() {
+    if (avatar.arquivo) {
+      await atualizarAvatar(avatar.arquivo);
     }
+    if (nomeUsuario.validate()) {
+      await atualizarNome(nomeUsuario.value);
+    }
+
+    await buscarUsuario();
   }
 
   const imagemAtual =
@@ -96,16 +115,20 @@ export function ConfigUsuarioPerfil() {
                 <Camera className="w-4 h-4 mr-2" />
                 Alterar Foto
               </Button>
-              {avatar.arquivo && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="w-full"
-                  onClick={() => setAvatar({ vizualizacao: "", arquivo: null })}
-                >
-                  Remover Foto Selecionada
-                </Button>
-              )}
+              <div className="h-10">
+                {avatar.arquivo && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="w-full"
+                    onClick={() =>
+                      setAvatar({ vizualizacao: "", arquivo: null })
+                    }
+                  >
+                    Remover Foto Selecionada
+                  </Button>
+                )}
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -132,8 +155,18 @@ export function ConfigUsuarioPerfil() {
                   onChange={({ currentTarget }) =>
                     nomeUsuario.setValue(currentTarget.value)
                   }
+                  onBlur={nomeUsuario.onBlur}
                   className="mt-1.5"
+                  min={3}
+                  max={25}
                 />
+                <FieldDescription>
+                  Mínimo de 3 e máximo de 25 caracteres.
+                </FieldDescription>
+
+                <div className="h-5">
+                  <Error>{nomeUsuario.error}</Error>
+                </div>
               </Field>
             </FieldGroup>
 
@@ -161,10 +194,15 @@ export function ConfigUsuarioPerfil() {
           <Button variant="outline" className="sm:w-auto w-full">
             Cancelar
           </Button>
-          <Button className="sm:w-auto w-full" onClick={atualizarPerfil}>
-            <Save className="w-4 h-4 mr-2" />
-            Salvar Alterações
-          </Button>
+
+          {loading || carregando ? (
+            <BotaoLoading className="sm:w-45 w-full">Salvando..</BotaoLoading>
+          ) : (
+            <Button className="sm:w-45 w-full" onClick={atualizarPerfil}>
+              <Save className="w-4 h-4 mr-2" />
+              Salvar Alterações
+            </Button>
+          )}
         </div>
       </div>
     </div>

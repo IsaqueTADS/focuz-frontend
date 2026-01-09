@@ -3,13 +3,13 @@ import React from "react";
 import { atualizarAvatarUsuario } from "../services/atualizar-avatar-usuario";
 
 interface RetornoUseAtualizarAvatar {
-  carregando: boolean;
+  loading: boolean;
   erro: string | null;
   atualizarAvatar: (arquivo: File) => Promise<void>;
 }
 
 export function useAtualizarAvatar(): RetornoUseAtualizarAvatar {
-  const [carregando, setCarregando] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
   const [erro, setErro] = React.useState<string | null>(null);
 
   const atualizarAvatar = React.useCallback(async (arquivo: File) => {
@@ -19,7 +19,7 @@ export function useAtualizarAvatar(): RetornoUseAtualizarAvatar {
     formData.append("avatar", arquivo);
 
     try {
-      setCarregando(true);
+      setLoading(true);
       await atualizarAvatarUsuario(formData, controller.signal);
       setErro(null);
     } catch (err) {
@@ -27,12 +27,12 @@ export function useAtualizarAvatar(): RetornoUseAtualizarAvatar {
         setErro(err.message);
       }
     } finally {
-      setCarregando(false);
+      setLoading(false);
     }
   }, []);
 
   return {
-    carregando,
+    loading,
     erro,
     atualizarAvatar,
   };
