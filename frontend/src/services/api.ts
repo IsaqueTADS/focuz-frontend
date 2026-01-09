@@ -7,3 +7,9 @@ export const api = axios.create({
     "Content-Type": "application/json",
   },
 });
+
+export const apiUpload = axios.create({
+  baseURL: "http://localhost:3000/",
+  timeout: 8000, 
+  
+});
