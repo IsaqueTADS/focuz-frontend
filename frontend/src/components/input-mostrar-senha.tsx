@@ -5,7 +5,7 @@ import { Field, FieldLabel } from "./ui/field";
 import { Input } from "./ui/input";
 
 interface IInputMostrarSenha extends React.ComponentProps<"input"> {
-  label: string;
+  label?: string;
   id: string;
   className?: string;
 }

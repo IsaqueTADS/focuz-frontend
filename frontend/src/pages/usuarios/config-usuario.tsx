@@ -6,8 +6,8 @@ import { Card } from "@/components/ui/card";
 
 export function ConfigUsuario() {
   return (
-    <div className="max-w-7xl grid items-start grid-cols-4 gap-5 m-auto">
-      <Card className="gap-1 p-2">
+    <div className="max-w-7xl md:grid-cols-4 grid items-start grid-cols-1 gap-5 m-auto">
+      <Card className="md:flex-col  flex-row w-full gap-1 p-2">
         <NavLink
           to={"/perfil/config"}
           end
@@ -33,7 +33,7 @@ export function ConfigUsuario() {
         </NavLink>
       </Card>
 
-      <div className=" flex items-start justify-start col-span-3 p-0">
+      <div className=" md:col-span-3 flex items-start justify-start p-0">
         <Outlet />
       </div>
     </div>
