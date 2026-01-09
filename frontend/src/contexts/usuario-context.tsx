@@ -18,6 +18,7 @@ interface IUsuarioContexto {
     senha: string;
   }): Promise<void>;
   usuarioLogout(): void;
+  buscarUsuario(): Promise<void>;
 }
 
 const usuarioContexto = React.createContext<IUsuarioContexto | null>(null);
@@ -113,7 +114,15 @@ export function UsuarioProvider({ children }: React.PropsWithChildren) {
 
   return (
     <usuarioContexto.Provider
-      value={{ usuarioLogin, data, error, loading, login, usuarioLogout }}
+      value={{
+        usuarioLogin,
+        data,
+        error,
+        loading,
+        login,
+        usuarioLogout,
+        buscarUsuario,
+      }}
     >
       {children}
     </usuarioContexto.Provider>
