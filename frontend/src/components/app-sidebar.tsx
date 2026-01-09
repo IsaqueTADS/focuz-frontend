@@ -1,16 +1,9 @@
 import {
-  IconCamera,
   IconDashboard,
-  IconDatabase,
-  IconFileAi,
-  IconFileDescription,
-  IconFileWord,
-  IconHelp,
   IconListDetails,
-  IconReport,
-  IconSearch,
   IconSettings,
 } from "@tabler/icons-react";
+import { CalendarPlus, User } from "lucide-react";
 import * as React from "react";
 
 import { NavMain } from "@/components/nav-main";
@@ -30,105 +23,42 @@ import { useUsuario } from "@/contexts/usuario-context";
 import { BotaoLoginCadastro } from "./botao-login-cadastro";
 import { LogoFocuz } from "./logo-focuz";
 
-const data = {
-  navMain: [
-    {
-      title: "Home",
-      url: "/",
-      icon: IconDashboard,
-    },
-    {
-      title: "Eventos",
-      url: "/eventos",
-      icon: IconListDetails,
-    },
-  ],
-  navClouds: [
-    {
-      title: "Capture",
-      icon: IconCamera,
-      isActive: true,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Proposal",
-      icon: IconFileDescription,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Prompts",
-      icon: IconFileAi,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-  ],
-  navSecondary: [
-    {
-      title: "Settings",
-      url: "#",
-      icon: IconSettings,
-    },
-    {
-      title: "Get Help",
-      url: "#",
-      icon: IconHelp,
-    },
-    {
-      title: "Search",
-      url: "#",
-      icon: IconSearch,
-    },
-  ],
-  documents: [
-    {
-      name: "Data Library",
-      url: "#",
-      icon: IconDatabase,
-    },
-    {
-      name: "Reports",
-      url: "#",
-      icon: IconReport,
-    },
-    {
-      name: "Word Assistant",
-      url: "#",
-      icon: IconFileWord,
-    },
-  ],
-};
-
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { login } = useUsuario();
+  const { data } = useUsuario();
+
+  const dataApp = {
+    navMain: [
+      {
+        title: "Home",
+        url: "/",
+        icon: IconDashboard,
+      },
+      {
+        title: "Eventos",
+        url: "/eventos",
+        icon: IconListDetails,
+      },
+    ],
+    navSecondary: [
+      {
+        title: "Configurações",
+        url: "/perfil/config",
+        icon: IconSettings,
+      },
+      {
+        title: "Meus Eventos",
+        url: `/perfil/eventos/${data?.id}`,
+        icon: CalendarPlus,
+      },
+      {
+        title: "Meu perfil",
+        url: "/perfil",
+        icon: User,
+      },
+    ],
+  };
+
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
@@ -144,11 +74,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <NavMain items={dataApp.navMain} />
         {/* <NavDocuments items={data.documents} /> */}
 
         {login && (
-          <NavSecondary items={data.navSecondary} className="mt-auto" />
+          <NavSecondary items={dataApp.navSecondary} className="mt-auto" />
         )}
       </SidebarContent>
       <SidebarFooter>

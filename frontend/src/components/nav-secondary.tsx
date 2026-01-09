@@ -2,6 +2,7 @@
 
 import { type Icon } from "@tabler/icons-react";
 import * as React from "react";
+import { NavLink } from "react-router-dom";
 
 import {
   SidebarGroup,
@@ -26,14 +27,19 @@ export function NavSecondary({
       <SidebarGroupContent>
         <SidebarMenu>
           {items.map((item) => (
-            <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton asChild>
-                <a href={item.url}>
-                  <item.icon />
-                  <span>{item.title}</span>
-                </a>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            <NavLink end to={item.url} key={item.title}>
+              {({ isActive }) => (
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    tooltip={item.title}
+                    className={isActive ? "text-primary" : ""}
+                  >
+                    {item.icon && <item.icon />}
+                    <span>{item.title}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              )}
+            </NavLink>
           ))}
         </SidebarMenu>
       </SidebarGroupContent>
