@@ -18,7 +18,7 @@ export function useBuscarEstados(): IUseEventos {
   React.useEffect(() => {
     const controller = new AbortController();
 
-    async function buscarEventoUnicoFetch() {
+    async function buscarEstadosFetch() {
       try {
         setLoading(true);
 
@@ -36,7 +36,7 @@ export function useBuscarEstados(): IUseEventos {
       }
     }
 
-    buscarEventoUnicoFetch();
+    buscarEstadosFetch();
 
     return () => {
       controller.abort();

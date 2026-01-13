@@ -21,7 +21,7 @@ export function useBuscarCidadesPorEstado(
     if (!estadoId) return;
     const controller = new AbortController();
 
-    async function buscarEventoUnicoFetch() {
+    async function buscarcidadesPorEstadoFetch() {
       try {
         setLoading(true);
 
@@ -39,7 +39,7 @@ export function useBuscarCidadesPorEstado(
       }
     }
 
-    buscarEventoUnicoFetch();
+    buscarcidadesPorEstadoFetch();
 
     return () => {
       controller.abort();

@@ -1,4 +1,4 @@
-export interface CategoriaEvento {
+export interface CategoriasEvento {
   id: string;
   titulo: string;
 }
