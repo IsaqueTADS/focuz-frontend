@@ -1,11 +1,11 @@
 import React from "react";
 
-import type { Estado } from "@/@types/estados";
+import type { Cidade } from "@/@types/cidades";
 
 import { buscarCidadesPorEstado } from "../services/buscar-cidades-por-estado";
 
 interface RetornoUseBuscarCidadesPorEstado {
-  cidades: Estado[] | null;
+  cidades: Cidade[] | null;
   loading: boolean;
   error: string | null;
 }
@@ -13,7 +13,7 @@ interface RetornoUseBuscarCidadesPorEstado {
 export function useBuscarCidadesPorEstado(
   estadoId: string
 ): RetornoUseBuscarCidadesPorEstado {
-  const [cidades, setCidades] = React.useState<Estado[] | null>(null);
+  const [cidades, setCidades] = React.useState<Cidade[] | null>(null);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 

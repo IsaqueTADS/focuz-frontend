@@ -1,6 +1,8 @@
 import { Check, ChevronsUpDown } from "lucide-react";
 import * as React from "react";
 
+import type { Cidade, CidadeEstado } from "@/@types/cidades";
+import type { Estado } from "@/@types/estados";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -20,7 +22,7 @@ import { useBuscarEstados } from "@/domains/estados/hooks/use-buscar-estados";
 import { cn } from "@/lib/utils";
 
 interface SelectEstadoCidadeProps {
-  onCidadeChange?: (cidadeId: string) => void;
+  onCidadeChange: React.Dispatch<React.SetStateAction<CidadeEstado | null>>;
   className?: string;
 }
 
@@ -31,6 +33,9 @@ export function SelectEstadoCidade({
   const [openEstado, setOpenEstado] = React.useState(false);
   const [openCidade, setOpenCidade] = React.useState(false);
   const [selectedEstadoId, setSelectedEstadoId] = React.useState("");
+  const [selectedEstado, setSelectedEstado] = React.useState<Estado | null>(
+    null
+  );
   const [selectedCidadeId, setSelectedCidadeId] = React.useState("");
 
   const { estados } = useBuscarEstados();
@@ -39,15 +44,20 @@ export function SelectEstadoCidade({
   React.useEffect(() => {
     setSelectedCidadeId("");
     if (onCidadeChange) {
-      onCidadeChange("");
+      onCidadeChange(null);
     }
   }, [selectedEstadoId, onCidadeChange]);
 
-  const handleCidadeSelect = (cidadeId: string) => {
-    setSelectedCidadeId(cidadeId);
+  const handleCidadeSelect = ({ id, nome, estado_id }: Cidade) => {
+    setSelectedCidadeId(id);
     setOpenCidade(false);
-    if (onCidadeChange) {
-      onCidadeChange(cidadeId);
+    if (onCidadeChange && selectedEstado) {
+      onCidadeChange({
+        id,
+        nome,
+        estado_id,
+        estado: selectedEstado,
+      });
     }
   };
 
@@ -81,6 +91,11 @@ export function SelectEstadoCidade({
                       setSelectedEstadoId(
                         estado.id === selectedEstadoId ? "" : estado.id
                       );
+                      setSelectedEstado({
+                        id: estado.id,
+                        uf: estado.uf,
+                        nome: estado.nome,
+                      });
                       setOpenEstado(false);
                     }}
                   >
@@ -127,7 +142,13 @@ export function SelectEstadoCidade({
                   <CommandItem
                     key={cidade.id}
                     value={cidade.nome}
-                    onSelect={() => handleCidadeSelect(cidade.id)}
+                    onSelect={() =>
+                      handleCidadeSelect({
+                        id: cidade.id,
+                        nome: cidade.nome,
+                        estado_id: cidade.estado_id,
+                      })
+                    }
                   >
                     {cidade.nome}
                     <Check
