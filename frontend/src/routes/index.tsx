@@ -60,7 +60,10 @@ export function AppRoutes() {
             <Route path="mapa" element={<MapaEventoUnico />} />
           </Route>
 
-          <Route path="criar" element={<PaginaCriarEvento />} />
+          <Route path="criar" element={<ProtectRoute><PaginaCriarEvento /></ProtectRoute>} />
+
+
+          
         </Route>
 
         {/* Not found */}

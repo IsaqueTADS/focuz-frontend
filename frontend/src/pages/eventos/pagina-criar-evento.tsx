@@ -97,7 +97,9 @@ export function PaginaCriarEvento() {
     return (
       tituloForm.value.trim() !== "" &&
       !tituloForm.error &&
-      imagem?.arquivo !== undefined &&
+      descricaoForm.value.trim() !== "" &&
+      !descricaoForm.error &&
+      imagem?.arquivo instanceof File &&
       cidade !== null &&
       coordenadas !== null &&
       local !== undefined &&
@@ -115,42 +117,35 @@ export function PaginaCriarEvento() {
     categoria,
     dataHoraSelecionadaInicio,
     dataHoraSelecionadaFim,
+    descricaoForm,
   ]);
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     const formData = new FormData();
-    if (
-      imagem?.arquivo &&
-      dataHoraSelecionadaInicio &&
-      dataHoraSelecionadaFim &&
-      cidade &&
-      coordenadas
-    ) {
-      formData.append("banner_evento", imagem?.arquivo || "");
-      formData.append("titulo", tituloForm.value);
-      formData.append("descricao", descricaoForm.value);
-      formData.append("isEventoPago", pago.toString());
-      formData.append(
-        "dataHoraInicio",
-        dataHoraSelecionadaInicio?.toISOString()
-      );
-      formData.append("dataHoraFim", dataHoraSelecionadaFim?.toISOString());
-      formData.append("latitude", coordenadas?.latitude.toString());
-      formData.append("longitude", coordenadas?.longitude.toString());
-      formData.append("categoriaEventoId", categoria);
-      formData.append("cidadeId", cidade.id);
+
+    if (imagem?.arquivo) {
+      console.log(imagem.arquivo);
+      formData.append("banner_evento", imagem.arquivo);
     }
 
+    formData.append("titulo", tituloForm.value);
+    formData.append("descricao", descricaoForm.value);
+    formData.append("isEventoPago", pago.toString());
+    formData.append("dataHoraInicio", dataHoraSelecionadaInicio!.toISOString());
+    formData.append("dataHoraFim", dataHoraSelecionadaFim!.toISOString());
+    formData.append("latitude", coordenadas!.latitude.toString());
+    formData.append("longitude", coordenadas!.longitude.toString());
+    formData.append("categoriaEventoId", categoria);
+    formData.append("cidadeId", cidade!.id);
+
     await criarEventoFetch(formData);
-    if (error) {
-      navigate(`/perfil/eventos/${data?.id}`);
-    }
+    // if (error) {
+    //   navigate(`/perfil/eventos/${data?.id}`);
+    // }
   }
 
   const inputFileRef = React.useRef<HTMLInputElement>(null);
-
-  console.log(imagem);
 
   return (
     <div className="container max-w-4xl px-4 py-8 mx-auto">

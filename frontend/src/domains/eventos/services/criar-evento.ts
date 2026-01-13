@@ -1,7 +1,7 @@
-import { api } from "@/services/api";
+import { apiUpload } from "@/services/api";
 
 export async function criarEvento(formData: FormData, signal?: AbortSignal) {
-  const response = await api.post(`/eventos/criar`, formData, {
+  const response = await apiUpload.post(`/eventos/criar`, formData, {
     signal,
   });
 
