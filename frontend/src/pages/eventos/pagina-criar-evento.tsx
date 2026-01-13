@@ -1,9 +1,19 @@
-import { Calendar, Clock, ImagePlus, Mail, MapPin, Phone, Trash2, X } from "lucide-react";
+import {
+  Calendar,
+  Clock,
+  ImagePlus,
+  Mail,
+  MapPin,
+  Phone,
+  Trash2,
+  X,
+} from "lucide-react";
 import React from "react";
 
 import type { CidadeEstado } from "@/@types/cidades";
 import type { Coordenadas } from "@/@types/geo";
 import type { ImagemState } from "@/@types/imagem";
+import { BotaoLoading } from "@/components/botao-loading";
 import { MapaEvento } from "@/components/mapas/mapa-evento";
 import { SelectCategoria } from "@/components/select-categoria";
 import SelectDataHora from "@/components/select-data-hora";
@@ -29,6 +39,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { useCriarEvento } from "@/domains/eventos/hooks/use-criar-evento";
 import Error from "@/helpers/error";
 import useForm from "@/hooks/use-form";
 import { buscarCoordenadasCidade } from "@/services/geocoding";
@@ -55,6 +66,8 @@ export function PaginaCriarEvento() {
     React.useState<Date | null>(null);
   const [dataHoraSelecionadaFim, setDataHoraSelecionadaFim] =
     React.useState<Date | null>(null);
+
+  const { criarEventoFetch, loading } = useCriarEvento();
 
   React.useEffect(() => {
     if (!local) return;
@@ -94,6 +107,8 @@ export function PaginaCriarEvento() {
       formData.append("categoriaEventoId", categoria);
       formData.append("cidadeId", cidade.id);
     }
+
+    await criarEventoFetch(formData);
   }
 
   const inputFileRef = React.useRef<HTMLInputElement>(null);
@@ -275,7 +290,7 @@ export function PaginaCriarEvento() {
                   {enderecoTexto && (
                     <div className="bg-muted/50 p-3 rounded-lg">
                       <p className="flex items-center gap-2 text-sm">
-                        <MapPin className="text-primary flex-shrink-0 w-4 h-4" />
+                        <MapPin className="text-primary shrink-0 w-4 h-4" />
                         {enderecoTexto}
                       </p>
                     </div>
@@ -384,7 +399,7 @@ export function PaginaCriarEvento() {
                       alt="Preview do banner"
                       className="object-cover w-full h-full"
                     />
-                    <div className="absolute top-2 right-2">
+                    <div className="top-2 right-2 absolute">
                       <Button
                         type="button"
                         variant="destructive"
@@ -451,9 +466,13 @@ export function PaginaCriarEvento() {
           <Button variant="outline" type="button" className="sm:w-auto w-full">
             Cancelar
           </Button>
-          <Button type="submit" className="sm:w-auto w-full">
-            Criar Evento
-          </Button>
+          {loading ? (
+            <BotaoLoading>Criando...</BotaoLoading>
+          ) : (
+            <Button type="submit" className="sm:w-auto w-full">
+              Criar Evento
+            </Button>
+          )}
         </div>
       </form>
     </div>
