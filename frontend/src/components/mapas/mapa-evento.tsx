@@ -3,6 +3,7 @@ import "leaflet/dist/leaflet.css";
 
 import { MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
+import React from "react";
 import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
 
 import type { Coordenadas } from "@/@types/geo";
@@ -18,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { buscarCoordenadasPorTexto } from "@/services/geocoding";
+import { buscarEnderecoPorCoordenadas } from "@/services/reverseGeocoding";
 
 import { CentralizarMapa } from "./centralizar-mapa";
 
@@ -63,11 +65,24 @@ export function MapaEvento({
   const [posicao, setPosicao] = useState<Coordenadas | undefined>(valor);
   const [busca, setBusca] = useState("");
   const [aberto, setAberto] = useState(false);
+  const [enderecoTexto, setEnderecoTexto] = React.useState<string | null>(null);
 
   // Sincroniza quando vem valor externo (ex: editar evento)
-  useEffect(() => {
+  React.useEffect(() => {
     setPosicao(valor);
   }, [valor]);
+
+  React.useEffect(() => {
+    if (!posicao) return;
+
+    buscarEnderecoPorCoordenadas(posicao.latitude, posicao.longitude)
+      .then((endereco) => {
+        setEnderecoTexto(endereco.enderecoCompleto ?? null);
+      })
+      .catch(() => {
+        setEnderecoTexto(null);
+      });
+  }, [posicao]);
 
   async function pesquisarEndereco() {
     if (!busca.trim()) return;
@@ -93,7 +108,7 @@ export function MapaEvento({
       <DialogTrigger asChild>
         <Button
           variant="outline"
-          className="justify-start w-auto p-6 font-normal text-left "
+          className=" justify-start w-auto p-6 font-normal text-left"
           type="button"
         >
           <MapPin className="shrink-0 w-4 h-4 mr-2" />
@@ -186,6 +201,7 @@ export function MapaEvento({
                     <div className="flex flex-col gap-0.5 text-[10px] md:text-xs text-muted-foreground">
                       <span>Lat: {posicao.latitude.toFixed(6)}</span>
                       <span>Long: {posicao.longitude.toFixed(6)}</span>
+                      <span>Endereço final: {enderecoTexto}</span>
                     </div>
                   </div>
                 </div>
