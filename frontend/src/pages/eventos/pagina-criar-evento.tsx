@@ -1,3 +1,4 @@
+import { SelectCategoria } from "@/components/select-categoria";
 import { SelectEstadoCidade } from "@/components/select-estado-cidade";
 import { useBuscarCategorias } from "@/domains/categorias/hooks/use-buscar-categorias";
 
@@ -8,7 +9,14 @@ export function PaginaCriarEvento() {
 
   return (
     <div className="max-w-7xl md:grid-cols-4 grid items-start grid-cols-1 gap-5 m-auto">
-      <SelectEstadoCidade />
+      <div className="">
+        
+          <SelectEstadoCidade />
+       
+       
+          <SelectCategoria />
+       
+      </div>
     </div>
   );
 }
