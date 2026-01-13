@@ -73,7 +73,7 @@ export function PaginaMapaEventoUnico() {
           {/* Mapa - Ocupa 2 colunas */}
           <div className="lg:col-span-2">
             <Card className=" justify-center h-full p-0 ">
-              <CardContent className="h-125 lg:h-full flex items-center justify-center p-0">
+              <CardContent className="h-125 lg:h-full flex items-center justify-center p-0 rounded-2xl">
                 <MapaEventoUnico
                   centro={{
                     latitude: +evento.latitude,
@@ -102,6 +102,13 @@ export function PaginaMapaEventoUnico() {
                       <p>
                         <span className="font-medium">Rua: </span>
                         {endereco.rua}
+                        {endereco.numero && `, ${endereco.numero}`}
+                      </p>
+                    )}
+                    {endereco.numero && (
+                      <p>
+                        <span className="font-medium">Numero: </span>
+                        {endereco.numero}
                         {endereco.numero && `, ${endereco.numero}`}
                       </p>
                     )}
