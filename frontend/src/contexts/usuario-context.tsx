@@ -59,7 +59,7 @@ export function UsuarioProvider({ children }: React.PropsWithChildren) {
         senha,
       });
       window.localStorage.setItem("token", response.data.token);
-      navigate("/");
+      navigate("/perfil");
       buscarUsuario();
       setLogin(true);
     } catch (err) {

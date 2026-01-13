@@ -8,7 +8,7 @@ export function Login() {
   const { login } = useUsuario();
 
   if (login) {
-    return <Navigate to={"/"} />;
+    return <Navigate to={"/perfil"} />;
   }
   return (
     <>
