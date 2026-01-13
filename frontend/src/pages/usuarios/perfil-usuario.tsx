@@ -63,7 +63,6 @@ export function PerfilUsuario() {
 
   return (
     <div className="lg:grid-cols-3 grid w-full grid-cols-1 gap-4">
-      {/* Card do Perfil */}
       <Card className=" flex flex-col">
         <CardHeader className=" pb-4">
           <div className=" flex flex-col items-center justify-center gap-4">
@@ -113,8 +112,6 @@ export function PerfilUsuario() {
           </div>
         </CardContent>
       </Card>
-
-      {/* Card do Relógio */}
       <Card className="flex flex-col">
         <CardHeader className="flex flex-col items-center justify-center flex-1 pb-6 space-y-3">
           <div className="text-muted-foreground flex items-center gap-2 text-xs">
@@ -135,8 +132,6 @@ export function PerfilUsuario() {
           </p>
         </CardHeader>
       </Card>
-
-      {/* Card do Calendário */}
       <Card className="flex flex-col">
         <CardContent className="flex items-center justify-center =pb-4">
           <Calendar
@@ -163,8 +158,6 @@ export function PerfilUsuario() {
           />
         </CardContent>
       </Card>
-
-      {/* Card do Gráfico */}
       <Card className="lg:col-span-3 col-span-1 p-5 @container/card">
         <CardHeader className="mb-3">
           <CardTitle>Eventos mais acessados</CardTitle>

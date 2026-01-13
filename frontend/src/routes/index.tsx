@@ -4,6 +4,7 @@ import PaginaNotFound from "@/components/pagina-notfound";
 import PaginaDashboard from "@/pages/dashboard/pagina-dashboard";
 import { Eventos } from "@/pages/eventos/eventos";
 import { MapaEventoUnico } from "@/pages/eventos/mapa-evento-unico";
+import { PaginaCriarEvento } from "@/pages/eventos/pagina-criar-evento";
 import { PaginaEvento } from "@/pages/eventos/pagina-evento";
 import { PaginaEventoUnico } from "@/pages/eventos/pagina-evento-unico";
 import { PaginaEventoPrincipal } from "@/pages/eventos/pagina-eventos-principal";
@@ -58,6 +59,8 @@ export function AppRoutes() {
             <Route index element={<PaginaEventoUnico />} />
             <Route path="mapa" element={<MapaEventoUnico />} />
           </Route>
+
+          <Route path="criar" element={<PaginaCriarEvento />} />
         </Route>
 
         {/* Not found */}
