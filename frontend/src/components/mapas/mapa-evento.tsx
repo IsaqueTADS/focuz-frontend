@@ -7,6 +7,8 @@ import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
 import type { Coordenadas } from "@/@types/geo";
 import { buscarCoordenadasPorTexto } from "@/services/geocoding";
 
+import { CentralizarMapa } from "./centralizar-mapa";
+
 // =====================
 // Tipos
 // =====================
@@ -14,6 +16,8 @@ type Props = {
   centro: Coordenadas;
   valor?: Coordenadas;
   aoSelecionar: (coords: Coordenadas) => void;
+  estado: string;
+  cidade: string;
 };
 
 // =====================
@@ -37,9 +41,13 @@ function CapturarClique({
 }
 
 // =====================
-// Componente principal
-// =====================
-export function MapaEvento({ centro, valor, aoSelecionar }: Props) {
+export function MapaEvento({
+  centro,
+  valor,
+  aoSelecionar,
+  estado,
+  cidade,
+}: Props) {
   const [posicao, setPosicao] = useState<Coordenadas | undefined>(valor);
   const [busca, setBusca] = useState("");
 
@@ -53,7 +61,7 @@ export function MapaEvento({ centro, valor, aoSelecionar }: Props) {
 
     console.log(busca);
 
-    const coords = await buscarCoordenadasPorTexto(busca);
+    const coords = await buscarCoordenadasPorTexto(busca, cidade, estado);
 
     console.log(coords);
     if (!coords) return;
@@ -98,7 +106,10 @@ export function MapaEvento({ centro, valor, aoSelecionar }: Props) {
           />
 
           {posicao && (
-            <Marker position={[posicao.latitude, posicao.longitude]} />
+            <>
+              <Marker position={[posicao.latitude, posicao.longitude]} />
+              <CentralizarMapa posicao={posicao} />
+            </>
           )}
         </MapContainer>
       </div>

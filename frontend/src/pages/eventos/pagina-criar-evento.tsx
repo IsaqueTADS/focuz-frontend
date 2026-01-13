@@ -41,6 +41,8 @@ export function PaginaCriarEvento() {
           }}
           valor={local}
           aoSelecionar={setLocal}
+          estado={"Minas Gerais"}
+          cidade={"Virgem da Lapa"}
         />
       </div>
       <div>
