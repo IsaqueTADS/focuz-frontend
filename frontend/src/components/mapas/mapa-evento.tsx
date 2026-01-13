@@ -108,25 +108,25 @@ export function MapaEvento({
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="max-w-6xl h-[90vh] flex flex-col p-0">
-        <DialogHeader className="px-6 pt-6 pb-4">
-          <DialogTitle>Selecionar Localização do Evento</DialogTitle>
-          <DialogDescription>
+      <DialogContent className="max-w-[95vw] md:max-w-[85vw] lg:max-w-[75vw] w-full h-[95vh] md:h-[90vh] flex flex-col p-0">
+        <DialogHeader className="px-4 md:px-6 pt-4 md:pt-6 pb-3 md:pb-4">
+          <DialogTitle className="text-lg md:text-xl">Selecionar Localização do Evento</DialogTitle>
+          <DialogDescription className="text-xs md:text-sm">
             Clique no mapa para marcar a localização ou pesquise por endereço
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex-1 flex flex-col gap-4 px-6 pb-6 overflow-hidden">
+        <div className="flex-1 flex flex-col gap-3 md:gap-4 px-4 md:px-6 pb-4 md:pb-6 overflow-hidden">
           {/* Campo de Pesquisa */}
-          <div className="space-y-2">
-            <Label htmlFor="busca-endereco">Pesquisar Endereço</Label>
+          <div className="space-y-1.5 md:space-y-2">
+            <Label htmlFor="busca-endereco" className="text-xs md:text-sm">Pesquisar Endereço</Label>
             <div className="flex gap-2">
               <Input
                 id="busca-endereco"
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
-                placeholder={`Ex: ${cidade}, ${estado} ou Rua tal, ${estado}`}
-                className="flex-1"
+                placeholder={`Ex: ${cidade}, ${estado}`}
+                className="flex-1 text-sm"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     e.preventDefault();
@@ -134,7 +134,7 @@ export function MapaEvento({
                   }
                 }}
               />
-              <Button type="button" onClick={pesquisarEndereco}>
+              <Button type="button" onClick={pesquisarEndereco} className="text-sm px-3 md:px-4">
                 Buscar
               </Button>
             </div>
@@ -167,20 +167,23 @@ export function MapaEvento({
 
           {/* Informações da Localização */}
           {posicao && (
-            <div className="rounded-lg border bg-muted/50 p-4">
-              <div className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                <div className="space-y-1 flex-1 min-w-0">
-                  <p className="text-sm font-medium">Localização Selecionada</p>
-                  <div className="flex flex-col sm:flex-row sm:gap-4 text-xs text-muted-foreground">
-                    <span>Latitude: {posicao.latitude.toFixed(6)}</span>
-                    <span>Longitude: {posicao.longitude.toFixed(6)}</span>
+            <div className="rounded-lg border bg-muted/50 p-3 md:p-4">
+              <div className="flex flex-col md:flex-row items-start gap-3">
+                <div className="flex items-start gap-3 flex-1 min-w-0">
+                  <MapPin className="h-4 w-4 md:h-5 md:w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <div className="space-y-1 flex-1 min-w-0">
+                    <p className="text-xs md:text-sm font-medium">Localização Selecionada</p>
+                    <div className="flex flex-col gap-0.5 text-[10px] md:text-xs text-muted-foreground">
+                      <span>Lat: {posicao.latitude.toFixed(6)}</span>
+                      <span>Long: {posicao.longitude.toFixed(6)}</span>
+                    </div>
                   </div>
                 </div>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setAberto(false)}
+                  className="w-full md:w-auto text-xs md:text-sm"
                 >
                   Confirmar
                 </Button>
