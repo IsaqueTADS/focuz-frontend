@@ -1,4 +1,4 @@
-import axios, { AxiosError } from "axios";
+import axios from "axios";
 import React from "react";
 
 import { atualizarSenhaUsuario } from "../services/atualizar-senha-usuario";
