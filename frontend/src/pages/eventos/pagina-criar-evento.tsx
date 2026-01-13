@@ -5,12 +5,16 @@ import type { Coordenadas } from "@/@types/geo";
 import { MapaEvento } from "@/components/mapas/mapa-evento";
 import { SelectCategoria } from "@/components/select-categoria";
 import { SelectEstadoCidade } from "@/components/select-estado-cidade";
+import { buscarCoordenadasCidade } from "@/services/geocoding";
 import { buscarEnderecoPorCoordenadas } from "@/services/reverseGeocoding";
 
 export function PaginaCriarEvento() {
   const [local, setLocal] = React.useState<Coordenadas | undefined>();
   const [enderecoTexto, setEnderecoTexto] = React.useState<string | null>(null);
   const [cidade, setCidade] = React.useState<CidadeEstado | null>(null);
+  const [coordenadas, setCoordenadas] = React.useState<Coordenadas | null>(
+    null
+  );
 
   React.useEffect(() => {
     if (!local) return;
@@ -24,6 +28,14 @@ export function PaginaCriarEvento() {
       });
   }, [local]);
 
+  React.useEffect(() => {
+    if (!cidade) return;
+
+    buscarCoordenadasCidade(cidade.nome, cidade.estado.nome).then((res) =>
+      setCoordenadas(res ?? null)
+    );
+  }, [cidade]);
+
   return (
     <div className="">
       <div className="">
@@ -32,11 +44,11 @@ export function PaginaCriarEvento() {
         <SelectCategoria />
       </div>
       <div className="h-10">
-        {cidade && (
+        {cidade && coordenadas && (
           <MapaEvento
             centro={{
-              latitude: -16.8075,
-              longitude: -42.3436,
+              latitude: coordenadas?.latitude,
+              longitude: coordenadas?.longitude,
             }}
             valor={local}
             aoSelecionar={setLocal}
