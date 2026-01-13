@@ -3,11 +3,11 @@ import { Route, Routes } from "react-router-dom";
 import PaginaNotFound from "@/components/pagina-notfound";
 import PaginaDashboard from "@/pages/dashboard/pagina-dashboard";
 import { Eventos } from "@/pages/eventos/eventos";
-import { MapaEventoUnico } from "@/pages/eventos/mapa-evento-unico";
 import { PaginaCriarEvento } from "@/pages/eventos/pagina-criar-evento";
 import { PaginaEvento } from "@/pages/eventos/pagina-evento";
 import { PaginaEventoUnico } from "@/pages/eventos/pagina-evento-unico";
 import { PaginaEventoPrincipal } from "@/pages/eventos/pagina-eventos-principal";
+import { PaginaMapaEventoUnico } from "@/pages/eventos/pagina-mapa-evento-unico";
 import { PaginaPrincipal } from "@/pages/home/pagina-principal";
 import { Login } from "@/pages/login/login";
 import PaginaLogin from "@/pages/login/pagina-login";
@@ -57,13 +57,17 @@ export function AppRoutes() {
 
           <Route path=":eventoId" element={<PaginaEvento />}>
             <Route index element={<PaginaEventoUnico />} />
-            <Route path="mapa" element={<MapaEventoUnico />} />
+            <Route path="mapa" element={<PaginaMapaEventoUnico />} />
           </Route>
 
-          <Route path="criar" element={<ProtectRoute><PaginaCriarEvento /></ProtectRoute>} />
-
-
-          
+          <Route
+            path="criar"
+            element={
+              <ProtectRoute>
+                <PaginaCriarEvento />
+              </ProtectRoute>
+            }
+          />
         </Route>
 
         {/* Not found */}
