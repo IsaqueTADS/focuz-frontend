@@ -1,3 +1,4 @@
+import { SelectEstadoCidade } from "@/components/select-estado-cidade";
 import { useBuscarCidadesPorEstado } from "@/domains/cidades/hooks/use-buscar-cidades-por-estado";
 import { useBuscarEstados } from "@/domains/estados/hooks/use-buscar-estados";
 
@@ -10,6 +11,12 @@ export function PaginaCriarEvento() {
   console.log(cidades);
   console.log(estados);
   return (
-    <div className="max-w-7xl md:grid-cols-4 grid items-start grid-cols-1 gap-5 m-auto"></div>
+    <div className="max-w-7xl md:grid-cols-4 grid items-start grid-cols-1 gap-5 m-auto">
+
+      <SelectEstadoCidade />
+
+
+
+    </div>
   );
 }

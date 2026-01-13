@@ -1,0 +1,150 @@
+import { Check, ChevronsUpDown } from "lucide-react";
+import * as React from "react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { useBuscarCidadesPorEstado } from "@/domains/cidades/hooks/use-buscar-cidades-por-estado";
+import { useBuscarEstados } from "@/domains/estados/hooks/use-buscar-estados";
+import { cn } from "@/lib/utils";
+
+interface SelectEstadoCidadeProps {
+  onCidadeChange?: (cidadeId: string) => void;
+  className?: string;
+}
+
+export function SelectEstadoCidade({
+  onCidadeChange,
+  className,
+}: SelectEstadoCidadeProps) {
+  const [openEstado, setOpenEstado] = React.useState(false);
+  const [openCidade, setOpenCidade] = React.useState(false);
+  const [selectedEstadoId, setSelectedEstadoId] = React.useState("");
+  const [selectedCidadeId, setSelectedCidadeId] = React.useState("");
+
+  const { estados } = useBuscarEstados();
+  const { cidades } = useBuscarCidadesPorEstado(selectedEstadoId);
+
+  React.useEffect(() => {
+    setSelectedCidadeId("");
+    if (onCidadeChange) {
+      onCidadeChange("");
+    }
+  }, [selectedEstadoId, onCidadeChange]);
+
+  const handleCidadeSelect = (cidadeId: string) => {
+    setSelectedCidadeId(cidadeId);
+    setOpenCidade(false);
+    if (onCidadeChange) {
+      onCidadeChange(cidadeId);
+    }
+  };
+
+  return (
+    <div className={cn("flex gap-4", className)}>
+      <Popover open={openEstado} onOpenChange={setOpenEstado}>
+        <PopoverTrigger asChild>
+          <Button
+            variant="outline"
+            role="combobox"
+            aria-expanded={openEstado}
+            className="w-50 justify-between"
+          >
+            {selectedEstadoId
+              ? estados?.find((estado) => estado.id === selectedEstadoId)?.nome
+              : "Selecione o estado..."}
+            <ChevronsUpDown className="opacity-50" />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent className="w-50 p-0">
+          <Command>
+            <CommandInput placeholder="Buscar estado..." className="h-9" />
+            <CommandList>
+              <CommandEmpty>Nenhum estado encontrado.</CommandEmpty>
+              <CommandGroup>
+                {estados?.map((estado) => (
+                  <CommandItem
+                    key={estado.id}
+                    value={estado.nome}
+                    onSelect={() => {
+                      setSelectedEstadoId(
+                        estado.id === selectedEstadoId ? "" : estado.id
+                      );
+                      setOpenEstado(false);
+                    }}
+                  >
+                    {estado.nome}
+                    <Check
+                      className={cn(
+                        "ml-auto",
+                        selectedEstadoId === estado.id
+                          ? "opacity-100"
+                          : "opacity-0"
+                      )}
+                    />
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </PopoverContent>
+      </Popover>
+
+      {/* Select Cidade */}
+      <Popover open={openCidade} onOpenChange={setOpenCidade}>
+        <PopoverTrigger asChild>
+          <Button
+            variant="outline"
+            role="combobox"
+            aria-expanded={openCidade}
+            className="w-50 justify-between"
+            disabled={!selectedEstadoId}
+          >
+            {selectedCidadeId
+              ? cidades?.find((cidade) => cidade.id === selectedCidadeId)?.nome
+              : "Selecione a cidade..."}
+            <ChevronsUpDown className="opacity-50" />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent className="w-50 p-0">
+          <Command>
+            <CommandInput placeholder="Buscar cidade..." className="h-9" />
+            <CommandList>
+              <CommandEmpty>Nenhuma cidade encontrada.</CommandEmpty>
+              <CommandGroup>
+                {cidades?.map((cidade) => (
+                  <CommandItem
+                    key={cidade.id}
+                    value={cidade.nome}
+                    onSelect={() => handleCidadeSelect(cidade.id)}
+                  >
+                    {cidade.nome}
+                    <Check
+                      className={cn(
+                        "ml-auto",
+                        selectedCidadeId === cidade.id
+                          ? "opacity-100"
+                          : "opacity-0"
+                      )}
+                    />
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}

@@ -18,6 +18,7 @@ export function useBuscarCidadesPorEstado(
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
+    if (!estadoId) return;
     const controller = new AbortController();
 
     async function buscarEventoUnicoFetch() {
