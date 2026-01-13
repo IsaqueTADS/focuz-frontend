@@ -140,9 +140,9 @@ export function PaginaCriarEvento() {
     formData.append("cidadeId", cidade!.id);
 
     await criarEventoFetch(formData);
-    // if (error) {
-    //   navigate(`/perfil/eventos/${data?.id}`);
-    // }
+    if (!error) {
+      navigate(`/perfil/eventos/${data?.id}`);
+    }
   }
 
   const inputFileRef = React.useRef<HTMLInputElement>(null);

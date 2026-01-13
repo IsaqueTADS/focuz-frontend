@@ -26,7 +26,7 @@ export function PaginaEvento() {
 
   return (
     <section className="flex flex-col gap-0 p-2">
-      <header className="flex justify-between w-full max-w-7xl mx-auto space-y-6">
+      <nav className="flex justify-between w-full max-w-7xl mx-auto space-y-6 flex-wrap ">
         <Tabs defaultValue="meuperfil" className="md:mb-6 mb-4">
           <TabsList>
             <TabsTrigger value="meuperfil" asChild>
@@ -46,7 +46,7 @@ export function PaginaEvento() {
             </Button>
           </Link>
         )}
-      </header>
+      </nav>
 
       <div>
         <Outlet />

@@ -21,8 +21,8 @@ const chartConfig = {
 
 export function GraficoAcessosEventos({ eventos }: PropsGraficoAcessosEventos) {
   return (
-    <div className="h-85 w-full">
-      <ChartContainer config={chartConfig} className="h-85 w-full">
+    <div className="h-85 w-full md:min-h-150 md:mb-5">
+      <ChartContainer config={chartConfig} className="h-full w-full ">
         <BarChart data={eventos} layout="vertical">
           <XAxis
             type="number"
