@@ -19,7 +19,7 @@ import { useBuscarCategorias } from "@/domains/categorias/hooks/use-buscar-categ
 import { cn } from "@/lib/utils";
 
 interface SelectCategoriaProps {
-  onCategoriaChange?: (categoriaId: string) => void;
+  onCategoriaChange: (categoriaId: string) => void;
   className?: string;
 }
 
