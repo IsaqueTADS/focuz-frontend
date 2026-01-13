@@ -2,7 +2,6 @@
 import "leaflet/dist/leaflet.css";
 
 import { MapPin } from "lucide-react";
-import { useEffect, useState } from "react";
 import React from "react";
 import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
 
@@ -62,9 +61,9 @@ export function MapaEvento({
   estado,
   cidade,
 }: Props) {
-  const [posicao, setPosicao] = useState<Coordenadas | undefined>(valor);
-  const [busca, setBusca] = useState("");
-  const [aberto, setAberto] = useState(false);
+  const [posicao, setPosicao] = React.useState<Coordenadas | undefined>(valor);
+  const [busca, setBusca] = React.useState("");
+  const [aberto, setAberto] = React.useState(false);
   const [enderecoTexto, setEnderecoTexto] = React.useState<string | null>(null);
 
   // Sincroniza quando vem valor externo (ex: editar evento)

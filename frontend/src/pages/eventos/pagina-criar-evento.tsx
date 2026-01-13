@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 import type { CidadeEstado } from "@/@types/cidades";
 import type { Coordenadas } from "@/@types/geo";
@@ -39,11 +40,17 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { useUsuario } from "@/contexts/usuario-context";
 import { useCriarEvento } from "@/domains/eventos/hooks/use-criar-evento";
 import Error from "@/helpers/error";
 import useForm from "@/hooks/use-form";
 import { buscarCoordenadasCidade } from "@/services/geocoding";
 import { buscarEnderecoPorCoordenadas } from "@/services/reverseGeocoding";
+
+interface ImagemState {
+  vizualizacao: string;
+  arquivo: File | null;
+}
 
 export function PaginaCriarEvento() {
   const [local, setLocal] = React.useState<Coordenadas | undefined>();
@@ -55,8 +62,7 @@ export function PaginaCriarEvento() {
   const [coordenadas, setCoordenadas] = React.useState<Coordenadas | null>(
     null
   );
-  const [descricao, setDescricao] = React.useState("");
-
+  const descricaoForm = useForm("obrigatorio");
   const tituloForm = useForm("obrigatorio");
   const telefoneForm = useForm("telefone");
   const emailForm = useForm("email");
@@ -67,7 +73,10 @@ export function PaginaCriarEvento() {
   const [dataHoraSelecionadaFim, setDataHoraSelecionadaFim] =
     React.useState<Date | null>(null);
 
-  const { criarEventoFetch, loading } = useCriarEvento();
+  const { criarEventoFetch, loading, error } = useCriarEvento();
+  const navigate = useNavigate();
+
+  const { data } = useUsuario();
 
   React.useEffect(() => {
     if (!local) return;
@@ -83,6 +92,31 @@ export function PaginaCriarEvento() {
     });
   }, [cidade]);
 
+  // Validação dos campos obrigatórios
+  const formularioValido = React.useMemo(() => {
+    return (
+      tituloForm.value.trim() !== "" &&
+      !tituloForm.error &&
+      imagem?.arquivo !== undefined &&
+      cidade !== null &&
+      coordenadas !== null &&
+      local !== undefined &&
+      categoria !== "" &&
+      dataHoraSelecionadaInicio !== null &&
+      dataHoraSelecionadaFim !== null
+    );
+  }, [
+    tituloForm.value,
+    tituloForm.error,
+    imagem,
+    cidade,
+    coordenadas,
+    local,
+    categoria,
+    dataHoraSelecionadaInicio,
+    dataHoraSelecionadaFim,
+  ]);
+
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     const formData = new FormData();
@@ -95,7 +129,7 @@ export function PaginaCriarEvento() {
     ) {
       formData.append("banner_evento", imagem?.arquivo || "");
       formData.append("titulo", tituloForm.value);
-      formData.append("descricao", descricao);
+      formData.append("descricao", descricaoForm.value);
       formData.append("isEventoPago", pago.toString());
       formData.append(
         "dataHoraInicio",
@@ -109,9 +143,14 @@ export function PaginaCriarEvento() {
     }
 
     await criarEventoFetch(formData);
+    if (error) {
+      navigate(`/perfil/eventos/${data?.id}`);
+    }
   }
 
   const inputFileRef = React.useRef<HTMLInputElement>(null);
+
+  console.log(imagem);
 
   return (
     <div className="container max-w-4xl px-4 py-8 mx-auto">
@@ -134,7 +173,9 @@ export function PaginaCriarEvento() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="titulo">Título do Evento</Label>
+              <Label htmlFor="titulo">
+                Título do Evento <span className="text-destructive">*</span>
+              </Label>
               <Input
                 id="titulo"
                 placeholder="Digite o título do evento"
@@ -152,18 +193,24 @@ export function PaginaCriarEvento() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="descricao">Descrição</Label>
+              <Label htmlFor="descricao">
+                Descrição <span className="text-destructive">*</span>
+              </Label>
               <Textarea
                 id="descricao"
                 placeholder="Descreva os detalhes do evento"
                 className="min-h-32 resize-none"
-                value={descricao}
-                onChange={({ target }) => setDescricao(target.value)}
+                onChange={descricaoForm.onChange}
+                onBlur={descricaoForm.onBlur}
+                value={descricaoForm.value}
                 maxLength={400}
               />
               <p className="text-muted-foreground text-xs">
-                {descricao.length}/400 caracteres
+                {descricaoForm.value.length}/400 caracteres
               </p>
+              <div className="min-h-5">
+                <Error>{descricaoForm.error}</Error>
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -173,7 +220,7 @@ export function PaginaCriarEvento() {
           <CardHeader>
             <CardTitle>Informações de Contato</CardTitle>
             <CardDescription>
-              Formas de contato para os participantes
+              Formas de contato para os participantes (opcional)
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -248,11 +295,22 @@ export function PaginaCriarEvento() {
             </CardDescription>
           </CardHeader>
           <CardContent className=" space-y-4">
-            <SelectEstadoCidade
-              onCidadeChange={setCidade}
-              className="flex flex-wrap"
-            />
-            <SelectCategoria onCategoriaChange={setCategoria} />
+            <div className="space-y-2">
+              <Label>
+                Cidade e Estado <span className="text-destructive">*</span>
+              </Label>
+              <SelectEstadoCidade
+                onCidadeChange={setCidade}
+                className="flex flex-wrap"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label>
+                Categoria <span className="text-destructive">*</span>
+              </Label>
+              <SelectCategoria onCategoriaChange={setCategoria} />
+            </div>
 
             <div className="">
               {cidade && coordenadas && (
@@ -260,7 +318,7 @@ export function PaginaCriarEvento() {
                   <div className="flex items-center justify-between">
                     <Label className="flex items-center gap-2">
                       <MapPin className="w-4 h-4" />
-                      Local Exato
+                      Local Exato <span className="text-destructive">*</span>
                     </Label>
                     <Button
                       type="button"
@@ -312,7 +370,7 @@ export function PaginaCriarEvento() {
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
-                  Início
+                  Início <span className="text-destructive">*</span>
                 </Label>
                 <Dialog>
                   <DialogTrigger asChild>
@@ -346,7 +404,7 @@ export function PaginaCriarEvento() {
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
-                  Término
+                  Término <span className="text-destructive">*</span>
                 </Label>
                 <Dialog>
                   <DialogTrigger asChild>
@@ -390,7 +448,9 @@ export function PaginaCriarEvento() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label>Banner do Evento</Label>
+              <Label>
+                Banner do Evento <span className="text-destructive">*</span>
+              </Label>
               <div className="flex flex-col gap-4">
                 {imagem?.vizualizacao && (
                   <div className="relative w-full h-64 overflow-hidden border rounded-lg">
@@ -469,7 +529,11 @@ export function PaginaCriarEvento() {
           {loading ? (
             <BotaoLoading>Criando...</BotaoLoading>
           ) : (
-            <Button type="submit" className="sm:w-auto w-full">
+            <Button
+              type="submit"
+              className="sm:w-auto w-full"
+              disabled={!formularioValido}
+            >
               Criar Evento
             </Button>
           )}
