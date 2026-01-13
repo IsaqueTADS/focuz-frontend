@@ -27,7 +27,7 @@ export function PaginaCriarEvento() {
   }, [local]);
 
   return (
-    <div className="max-w-7xl md:grid-cols-4 grid items-start grid-cols-1 gap-5 m-auto">
+    <div className="">
       <div className="">
         <SelectEstadoCidade />
 
@@ -36,8 +36,8 @@ export function PaginaCriarEvento() {
       <div>
         <MapaEvento
           centro={{
-            latitude: -16.8486,
-            longitude: -42.0639,
+            latitude: -16.8075,
+            longitude: -42.3436,
           }}
           valor={local}
           aoSelecionar={setLocal}

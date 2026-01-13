@@ -1,17 +1,24 @@
-// components/MapaEvento.tsx
+// components/mapas/MapaEvento.tsx
 import "leaflet/dist/leaflet.css";
 
 import { useEffect, useState } from "react";
 import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
 
 import type { Coordenadas } from "@/@types/geo";
+import { buscarCoordenadasPorTexto } from "@/services/geocoding";
 
+// =====================
+// Tipos
+// =====================
 type Props = {
   centro: Coordenadas;
   valor?: Coordenadas;
   aoSelecionar: (coords: Coordenadas) => void;
 };
 
+// =====================
+// Captura clique no mapa
+// =====================
 function CapturarClique({
   aoSelecionar,
 }: {
@@ -29,34 +36,72 @@ function CapturarClique({
   return null;
 }
 
+// =====================
+// Componente principal
+// =====================
 export function MapaEvento({ centro, valor, aoSelecionar }: Props) {
   const [posicao, setPosicao] = useState<Coordenadas | undefined>(valor);
+  const [busca, setBusca] = useState("");
 
+  // Sincroniza quando vem valor externo (ex: editar evento)
   useEffect(() => {
     setPosicao(valor);
   }, [valor]);
 
+  async function pesquisarEndereco() {
+    if (!busca.trim()) return;
+
+    console.log(busca);
+
+    const coords = await buscarCoordenadasPorTexto(busca);
+
+    console.log(coords);
+    if (!coords) return;
+
+    setPosicao(coords);
+    aoSelecionar(coords);
+  }
+
   return (
-    <div className="h-100 w-full overflow-hidden border rounded-lg">
-      <MapContainer
-        center={[centro.latitude, centro.longitude]}
-        zoom={13}
-        className="w-full h-full"
-      >
-        <TileLayer
-          attribution="© OpenStreetMap"
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+    <div className="space-y-2">
+      {/* Pesquisa */}
+      <div className="flex gap-2">
+        <input
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          placeholder="Ex: Araçuaí, MG ou Rua tal, MG"
+          className="w-full px-3 py-2 text-sm border rounded-md"
         />
+        <button
+          type="button"
+          onClick={pesquisarEndereco}
+          className="bg-primary px-4 py-2 text-sm text-white rounded-md"
+        >
+          Buscar
+        </button>
+      </div>
 
-        <CapturarClique
-          aoSelecionar={(coords) => {
-            setPosicao(coords);
-            aoSelecionar(coords);
-          }}
-        />
+      {/* Mapa */}
+      <div className="h-[400px] w-full overflow-hidden rounded-lg border">
+        <MapContainer
+          center={[centro.latitude, centro.longitude]}
+          zoom={13}
+          className="w-full h-full"
+        >
+          <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
-        {posicao && <Marker position={[posicao.latitude, posicao.longitude]} />}
-      </MapContainer>
+          <CapturarClique
+            aoSelecionar={(coords) => {
+              setPosicao(coords);
+              aoSelecionar(coords);
+            }}
+          />
+
+          {posicao && (
+            <Marker position={[posicao.latitude, posicao.longitude]} />
+          )}
+        </MapContainer>
+      </div>
     </div>
   );
 }

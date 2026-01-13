@@ -29,3 +29,25 @@ export async function buscarCoordenadasCidade(
     longitude: Number(resposta.data[0].lon),
   };
 }
+
+export async function buscarCoordenadasPorTexto(
+  texto: string
+): Promise<Coordenadas | null> {
+  const resposta = await axios.get(
+    "https://nominatim.openstreetmap.org/search",
+    {
+      params: {
+        q: texto,
+        format: "json",
+        limit: 1,
+      },
+    }
+  );
+
+  if (!resposta.data.length) return null;
+
+  return {
+    latitude: Number(resposta.data[0].lat),
+    longitude: Number(resposta.data[0].lon),
+  };
+}
