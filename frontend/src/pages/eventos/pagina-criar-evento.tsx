@@ -518,7 +518,12 @@ export function PaginaCriarEvento() {
 
         {/* Botões de Ação */}
         <div className="sm:flex-row flex flex-col justify-end gap-3">
-          <Button variant="outline" type="button" className="sm:w-auto w-full">
+          <Button
+            variant="outline"
+            type="button"
+            className="sm:w-auto w-full"
+            onClick={() => navigate(-1)}
+          >
             Cancelar
           </Button>
           {loading ? (

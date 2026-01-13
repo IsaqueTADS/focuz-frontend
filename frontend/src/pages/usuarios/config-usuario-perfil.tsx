@@ -1,6 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
 import { Camera, Save, User } from "lucide-react";
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 import type { ImagemState } from "@/@types/imagem";
 import { BotaoLoading } from "@/components/botao-loading";
@@ -44,6 +45,7 @@ export function ConfigUsuarioPerfil() {
 
   const { atualizarAvatar, loading } = useAtualizarAvatar();
   const { atualizarNome, carregando } = useAtualizarNome();
+  const navigate = useNavigate();
 
   const nomeAntigo = React.useEffectEvent(() => {
     if (data?.nome) {
@@ -78,7 +80,7 @@ export function ConfigUsuarioPerfil() {
       : data?.foto_url;
 
   return (
-    <div className=" container max-w-2xl p-0 mt-0 pb-2">
+    <div className=" container max-w-2xl p-0 pb-2 mt-0">
       <div className="space-y-6">
         {/* Card de Foto do Perfil */}
         <Card>
@@ -205,7 +207,11 @@ export function ConfigUsuarioPerfil() {
         </Card>
 
         <div className="sm:flex-row flex flex-col justify-end gap-3">
-          <Button variant="outline" className="sm:w-auto w-full">
+          <Button
+            variant="outline"
+            className="sm:w-auto w-full"
+            onClick={() => navigate(-1)}
+          >
             Cancelar
           </Button>
 
