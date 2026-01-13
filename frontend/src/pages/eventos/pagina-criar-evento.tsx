@@ -1,4 +1,4 @@
-import { Calendar, Clock, ImagePlus, Mail, MapPin, Phone } from "lucide-react";
+import { Calendar, Clock, ImagePlus, Mail, MapPin, Phone, Trash2, X } from "lucide-react";
 import React from "react";
 
 import type { CidadeEstado } from "@/@types/cidades";
@@ -239,13 +239,29 @@ export function PaginaCriarEvento() {
             />
             <SelectCategoria onCategoriaChange={setCategoria} />
 
-            <div className="h-25">
+            <div className="">
               {cidade && coordenadas && (
                 <div className="space-y-2">
-                  <Label className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4" />
-                    Local Exato
-                  </Label>
+                  <div className="flex items-center justify-between">
+                    <Label className="flex items-center gap-2">
+                      <MapPin className="w-4 h-4" />
+                      Local Exato
+                    </Label>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setCidade(null);
+                        setLocal(undefined);
+                        setEnderecoTexto(null);
+                      }}
+                      className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                    >
+                      <X className="w-4 h-4 mr-1" />
+                      Remover
+                    </Button>
+                  </div>
                   <MapaEvento
                     centro={{
                       latitude: coordenadas?.latitude,
@@ -264,7 +280,6 @@ export function PaginaCriarEvento() {
                       </p>
                     </div>
                   )}
-                  <Button onClick={()=> setCidade(null)}>Remover Endereço</Button>
                 </div>
               )}
             </div>
@@ -369,6 +384,17 @@ export function PaginaCriarEvento() {
                       alt="Preview do banner"
                       className="object-cover w-full h-full"
                     />
+                    <div className="absolute top-2 right-2">
+                      <Button
+                        type="button"
+                        variant="destructive"
+                        size="sm"
+                        onClick={() => setImagem(undefined)}
+                      >
+                        <Trash2 className="w-4 h-4 mr-1" />
+                        Remover
+                      </Button>
+                    </div>
                   </div>
                 )}
                 <Input
