@@ -69,7 +69,7 @@ export function SelectEstadoCidade({
             variant="outline"
             role="combobox"
             aria-expanded={openEstado}
-            className="w-50 justify-between"
+            className="w-full justify-between"
           >
             {selectedEstadoId
               ? estados?.find((estado) => estado.id === selectedEstadoId)?.nome
@@ -123,7 +123,7 @@ export function SelectEstadoCidade({
             variant="outline"
             role="combobox"
             aria-expanded={openCidade}
-            className="w-50 justify-between"
+            className="w-full justify-between"
             disabled={!selectedEstadoId}
           >
             {selectedCidadeId

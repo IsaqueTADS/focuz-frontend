@@ -48,7 +48,7 @@ export function SelectCategoria({
             variant="outline"
             role="combobox"
             aria-expanded={openCategoria}
-            className="w-50 justify-between"
+            className="w-full justify-between"
           >
             {selectedCategoriaId
               ? categorias?.find(

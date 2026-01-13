@@ -108,7 +108,7 @@ export function MapaEvento({
       <DialogTrigger asChild>
         <Button
           variant="outline"
-          className=" justify-start w-auto p-6 font-normal text-left"
+          className=" justify-start w-full p-6 font-normal text-left"
           type="button"
         >
           <MapPin className="shrink-0 w-4 h-4 mr-2" />
