@@ -44,6 +44,7 @@ import { useUsuario } from "@/contexts/usuario-context";
 import { useEditarEvento } from "@/domains/eventos/hooks/use-editar-evento";
 import { useEventoUnico } from "@/domains/eventos/hooks/use-evento-unico";
 import Error from "@/helpers/error";
+import Loading from "@/helpers/loading";
 import useForm from "@/hooks/use-form";
 import { buscarCoordenadasCidade } from "@/services/geocoding";
 import { buscarEnderecoPorCoordenadas } from "@/services/reverseGeocoding";
@@ -86,6 +87,8 @@ export function PaginaEditarEvento() {
   const { evento, loading: loadingEvento } = useEventoUnico({
     eventoId: eventoId || "",
   });
+
+ 
   const navigate = useNavigate();
 
   const { data } = useUsuario();
@@ -96,7 +99,7 @@ export function PaginaEditarEvento() {
       tituloForm.setValue(evento.titulo || "");
       descricaoForm.setValue(evento.descricao || "");
       setPago(evento.is_evento_pago || false);
-      setCategoria(evento.categoriaEvento || "");
+      setCategoria(evento.categoria_evento_id || "");
 
       if (evento.cidade) {
         setCidadeId(evento.cidade_id);
@@ -282,13 +285,8 @@ export function PaginaEditarEvento() {
 
   const inputFileRef = React.useRef<HTMLInputElement>(null);
 
-  if (loadingEvento) {
-    return (
-      <div className="container max-w-4xl px-4 py-8 mx-auto">
-        <p>Carregando evento...</p>
-      </div>
-    );
-  }
+  if (loadingEvento) return <Loading />;
+  if (!evento) return <Loading />;
 
   return (
     <div className="container max-w-4xl px-4 py-8 mx-auto">
@@ -440,7 +438,7 @@ export function PaginaEditarEvento() {
               <Label>Categoria</Label>
               <SelectCategoria
                 onCategoriaChange={setCategoria}
-                // categoriaInicial={categoria}
+                categoriaSelecionadaId={categoria}
               />
             </div>
 

@@ -21,16 +21,26 @@ import { cn } from "@/lib/utils";
 interface SelectCategoriaProps {
   onCategoriaChange: (categoriaId: string) => void;
   className?: string;
+  categoriaSelecionadaId?: string;
 }
 
 export function SelectCategoria({
   onCategoriaChange,
   className,
+  categoriaSelecionadaId,
 }: SelectCategoriaProps) {
   const [openCategoria, setOpenCategoria] = React.useState(false);
-  const [selectedCategoriaId, setSelectedCategoriaId] = React.useState("");
+  const [selectedCategoriaId, setSelectedCategoriaId] = React.useState(
+    categoriaSelecionadaId || ""
+  );
 
   const { categorias } = useBuscarCategorias();
+
+  React.useEffect(() => {
+    if (categoriaSelecionadaId) {
+      setSelectedCategoriaId(categoriaSelecionadaId);
+    }
+  }, [categoriaSelecionadaId]);
 
   const handleCategoriaSelect = (categoriaId: string) => {
     setSelectedCategoriaId(categoriaId);
@@ -48,7 +58,7 @@ export function SelectCategoria({
             variant="outline"
             role="combobox"
             aria-expanded={openCategoria}
-            className="w-full justify-between"
+            className="justify-between w-full"
           >
             {selectedCategoriaId
               ? categorias?.find(
