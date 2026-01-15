@@ -3,13 +3,13 @@ import React from "react";
 
 import { criarEvento } from "../services/criar-evento";
 
-interface RetornoUseAtualizarAvatar {
+interface RetornoUseCriarEvento {
   loading: boolean;
   error: string | null;
   criarEventoFetch: (formData: FormData) => Promise<any>;
 }
 
-export function useCriarEvento(): RetornoUseAtualizarAvatar {
+export function useCriarEvento(): RetornoUseCriarEvento {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
