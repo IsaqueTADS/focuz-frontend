@@ -8,7 +8,7 @@ import {
   Trash,
   User,
 } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 import {
   AlertDialog,
@@ -31,12 +31,17 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useUsuario } from "@/contexts/usuario-context";
+import { useDeletarEvento } from "@/domains/eventos/hooks/use-deletar-evento";
 import { useEventoUnico } from "@/domains/eventos/hooks/use-evento-unico";
+import Loading from "@/helpers/loading";
 
 export function PaginaEventoUnico() {
   const { eventoId } = useParams();
   const { data } = useUsuario();
   const { evento } = useEventoUnico({ eventoId: eventoId || "" });
+
+  const {loading: loadingDeletarEvento, deletarEventoFetch } = useDeletarEvento();
+  const navigate = useNavigate();
 
   const formatarData = (data: string) => {
     return new Date(data).toLocaleDateString("pt-BR", {
@@ -52,6 +57,14 @@ export function PaginaEventoUnico() {
       minute: "2-digit",
     });
   };
+
+  async function handleDeleteEvento() {
+    await deletarEventoFetch(eventoId || "");
+    if(!loadingDeletarEvento)
+    navigate(-1)
+  }
+
+  if (!evento) return <Loading />;
 
   return (
     <div className="max-w-7xl container px-4 py-8 mx-auto">
@@ -104,7 +117,7 @@ export function PaginaEventoUnico() {
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                    <AlertDialogAction className="bg-destructive hover:bg-destructive/90">
+                    <AlertDialogAction className="bg-destructive hover:bg-destructive/90" onClick={handleDeleteEvento}>
                       Confirmar Exclusão
                     </AlertDialogAction>
                   </AlertDialogFooter>
@@ -239,7 +252,7 @@ export function PaginaEventoUnico() {
               <CardContent className="space-y-3">
                 {evento?.telefone_contato && (
                   <div className="flex items-start gap-3">
-                    <Phone className="h-4 w-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+                    <Phone className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                     <div className="space-y-0.5">
                       <p className="text-muted-foreground text-xs font-medium">
                         TELEFONE
@@ -250,7 +263,7 @@ export function PaginaEventoUnico() {
                 )}
                 {evento?.email_contato && (
                   <div className="flex items-start gap-3">
-                    <Mail className="h-4 w-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+                    <Mail className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                     <div className="space-y-0.5">
                       <p className="text-muted-foreground text-xs font-medium">
                         EMAIL
@@ -264,7 +277,7 @@ export function PaginaEventoUnico() {
                 {evento?.instagram && (
                   <div className="flex items-start gap-3">
                     <svg
-                      className="h-4 w-4 text-muted-foreground mt-0.5 flex-shrink-0"
+                      className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0"
                       viewBox="0 0 24 24"
                       fill="currentColor"
                     >
