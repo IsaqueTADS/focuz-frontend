@@ -89,7 +89,6 @@ export function PaginaEditarEvento() {
     eventoId: eventoId || "",
   });
 
- 
   const navigate = useNavigate();
 
   const { data } = useUsuario();
@@ -164,7 +163,7 @@ export function PaginaEditarEvento() {
         bannerUrl: evento.banner_evento_url || null,
       });
     }
-  }, [evento]);
+  }, [evento, descricaoForm, emailForm, instagram, telefoneForm, tituloForm]);
 
   React.useEffect(() => {
     if (!local) return;
