@@ -123,7 +123,6 @@ export function PaginaCriarEvento() {
     const formData = new FormData();
 
     if (imagem?.arquivo) {
-      console.log(imagem.arquivo);
       formData.append("banner_evento", imagem.arquivo);
     }
 
@@ -137,8 +136,15 @@ export function PaginaCriarEvento() {
     formData.append("categoriaEventoId", categoria);
     formData.append("cidadeId", cidade!.id);
 
-    await criarEventoFetch(formData);
-    if (!error) {
+    if (telefoneForm.validate())
+      formData.append("telefoneContato", telefoneForm.value);
+    if (instagram.validate()) formData.append("instagram", instagram.value);
+    if (emailForm.validate()) formData.append("emailContato", emailForm.value);
+
+    const errorCriarEvento = await criarEventoFetch(formData);
+
+    console.log(error);
+    if (!errorCriarEvento && !loading) {
       navigate(`/perfil/eventos/${data?.id}`);
     }
   }
@@ -529,6 +535,7 @@ export function PaginaCriarEvento() {
             </Button>
           )}
         </div>
+        <Error>{error}</Error>
       </form>
     </div>
   );

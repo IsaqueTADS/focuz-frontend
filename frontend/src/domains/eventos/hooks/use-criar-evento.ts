@@ -6,7 +6,7 @@ import { criarEvento } from "../services/criar-evento";
 interface RetornoUseAtualizarAvatar {
   loading: boolean;
   error: string | null;
-  criarEventoFetch: (formData: FormData) => Promise<void>;
+  criarEventoFetch: (formData: FormData) => Promise<any>;
 }
 
 export function useCriarEvento(): RetornoUseAtualizarAvatar {
@@ -21,12 +21,14 @@ export function useCriarEvento(): RetornoUseAtualizarAvatar {
     } catch (err) {
       if (axios.isAxiosError(err)) {
         if (err.code === "ERR_CANCELED") {
-          return;
+          return err;
         }
 
         setError(err.response?.data?.error ?? "Erro ao processar requisição");
+        return err.response?.data?.error ?? "Erro ao processar requisição";
       } else {
         setError("Erro inesperado");
+        return "Erro inesperado";
       }
     } finally {
       setLoading(false);
