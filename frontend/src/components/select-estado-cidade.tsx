@@ -24,22 +24,46 @@ import { cn } from "@/lib/utils";
 interface SelectEstadoCidadeProps {
   onCidadeChange: React.Dispatch<React.SetStateAction<CidadeEstado | null>>;
   className?: string;
+  estadoSelecionadoId?: string;
+  cidadeSelecionadaId?: string;
 }
 
 export function SelectEstadoCidade({
   onCidadeChange,
   className,
+  estadoSelecionadoId,
+  cidadeSelecionadaId,
 }: SelectEstadoCidadeProps) {
   const [openEstado, setOpenEstado] = React.useState(false);
   const [openCidade, setOpenCidade] = React.useState(false);
-  const [selectedEstadoId, setSelectedEstadoId] = React.useState("");
+  const [selectedEstadoId, setSelectedEstadoId] = React.useState(estadoSelecionadoId || "");
   const [selectedEstado, setSelectedEstado] = React.useState<Estado | null>(
     null
   );
-  const [selectedCidadeId, setSelectedCidadeId] = React.useState("");
+  const [selectedCidadeId, setSelectedCidadeId] = React.useState(cidadeSelecionadaId || "");
 
   const { estados } = useBuscarEstados();
   const { cidades } = useBuscarCidadesPorEstado(selectedEstadoId);
+
+  React.useEffect(() => {
+    if (estadoSelecionadoId) {
+      setSelectedEstadoId(estadoSelecionadoId);
+      const estado = estados?.find(e => e.id === estadoSelecionadoId);
+      if (estado) {
+        setSelectedEstado({
+          id: estado.id,
+          uf: estado.uf,
+          nome: estado.nome,
+        });
+      }
+    }
+  }, [estadoSelecionadoId, estados]);
+
+  React.useEffect(() => {
+    if (cidadeSelecionadaId) {
+      setSelectedCidadeId(cidadeSelecionadaId);
+    }
+  }, [cidadeSelecionadaId]);
 
   React.useEffect(() => {
     setSelectedCidadeId("");

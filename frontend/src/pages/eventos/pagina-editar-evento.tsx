@@ -60,6 +60,7 @@ export function PaginaEditarEvento() {
   const [enderecoTexto, setEnderecoTexto] = React.useState<string | null>(null);
   const [cidade, setCidade] = React.useState<CidadeEstado | null>(null);
   const [cidadeId, setCidadeId] = React.useState<string>("");
+  const [estadoId, setEstadoId] = React.useState<string>("");
   const [imagem, setImagem] = React.useState<ImagemState>();
   const [pago, setPago] = React.useState(false);
   const [categoria, setCategoria] = React.useState("");
@@ -103,6 +104,9 @@ export function PaginaEditarEvento() {
 
       if (evento.cidade) {
         setCidadeId(evento.cidade_id);
+      }
+      if (evento.cidade.estado) {
+        setEstadoId(evento.cidade.estado.id);
       }
 
       if (evento.latitude && evento.longitude) {
@@ -430,7 +434,8 @@ export function PaginaEditarEvento() {
               <SelectEstadoCidade
                 onCidadeChange={setCidade}
                 className="flex flex-wrap"
-                // cidadeInicial={cidade}
+                estadoSelecionadoId={estadoId}
+                cidadeSelecionadaId={cidadeId}
               />
             </div>
 

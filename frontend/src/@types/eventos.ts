@@ -1,5 +1,5 @@
 import type { CategoriaEvento } from "./categoria-evento";
-import type { Cidade } from "./cidades";
+import type { Cidade, CidadeEstadoEvento } from "./cidades";
 import type { Usuario } from "./usuario";
 
 export interface Evento {
@@ -23,7 +23,7 @@ export interface Evento {
   telefone_contato: string | null;
   instagram: string | null;
   email_contato: string | null;
-  cidade: Cidade;
+  cidade: CidadeEstadoEvento;
   usuario: Usuario;
   categoriaEvento: CategoriaEvento;
 }

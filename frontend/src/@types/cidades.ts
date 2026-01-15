@@ -12,3 +12,8 @@ export interface CidadeEstado {
   estado_id: string;
   estado: Estado;
 }
+export interface CidadeEstadoEvento {
+  id: string;
+  nome: string;
+  estado: Estado;
+}
