@@ -11,9 +11,8 @@ import {
 import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import type { CidadeEstado } from "@/@types/cidades";
+import type { CidadeEstado, CidadeEstadoEvento } from "@/@types/cidades";
 import type { Coordenadas } from "@/@types/geo";
-import type { ImagemState } from "@/@types/imagem";
 import { BotaoLoading } from "@/components/botao-loading";
 import { MapaEvento } from "@/components/mapas/mapa-evento";
 import { SelectCategoria } from "@/components/select-categoria";
@@ -54,117 +53,117 @@ interface ImagemState {
   arquivo: File | null;
 }
 
+interface ValoresIniciais {
+  titulo: string;
+  descricao: string;
+  isEventoPago: boolean;
+  categoriaEventoId: string;
+  cidadeId: string;
+  estadoId: string;
+  latitude: number | null;
+  longitude: number | null;
+  dataHoraInicio: string | null;
+  dataHoraFim: string | null;
+  telefone: string;
+  email: string;
+  instagram: string;
+  bannerUrl: string | null;
+}
+
 export function PaginaEditarEvento() {
-  const { id } = useParams();
+  const navigate = useNavigate();
+  const { eventoId } = useParams();
+  const { data } = useUsuario();
+
+  // Estados do formulário
   const [local, setLocal] = React.useState<Coordenadas | undefined>();
   const [enderecoTexto, setEnderecoTexto] = React.useState<string | null>(null);
-  const [cidade, setCidade] = React.useState<CidadeEstado | null>(null);
+  const [cidade, setCidade] = React.useState<CidadeEstadoEvento | CidadeEstado | null>(null);
   const [cidadeId, setCidadeId] = React.useState<string>("");
   const [estadoId, setEstadoId] = React.useState<string>("");
   const [imagem, setImagem] = React.useState<ImagemState>();
   const [pago, setPago] = React.useState(false);
   const [categoria, setCategoria] = React.useState("");
-  const [coordenadas, setCoordenadas] = React.useState<Coordenadas | null>(
-    null
-  );
-  const descricaoForm = useForm("obrigatorio");
+  const [coordenadas, setCoordenadas] = React.useState<Coordenadas | null>(null);
+  const [dataHoraSelecionadaInicio, setDataHoraSelecionadaInicio] = React.useState<Date | null>(null);
+  const [dataHoraSelecionadaFim, setDataHoraSelecionadaFim] = React.useState<Date | null>(null);
+  const [valoresIniciais, setValoresIniciais] = React.useState<ValoresIniciais | null>(null);
+
+  // Hooks
   const tituloForm = useForm("obrigatorio");
+  const descricaoForm = useForm("obrigatorio");
   const telefoneForm = useForm("telefone");
   const emailForm = useForm("email");
   const instagram = useForm("instagram");
-
-  const [dataHoraSelecionadaInicio, setDataHoraSelecionadaInicio] =
-    React.useState<Date | null>(null);
-  const [dataHoraSelecionadaFim, setDataHoraSelecionadaFim] =
-    React.useState<Date | null>(null);
-
-  // Estados para armazenar valores iniciais
-  const [valoresIniciais, setValoresIniciais] = React.useState<any>(null);
+  const inputFileRef = React.useRef<HTMLInputElement>(null);
 
   const { editarEventoFetch, loading, error } = useEditarEvento();
-
-  const { eventoId } = useParams();
-
   const { evento, loading: loadingEvento } = useEventoUnico({
     eventoId: eventoId || "",
   });
 
-  const navigate = useNavigate();
-
-  const { data } = useUsuario();
-
   // Carregar dados do evento
   React.useEffect(() => {
-    if (evento) {
-      tituloForm.setValue(evento.titulo || "");
-      descricaoForm.setValue(evento.descricao || "");
-      setPago(evento.is_evento_pago || false);
-      setCategoria(evento.categoria_evento_id || "");
+    if (!evento || valoresIniciais) return; // Só carrega uma vez
 
-      if (evento.cidade) {
-        setCidadeId(evento.cidade_id);
-      }
-      if (evento.cidade.estado) {
-        setEstadoId(evento.cidade.estado.id);
-      }
+    const valores: ValoresIniciais = {
+      titulo: evento.titulo || "",
+      descricao: evento.descricao || "",
+      isEventoPago: evento.is_evento_pago || false,
+      categoriaEventoId: evento.categoria_evento_id || "",
+      cidadeId: evento.cidade_id || "",
+      estadoId: evento.cidade?.estado?.id || "",
+      latitude: evento.latitude ? +evento.latitude : null,
+      longitude: evento.longitude ? +evento.longitude : null,
+      dataHoraInicio: evento.data_hora_inicio || null,
+      dataHoraFim: evento.data_hora_fim || null,
+      telefone: evento.telefone_contato || "",
+      email: evento.email_contato || "",
+      instagram: evento.instagram || "",
+      bannerUrl: evento.banner_evento_url || null,
+    };
 
-      if (evento.latitude && evento.longitude) {
-        setLocal({
-          latitude: +evento.latitude,
-          longitude: +evento.longitude,
-        });
-        setCoordenadas({
-          latitude: +evento.latitude,
-          longitude: +evento.longitude,
-        });
-      }
+    // Preencher formulário com dados do evento
+    tituloForm.setValue(valores.titulo);
+    descricaoForm.setValue(valores.descricao);
+    setPago(valores.isEventoPago);
+    setCategoria(valores.categoriaEventoId);
+    setCidadeId(valores.cidadeId);
+    setEstadoId(valores.estadoId);
+    telefoneForm.setValue(valores.telefone);
+    emailForm.setValue(valores.email);
+    instagram.setValue(valores.instagram);
 
-      if (evento.data_hora_inicio) {
-        setDataHoraSelecionadaInicio(new Date(evento.data_hora_inicio));
-      }
+    if (evento.cidade) {
+      setCidade(evento.cidade);
+    }
 
-      if (evento.data_hora_fim) {
-        setDataHoraSelecionadaFim(new Date(evento.data_hora_inicio));
-      }
+    if (valores.latitude && valores.longitude) {
+      const coords = { latitude: valores.latitude, longitude: valores.longitude };
+      setLocal(coords);
+      setCoordenadas(coords);
+    }
 
-      if (evento.banner_evento_url) {
-        setImagem({
-          vizualizacao: evento.banner_evento_url,
-          arquivo: null,
-        });
-      }
+    if (valores.dataHoraInicio) {
+      setDataHoraSelecionadaInicio(new Date(valores.dataHoraInicio));
+    }
 
-      if (evento.telefone_contato) {
-        telefoneForm.setValue(evento.telefone_contato);
-      }
+    if (valores.dataHoraFim) {
+      setDataHoraSelecionadaFim(new Date(valores.dataHoraFim));
+    }
 
-      if (evento.email_contato) {
-        emailForm.setValue(evento.email_contato);
-      }
-
-      if (evento.instagram) {
-        instagram.setValue(evento.instagram);
-      }
-
-      // Armazenar valores iniciais para comparação
-      setValoresIniciais({
-        titulo: evento.titulo || "",
-        descricao: evento.descricao || "",
-        isEventoPago: evento.is_evento_pago || false,
-        categoriaEventoId: evento.categoriaEvento || "",
-        cidadeId: evento.cidade?.id || null,
-        latitude: evento.latitude || null,
-        longitude: evento.longitude || null,
-        dataHoraInicio: evento.data_hora_inicio || null,
-        dataHoraFim: evento.data_hora_fim || null,
-        telefone: evento.telefone_contato || "",
-        email: evento.email_contato || "",
-        instagram: evento.instagram || "",
-        bannerUrl: evento.banner_evento_url || null,
+    if (valores.bannerUrl) {
+      setImagem({
+        vizualizacao: valores.bannerUrl,
+        arquivo: null,
       });
     }
-  }, [evento, descricaoForm, emailForm, instagram, telefoneForm, tituloForm]);
 
+    // Armazena valores iniciais para comparação
+    setValoresIniciais(valores);
+  }, [evento, valoresIniciais]);
+
+  // Buscar endereço por coordenadas
   React.useEffect(() => {
     if (!local) return;
     buscarEnderecoPorCoordenadas(local.latitude, local.longitude)
@@ -172,6 +171,7 @@ export function PaginaEditarEvento() {
       .catch(() => setEnderecoTexto(null));
   }, [local]);
 
+  // Buscar coordenadas da cidade
   React.useEffect(() => {
     if (!cidade) return;
     buscarCoordenadasCidade(cidade.nome, cidade.estado.nome).then((res) => {
@@ -179,73 +179,111 @@ export function PaginaEditarEvento() {
     });
   }, [cidade]);
 
-  // Verificar se algum campo foi alterado
-  const formularioAlterado = React.useMemo(() => {
+  // Validar campos obrigatórios
+  const validarCamposObrigatorios = (): boolean => {
+    const erros: string[] = [];
+
+    if (!tituloForm.value.trim()) {
+      erros.push("Título é obrigatório");
+      tituloForm.validate();
+    }
+
+    if (!descricaoForm.value.trim()) {
+      erros.push("Descrição é obrigatória");
+      descricaoForm.validate();
+    }
+
+    if (!categoria) {
+      erros.push("Categoria é obrigatória");
+    }
+
+    if (!cidadeId) {
+      erros.push("Cidade é obrigatória");
+    }
+
+    if (!dataHoraSelecionadaInicio) {
+      erros.push("Data de início é obrigatória");
+    }
+
+    if (!dataHoraSelecionadaFim) {
+      erros.push("Data de término é obrigatória");
+    }
+
+    if (!coordenadas) {
+      erros.push("Localização é obrigatória");
+    }
+
+    return erros.length === 0;
+  };
+
+  // Verificar se houve mudanças
+  const houveAlteracoes = (): boolean => {
     if (!valoresIniciais) return false;
 
-    const alteracoes = [
-      tituloForm.value !== valoresIniciais.titulo,
-      descricaoForm.value !== valoresIniciais.descricao,
-      pago !== valoresIniciais.isEventoPago,
-      categoria !== valoresIniciais.categoriaEventoId,
-      cidade?.id !== valoresIniciais.cidadeId,
-      local?.latitude !== valoresIniciais.latitude,
-      local?.longitude !== valoresIniciais.longitude,
-      dataHoraSelecionadaInicio?.toISOString() !==
-        valoresIniciais.dataHoraInicio,
-      dataHoraSelecionadaFim?.toISOString() !== valoresIniciais.dataHoraFim,
-      telefoneForm.value !== valoresIniciais.telefone,
-      emailForm.value !== valoresIniciais.email,
-      instagram.value !== valoresIniciais.instagram,
-      imagem?.arquivo instanceof File, // Nova imagem foi carregada
-    ];
+    return (
+      tituloForm.value !== valoresIniciais.titulo ||
+      descricaoForm.value !== valoresIniciais.descricao ||
+      pago !== valoresIniciais.isEventoPago ||
+      categoria !== valoresIniciais.categoriaEventoId ||
+      cidadeId !== valoresIniciais.cidadeId ||
+      coordenadas?.latitude !== valoresIniciais.latitude ||
+      coordenadas?.longitude !== valoresIniciais.longitude ||
+      dataHoraSelecionadaInicio?.toISOString() !== valoresIniciais.dataHoraInicio ||
+      dataHoraSelecionadaFim?.toISOString() !== valoresIniciais.dataHoraFim ||
+      telefoneForm.value !== valoresIniciais.telefone ||
+      emailForm.value !== valoresIniciais.email ||
+      instagram.value !== valoresIniciais.instagram ||
+      imagem?.arquivo instanceof File
+    );
+  };
 
-    return alteracoes.some(Boolean);
-  }, [
-    valoresIniciais,
-    tituloForm.value,
-    descricaoForm.value,
-    pago,
-    categoria,
-    cidade,
-    local,
-    dataHoraSelecionadaInicio,
-    dataHoraSelecionadaFim,
-    telefoneForm.value,
-    emailForm.value,
-    instagram.value,
-    imagem,
-  ]);
-
-  async function handleSubmit(event: React.FormEvent) {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+
+    // Validar campos obrigatórios
+    if (!validarCamposObrigatorios()) {
+      return;
+    }
+
+    // Validar campos de contato (se preenchidos, devem ser válidos)
+    if (telefoneForm.value && telefoneForm.error) {
+      telefoneForm.validate();
+      return;
+    }
+
+    if (emailForm.value && emailForm.error) {
+      emailForm.validate();
+      return;
+    }
+
+    if (instagram.value && instagram.error) {
+      instagram.validate();
+      return;
+    }
+
+    if (!valoresIniciais) return;
+
     const formData = new FormData();
 
-    // Adicionar apenas os campos que foram alterados
+    // Adicionar apenas campos alterados
     if (imagem?.arquivo instanceof File) {
       formData.append("banner_evento", imagem.arquivo);
     }
 
     if (tituloForm.value !== valoresIniciais.titulo) {
-      formData.append("titulo", tituloForm.value);
+      formData.append("titulo", tituloForm.value.trim());
     }
 
     if (descricaoForm.value !== valoresIniciais.descricao) {
-      formData.append("descricao", descricaoForm.value);
+      formData.append("descricao", descricaoForm.value.trim());
     }
 
     if (pago !== valoresIniciais.isEventoPago) {
       formData.append("isEventoPago", pago.toString());
     }
 
-    if (
-      dataHoraSelecionadaInicio?.toISOString() !==
-      valoresIniciais.dataHoraInicio
-    ) {
-      formData.append(
-        "dataHoraInicio",
-        dataHoraSelecionadaInicio!.toISOString()
-      );
+    if (dataHoraSelecionadaInicio?.toISOString() !== valoresIniciais.dataHoraInicio) {
+      formData.append("dataHoraInicio", dataHoraSelecionadaInicio!.toISOString());
     }
 
     if (dataHoraSelecionadaFim?.toISOString() !== valoresIniciais.dataHoraFim) {
@@ -264,37 +302,37 @@ export function PaginaEditarEvento() {
       formData.append("categoriaEventoId", categoria);
     }
 
-    if (cidade?.id !== valoresIniciais.cidadeId) {
-      formData.append("cidadeId", cidade!.id);
+    if (cidadeId !== valoresIniciais.cidadeId) {
+      formData.append("cidadeId", cidadeId);
     }
 
+    // Campos de contato: só envia se alterados
     if (telefoneForm.value !== valoresIniciais.telefone) {
-      formData.append("telefone", telefoneForm.value);
+      formData.append("telefone", telefoneForm.value.trim());
     }
 
     if (emailForm.value !== valoresIniciais.email) {
-      formData.append("email", emailForm.value);
+      formData.append("email", emailForm.value.trim());
     }
 
     if (instagram.value !== valoresIniciais.instagram) {
-      formData.append("instagram", instagram.value);
+      formData.append("instagram", instagram.value.trim());
     }
 
-    await editarEventoFetch(id, formData);
+    await editarEventoFetch(formData, eventoId || "");
+
     if (!error) {
-      navigate(`/eventos/${id}`);
+      navigate(`/eventos/${eventoId}`);
     }
-  }
+  };
 
-  const inputFileRef = React.useRef<HTMLInputElement>(null);
+  if (loadingEvento || !evento) return <Loading />;
 
-  if (loadingEvento) return <Loading />;
-  if (!evento) return <Loading />;
+  const formularioAlterado = houveAlteracoes();
 
   return (
     <div className="container max-w-4xl px-4 py-8 mx-auto">
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Cabeçalho */}
         <div className="space-y-2">
           <h1 className="text-3xl font-bold tracking-tight">Editar Evento</h1>
           <p className="text-muted-foreground">
@@ -302,7 +340,6 @@ export function PaginaEditarEvento() {
           </p>
         </div>
 
-        {/* Informações Básicas */}
         <Card>
           <CardHeader>
             <CardTitle>Informações Básicas</CardTitle>
@@ -310,7 +347,9 @@ export function PaginaEditarEvento() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="titulo">Título do Evento</Label>
+              <Label htmlFor="titulo">
+                Título do Evento <span className="text-destructive">*</span>
+              </Label>
               <Input
                 id="titulo"
                 placeholder="Digite o título do evento"
@@ -328,7 +367,9 @@ export function PaginaEditarEvento() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="descricao">Descrição</Label>
+              <Label htmlFor="descricao">
+                Descrição <span className="text-destructive">*</span>
+              </Label>
               <Textarea
                 id="descricao"
                 placeholder="Descreva os detalhes do evento"
@@ -348,7 +389,6 @@ export function PaginaEditarEvento() {
           </CardContent>
         </Card>
 
-        {/* Contatos */}
         <Card>
           <CardHeader>
             <CardTitle>Informações de Contato</CardTitle>
@@ -419,7 +459,6 @@ export function PaginaEditarEvento() {
           </CardContent>
         </Card>
 
-        {/* Localização */}
         <Card>
           <CardHeader>
             <CardTitle>Localização do Evento</CardTitle>
@@ -427,11 +466,16 @@ export function PaginaEditarEvento() {
               Selecione onde o evento acontecerá
             </CardDescription>
           </CardHeader>
-          <CardContent className=" space-y-4">
+          <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label>Cidade e Estado</Label>
+              <Label>
+                Cidade e Estado <span className="text-destructive">*</span>
+              </Label>
               <SelectEstadoCidade
-                onCidadeChange={setCidade}
+                onCidadeChange={(novaCidade) => {
+                  setCidade(novaCidade);
+                  setCidadeId(novaCidade?.id || "");
+                }}
                 className="flex flex-wrap"
                 estadoSelecionadoId={estadoId}
                 cidadeSelecionadaId={cidadeId}
@@ -439,72 +483,70 @@ export function PaginaEditarEvento() {
             </div>
 
             <div className="space-y-2">
-              <Label>Categoria</Label>
+              <Label>
+                Categoria <span className="text-destructive">*</span>
+              </Label>
               <SelectCategoria
                 onCategoriaChange={setCategoria}
                 categoriaSelecionadaId={categoria}
               />
             </div>
 
-            <div className="">
-              {cidade && coordenadas && (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <Label className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4" />
-                      Local Exato
-                    </Label>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        setCidade(null);
-                        setLocal(undefined);
-                        setEnderecoTexto(null);
-                      }}
-                      className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                    >
-                      <X className="w-4 h-4 mr-1" />
-                      Remover
-                    </Button>
-                  </div>
-                  <MapaEvento
-                    centro={{
-                      latitude: coordenadas?.latitude,
-                      longitude: coordenadas?.longitude,
+            {cidade && coordenadas && (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4" />
+                    Local Exato <span className="text-destructive">*</span>
+                  </Label>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setLocal(undefined);
+                      setEnderecoTexto(null);
                     }}
-                    valor={local}
-                    aoSelecionar={setLocal}
-                    estado={cidade?.estado.nome}
-                    cidade={cidade?.nome}
-                  />
-                  {enderecoTexto && (
-                    <div className="bg-muted/50 p-3 rounded-lg">
-                      <p className="flex items-center gap-2 text-sm">
-                        <MapPin className="text-primary shrink-0 w-4 h-4" />
-                        {enderecoTexto}
-                      </p>
-                    </div>
-                  )}
+                    className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                  >
+                    <X className="w-4 h-4 mr-1" />
+                    Remover
+                  </Button>
                 </div>
-              )}
-            </div>
+                <MapaEvento
+                  centro={{
+                    latitude: coordenadas.latitude,
+                    longitude: coordenadas.longitude,
+                  }}
+                  valor={local}
+                  aoSelecionar={setLocal}
+                  estado={cidade.estado.nome}
+                  cidade={cidade.nome}
+                />
+                {enderecoTexto && (
+                  <div className="bg-muted/50 p-3 rounded-lg">
+                    <p className="flex items-center gap-2 text-sm">
+                      <MapPin className="text-primary shrink-0 w-4 h-4" />
+                      {enderecoTexto}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
           </CardContent>
         </Card>
 
-        {/* Data e Hora */}
         <Card>
           <CardHeader>
             <CardTitle>Data e Horário</CardTitle>
             <CardDescription>Defina quando o evento acontecerá</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="md:grid-cols-2 grid grid-cols-1 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
-                  Início
+                  Início <span className="text-destructive">*</span>
                 </Label>
                 <Dialog>
                   <DialogTrigger asChild>
@@ -538,7 +580,7 @@ export function PaginaEditarEvento() {
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
-                  Término
+                  Término <span className="text-destructive">*</span>
                 </Label>
                 <Dialog>
                   <DialogTrigger asChild>
@@ -572,7 +614,6 @@ export function PaginaEditarEvento() {
           </CardContent>
         </Card>
 
-        {/* Banner e Configurações */}
         <Card>
           <CardHeader>
             <CardTitle>Banner e Configurações</CardTitle>
@@ -591,7 +632,7 @@ export function PaginaEditarEvento() {
                       alt="Preview do banner"
                       className="object-cover w-full h-full"
                     />
-                    <div className="top-2 right-2 absolute">
+                    <div className="absolute top-2 right-2">
                       <Button
                         type="button"
                         variant="destructive"
@@ -640,7 +681,7 @@ export function PaginaEditarEvento() {
                 >
                   Evento Pago
                 </Label>
-                <p className="text-muted-foreground text-sm">
+                <p className="text-sm text-muted-foreground">
                   Marque se os participantes precisam pagar ingresso
                 </p>
               </div>
@@ -653,12 +694,11 @@ export function PaginaEditarEvento() {
           </CardContent>
         </Card>
 
-        {/* Botões de Ação */}
-        <div className="sm:flex-row flex flex-col justify-end gap-3">
+        <div className="flex flex-col sm:flex-row justify-end gap-3">
           <Button
             variant="outline"
             type="button"
-            className="sm:w-auto w-full"
+            className="w-full sm:w-auto"
             onClick={() => navigate(-1)}
           >
             Cancelar
@@ -668,7 +708,7 @@ export function PaginaEditarEvento() {
           ) : (
             <Button
               type="submit"
-              className="sm:w-auto w-full"
+              className="w-full sm:w-auto"
               disabled={!formularioAlterado}
             >
               Salvar Alterações
