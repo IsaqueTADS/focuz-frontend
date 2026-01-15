@@ -33,14 +33,16 @@ import { Separator } from "@/components/ui/separator";
 import { useUsuario } from "@/contexts/usuario-context";
 import { useDeletarEvento } from "@/domains/eventos/hooks/use-deletar-evento";
 import { useEventoUnico } from "@/domains/eventos/hooks/use-evento-unico";
-import Loading from "@/helpers/loading";
+
+import { PaginaEventoUnicoSkeleton } from "./pagina-evento-unico-skeleton";
 
 export function PaginaEventoUnico() {
   const { eventoId } = useParams();
   const { data } = useUsuario();
-  const { evento } = useEventoUnico({ eventoId: eventoId || "" });
+  const { evento, loading } = useEventoUnico({ eventoId: eventoId || "" });
 
-  const {loading: loadingDeletarEvento, deletarEventoFetch } = useDeletarEvento();
+  const { loading: loadingDeletarEvento, deletarEventoFetch } =
+    useDeletarEvento();
   const navigate = useNavigate();
 
   const formatarData = (data: string) => {
@@ -60,11 +62,10 @@ export function PaginaEventoUnico() {
 
   async function handleDeleteEvento() {
     await deletarEventoFetch(eventoId || "");
-    if(!loadingDeletarEvento)
-    navigate(-1)
+    if (!loadingDeletarEvento) navigate(-1);
   }
 
-  if (!evento) return <Loading />;
+  if (!evento || loading) return <PaginaEventoUnicoSkeleton />;
 
   return (
     <div className="max-w-7xl container px-4 py-8 mx-auto">
@@ -117,7 +118,10 @@ export function PaginaEventoUnico() {
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                    <AlertDialogAction className="bg-destructive hover:bg-destructive/90" onClick={handleDeleteEvento}>
+                    <AlertDialogAction
+                      className="bg-destructive hover:bg-destructive/90"
+                      onClick={handleDeleteEvento}
+                    >
                       Confirmar Exclusão
                     </AlertDialogAction>
                   </AlertDialogFooter>
