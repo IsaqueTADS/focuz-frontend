@@ -19,7 +19,7 @@ export default function PaginaDashboard() {
       <AppSidebar variant="inset" />
       <SidebarInset>
         <SiteHeader />
-        <div className=" md:p-6 bg-re-500 flex flex-col flex-1 h-screen p-4">
+        <div className=" md:p-6  flex flex-col flex-1 h-screen p-4">
           <div className=" flex flex-col min-h-screen">
             <div className="mb-25">
               <Outlet />

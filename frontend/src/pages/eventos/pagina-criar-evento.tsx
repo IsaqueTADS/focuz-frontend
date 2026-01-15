@@ -13,7 +13,6 @@ import { useNavigate } from "react-router-dom";
 
 import type { CidadeEstado } from "@/@types/cidades";
 import type { Coordenadas } from "@/@types/geo";
-import type { ImagemState } from "@/@types/imagem";
 import { BotaoLoading } from "@/components/botao-loading";
 import { MapaEvento } from "@/components/mapas/mapa-evento";
 import { SelectCategoria } from "@/components/select-categoria";
@@ -92,7 +91,6 @@ export function PaginaCriarEvento() {
     });
   }, [cidade]);
 
-  // Validação dos campos obrigatórios
   const formularioValido = React.useMemo(() => {
     return (
       tituloForm.value.trim() !== "" &&
@@ -150,7 +148,6 @@ export function PaginaCriarEvento() {
   return (
     <div className="container max-w-4xl px-4 py-8 mx-auto">
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Cabeçalho */}
         <div className="space-y-2">
           <h1 className="text-3xl font-bold tracking-tight">
             Criar Novo Evento
@@ -160,7 +157,6 @@ export function PaginaCriarEvento() {
           </p>
         </div>
 
-        {/* Informações Básicas */}
         <Card>
           <CardHeader>
             <CardTitle>Informações Básicas</CardTitle>
@@ -210,7 +206,6 @@ export function PaginaCriarEvento() {
           </CardContent>
         </Card>
 
-        {/* Contatos */}
         <Card>
           <CardHeader>
             <CardTitle>Informações de Contato</CardTitle>
@@ -281,7 +276,6 @@ export function PaginaCriarEvento() {
           </CardContent>
         </Card>
 
-        {/* Localização */}
         <Card>
           <CardHeader>
             <CardTitle>Localização do Evento</CardTitle>
@@ -354,7 +348,6 @@ export function PaginaCriarEvento() {
           </CardContent>
         </Card>
 
-        {/* Data e Hora */}
         <Card>
           <CardHeader>
             <CardTitle>Data e Horário</CardTitle>
@@ -433,7 +426,6 @@ export function PaginaCriarEvento() {
           </CardContent>
         </Card>
 
-        {/* Banner e Configurações */}
         <Card>
           <CardHeader>
             <CardTitle>Banner e Configurações</CardTitle>
@@ -516,7 +508,6 @@ export function PaginaCriarEvento() {
           </CardContent>
         </Card>
 
-        {/* Botões de Ação */}
         <div className="sm:flex-row flex flex-col justify-end gap-3">
           <Button
             variant="outline"
