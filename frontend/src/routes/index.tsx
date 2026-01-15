@@ -4,6 +4,7 @@ import PaginaNotFound from "@/components/pagina-notfound";
 import PaginaDashboard from "@/pages/dashboard/pagina-dashboard";
 import { Eventos } from "@/pages/eventos/eventos";
 import { PaginaCriarEvento } from "@/pages/eventos/pagina-criar-evento";
+import { PaginaEditarEvento } from "@/pages/eventos/pagina-editar-evento";
 import { PaginaEvento } from "@/pages/eventos/pagina-evento";
 import { PaginaEventoUnico } from "@/pages/eventos/pagina-evento-unico";
 import { PaginaEventoPrincipal } from "@/pages/eventos/pagina-eventos-principal";
@@ -54,10 +55,11 @@ export function AppRoutes() {
         {/* Eventos */}
         <Route path="eventos" element={<Eventos />}>
           <Route index element={<PaginaEventoPrincipal />} />
-
+          <Route path="editar/:eventoId" element={<ProtectRoute> <PaginaEditarEvento />  </ProtectRoute>} />
           <Route path=":eventoId" element={<PaginaEvento />}>
             <Route index element={<PaginaEventoUnico />} />
             <Route path="mapa" element={<PaginaMapaEventoUnico />} />
+            
           </Route>
 
           <Route

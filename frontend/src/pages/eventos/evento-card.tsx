@@ -96,7 +96,7 @@ export function EventoCard({ evento, size = "md" }: EventoCardProps) {
 
           {data && data?.id === evento.usuario_id && (
             <Link
-              to={`/perfil/evento/editar/${evento.id}`}
+              to={`/eventos/editar/${evento.id}`}
               className="flex gap-2"
             >
               <SquarePen />
