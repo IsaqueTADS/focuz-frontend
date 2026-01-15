@@ -216,7 +216,7 @@ export function PaginaMapaEventoUnico() {
                       CATEGORIA
                     </p>
                     <p className="text-sm font-medium">
-                      {evento.categoriaEvento?.nome || "Não especificado"}
+                      {evento.categoriaEvento?.titulo || "Não especificado"}
                     </p>
                   </div>
                   {evento.is_evento_pago && (
