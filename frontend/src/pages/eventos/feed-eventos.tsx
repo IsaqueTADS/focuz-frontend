@@ -1,4 +1,12 @@
-import { ListFilterPlus, Search, X } from "lucide-react";
+import {
+  Calendar,
+  DollarSign,
+  ListFilterPlus,
+  MapPin,
+  Search,
+  Tag,
+  X,
+} from "lucide-react";
 import React from "react";
 
 import type { CidadeEstado } from "@/@types/cidades";
@@ -123,8 +131,11 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
       </div>
 
       {/* Chips de Filtros Ativos */}
-      <div className=" h-5">
-        {(statusEvento !== "todos" || eventoPago) && (
+      <div className="h-5">
+        {(statusEvento !== "todos" ||
+          eventoPago ||
+          categoriaId ||
+          cidadeId) && (
           <div className="flex flex-wrap h-5 gap-2">
             {statusEvento !== "todos" && (
               <Badge
@@ -151,6 +162,28 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
                 <button
                   onClick={() => setEventoPago(false)}
                   className="ml-1 hover:bg-green-700/20 rounded-full p-0.5 transition-colors"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              </Badge>
+            )}
+            {categoriaId && (
+              <Badge variant="secondary" className="gap-1.5">
+                Categoria
+                <button
+                  onClick={() => setCategoriaId("")}
+                  className="ml-1 hover:bg-secondary-foreground/20 rounded-full p-0.5 transition-colors"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              </Badge>
+            )}
+            {cidadeId && (
+              <Badge variant="secondary" className="gap-1.5">
+                {cidadeId.nome}
+                <button
+                  onClick={() => setCidadeId(null)}
+                  className="ml-1 hover:bg-secondary-foreground/20 rounded-full p-0.5 transition-colors"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -221,41 +254,60 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
                   Categoria do Evento
                 </Label>
 
-                <div className="flex items-center justify-between p-4 border rounded-lg">
-                   <Button onClick={() => setCategoriaId("")}>
-                    Remover Categoria
-                  </Button>
+                <div className="space-y-2">
                   <SelectCategoria
                     onCategoriaChange={setCategoriaId}
                     className="w-full"
                   />
+                  {categoriaId && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setCategoriaId("")}
+                      className="text-muted-foreground hover:text-destructive w-full"
+                    >
+                      <X className="w-4 h-4 mr-1" />
+                      Remover Categoria
+                    </Button>
+                  )}
                 </div>
               </div>
+
               <div className="space-y-3">
                 <Label className="text-base font-medium">
                   Cidade onde acontece o Evento
                 </Label>
 
-                <div className="flex flex-col items-center w-full p-4 border rounded-lg">
-                   <Button onClick={() => setCidadeId(null)}>
-                    Remover Cidade
-                  </Button>
-                 
+                <div className="flex flex-col items-center w-full p-0 rounded-lg">
                   <SelectEstadoCidade
                     onCidadeChange={setCidadeId}
                     className="flex flex-wrap w-full gap-3 p-0 m-0"
                   />
+
+                  {cidadeId && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setCidadeId(null)}
+                      className="text-muted-foreground hover:text-destructive w-full mt-2"
+                    >
+                      <X className="w-4 h-4 mr-1" />
+                      Remover Cidade
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>
             {/* Botões de Ação */}
-            <div className=" flex gap-2 pt-4 mt-auto">
+            <div className="flex gap-2 pt-4 mt-auto">
               <Button
                 variant="outline"
                 className="flex-1"
                 onClick={() => {
                   setStatusEvento("todos");
                   setEventoPago(false);
+                  setCategoriaId("");
+                  setCidadeId(null);
                 }}
               >
                 Limpar
