@@ -35,7 +35,6 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { useEventos } from "@/domains/eventos/hooks/use-eventos";
 import Loading from "@/helpers/loading";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 import { Feed } from "./feed";
 
@@ -50,8 +49,7 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
   const [cidadeId, setCidadeId] = React.useState<CidadeEstado | null>(null);
   const [temMais, setTemMais] = React.useState(true);
 
-  const isMobile = useIsMobile();
-  const itemsPorPagina = 8;
+  const itemsPorPagina = 18;
 
   React.useEffect(() => {
     setPagina(1);
