@@ -1,7 +1,10 @@
 import { ListFilterPlus, Search, X } from "lucide-react";
 import React from "react";
 
+import type { CidadeEstado } from "@/@types/cidades";
 import type { StatusEventos } from "@/@types/eventos";
+import { SelectCategoria } from "@/components/select-categoria";
+import { SelectEstadoCidade } from "@/components/select-estado-cidade";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,6 +38,8 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
   const [statusEvento, setStatusEvento] =
     React.useState<StatusEventos>("todos");
   const [eventoPago, setEventoPago] = React.useState(false);
+  const [categoriaId, setCategoriaId] = React.useState("");
+  const [cidadeId, setCidadeId] = React.useState<CidadeEstado | null>(null);
   const [temMais, setTemMais] = React.useState(true);
 
   const isMobile = useIsMobile();
@@ -78,6 +83,8 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
     statusEvento,
     usuarioId,
     isPago: eventoPago,
+    cidadeId: cidadeId?.id || "",
+    categoriaEventoId: categoriaId,
     setTemMais,
   });
 
@@ -208,8 +215,39 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
                   onCheckedChange={setEventoPago}
                 />
               </div>
-            </div>
 
+              <div className="space-y-3">
+                <Label className="text-base font-medium">
+                  Categoria do Evento
+                </Label>
+
+                <div className="flex items-center justify-between p-4 border rounded-lg">
+                   <Button onClick={() => setCategoriaId("")}>
+                    Remover Categoria
+                  </Button>
+                  <SelectCategoria
+                    onCategoriaChange={setCategoriaId}
+                    className="w-full"
+                  />
+                </div>
+              </div>
+              <div className="space-y-3">
+                <Label className="text-base font-medium">
+                  Cidade onde acontece o Evento
+                </Label>
+
+                <div className="flex flex-col items-center w-full p-4 border rounded-lg">
+                   <Button onClick={() => setCidadeId(null)}>
+                    Remover Cidade
+                  </Button>
+                 
+                  <SelectEstadoCidade
+                    onCidadeChange={setCidadeId}
+                    className="flex flex-wrap w-full gap-3 p-0 m-0"
+                  />
+                </div>
+              </div>
+            </div>
             {/* Botões de Ação */}
             <div className=" flex gap-2 pt-4 mt-auto">
               <Button

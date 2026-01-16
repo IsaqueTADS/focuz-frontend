@@ -21,7 +21,7 @@ export async function buscarEventos(
       categoriaEventoId,
       statusEventos,
       usuarioId,
-      isPago
+      isPago,
     },
     signal,
   });

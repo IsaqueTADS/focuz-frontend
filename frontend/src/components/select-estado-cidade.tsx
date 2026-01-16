@@ -36,11 +36,15 @@ export function SelectEstadoCidade({
 }: SelectEstadoCidadeProps) {
   const [openEstado, setOpenEstado] = React.useState(false);
   const [openCidade, setOpenCidade] = React.useState(false);
-  const [selectedEstadoId, setSelectedEstadoId] = React.useState(estadoSelecionadoId || "");
+  const [selectedEstadoId, setSelectedEstadoId] = React.useState(
+    estadoSelecionadoId || ""
+  );
   const [selectedEstado, setSelectedEstado] = React.useState<Estado | null>(
     null
   );
-  const [selectedCidadeId, setSelectedCidadeId] = React.useState(cidadeSelecionadaId || "");
+  const [selectedCidadeId, setSelectedCidadeId] = React.useState(
+    cidadeSelecionadaId || ""
+  );
 
   const { estados } = useBuscarEstados();
   const { cidades } = useBuscarCidadesPorEstado(selectedEstadoId);
@@ -48,7 +52,7 @@ export function SelectEstadoCidade({
   React.useEffect(() => {
     if (estadoSelecionadoId) {
       setSelectedEstadoId(estadoSelecionadoId);
-      const estado = estados?.find(e => e.id === estadoSelecionadoId);
+      const estado = estados?.find((e) => e.id === estadoSelecionadoId);
       if (estado) {
         setSelectedEstado({
           id: estado.id,
@@ -86,14 +90,14 @@ export function SelectEstadoCidade({
   };
 
   return (
-    <div className={cn("flex gap-4", className)}>
+    <div className={cn("flex gap-0  m-0 p-0", className)}>
       <Popover open={openEstado} onOpenChange={setOpenEstado}>
         <PopoverTrigger asChild>
           <Button
             variant="outline"
             role="combobox"
             aria-expanded={openEstado}
-            className="w-full justify-between"
+            className="justify-between w-full"
           >
             {selectedEstadoId
               ? estados?.find((estado) => estado.id === selectedEstadoId)?.nome
@@ -147,7 +151,7 @@ export function SelectEstadoCidade({
             variant="outline"
             role="combobox"
             aria-expanded={openCidade}
-            className="w-full justify-between"
+            className="justify-between w-full"
             disabled={!selectedEstadoId}
           >
             {selectedCidadeId
