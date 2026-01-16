@@ -12,7 +12,6 @@ export const VoltarButton = () => {
       className="flex items-center gap-2"
     >
       <ArrowLeft size={50} />
-     
     </Button>
   );
 };

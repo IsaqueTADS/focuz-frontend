@@ -1,8 +1,8 @@
 import { Sparkles } from "lucide-react";
-import { Link, NavLink, Outlet, useParams } from "react-router-dom";
+import { Link, Outlet, useParams } from "react-router-dom";
 
+import { TabsNavegacao } from "@/components/tabs-navegacao";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useUsuario } from "@/contexts/usuario-context";
 import { useEventoUnico } from "@/domains/eventos/hooks/use-evento-unico";
 
@@ -13,30 +13,32 @@ export function PaginaEvento() {
 
   const { evento } = useEventoUnico({ eventoId: eventoId || "" });
 
-  // async function handleDelete() {
-
-  //   const { response } = await request(url, options);
-
-  //   if (response?.ok) {
-  //     navigate(`/perfil/eventos/me/${usuarioContexto?.data?.id}`);
-  //   }
-  // }
+  const abas = [
+    {
+      valor: "informacao_evento",
+      rotaAtiva: "/eventos",
+      para: `/eventos/${eventoId}`,
+      label: "Informação Evento",
+    },
+    {
+      valor: "mapa_endereco",
+      rotaAtiva: `/eventos/${eventoId}/mapa`,
+      para: `/eventos/${eventoId}/mapa`,
+      label: "Mapa Endereço",
+      mostrar: !!data,
+    },
+  ];
 
   if (!evento) return null;
 
   return (
     <section className="flex flex-col gap-0 p-2">
-      <nav className="flex justify-between w-full max-w-7xl mx-auto space-y-6 flex-wrap ">
-        <Tabs defaultValue="meuperfil" className="md:mb-6 mb-4">
-          <TabsList>
-            <TabsTrigger value="meuperfil" asChild>
-              <NavLink to={`/eventos/${eventoId}`}>Informação Evento</NavLink>
-            </TabsTrigger>
-            <TabsTrigger value="meuseventos">
-              <NavLink to={`/eventos/${eventoId}/mapa`}>Mapa Endereço</NavLink>
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
+      <nav className="max-w-7xl flex flex-wrap justify-between w-full mx-auto space-y-6">
+        <TabsNavegacao
+          abas={abas}
+          className="md:mb-6 flex mb-4"
+          tabsListClassName="!flex !flex-warap  !h-auto  "
+        />
 
         {data?.id === evento?.usuario_id && (
           <Link to={`/perfil/evento/impulsionar/${evento?.id}`}>
