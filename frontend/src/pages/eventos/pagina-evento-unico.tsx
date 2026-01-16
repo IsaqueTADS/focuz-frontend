@@ -9,6 +9,7 @@ import {
   User,
 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { toast } from "sonner";
 
 import {
   AlertDialog,
@@ -41,8 +42,7 @@ export function PaginaEventoUnico() {
   const { data } = useUsuario();
   const { evento, loading } = useEventoUnico({ eventoId: eventoId || "" });
 
-  const { loading: loadingDeletarEvento, deletarEventoFetch } =
-    useDeletarEvento();
+  const { deletarEventoFetch } = useDeletarEvento();
   const navigate = useNavigate();
 
   const formatarData = (data: string) => {
@@ -62,7 +62,12 @@ export function PaginaEventoUnico() {
 
   async function handleDeleteEvento() {
     await deletarEventoFetch(eventoId || "");
-    if (!loadingDeletarEvento) navigate(-1);
+
+    toast("Evento foi deletado", {
+      description: "O evento foi removido com sucesso",
+    });
+
+    navigate(-1);
   }
 
   if (!evento || loading) return <PaginaEventoUnicoSkeleton />;
