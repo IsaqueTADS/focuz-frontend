@@ -1,5 +1,7 @@
 import { useParams } from "react-router-dom";
 
+import Head from "@/helpers/head";
+
 import { FeedEventos } from "../eventos/feed-eventos";
 
 export function EventosUsuarios() {
@@ -7,6 +9,7 @@ export function EventosUsuarios() {
 
   return (
     <div>
+      <Head title="Meus Eventos" />
       <FeedEventos usuarioId={usuarioId} />
     </div>
   );

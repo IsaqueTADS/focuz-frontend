@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select";
 import { useUsuario } from "@/contexts/usuario-context";
 import { useEventosUsuario } from "@/domains/eventos/hooks/use-eventos-usuario";
+import Head from "@/helpers/head";
 import { useClock } from "@/hooks/useClock";
 import { abreviarNumero } from "@/utils/abreviar-numero";
 import { formartarData } from "@/utils/formatar-data";
@@ -63,6 +64,7 @@ export function PerfilUsuario() {
 
   return (
     <div className="lg:grid-cols-3 grid w-full grid-cols-1 gap-4">
+      <Head title="Perfil" />
       <Card className=" flex flex-col">
         <CardHeader className=" pb-4">
           <div className=" flex flex-col items-center justify-center gap-4">

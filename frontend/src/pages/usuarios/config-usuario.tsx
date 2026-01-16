@@ -3,11 +3,13 @@ import { Shield, User } from "lucide-react";
 import { NavLink, Outlet } from "react-router-dom";
 
 import { Card } from "@/components/ui/card";
+import Head from "@/helpers/head";
 
 export function ConfigUsuario() {
   return (
     <div className="max-w-7xl md:grid-cols-4 grid items-start grid-cols-1 gap-5 m-auto">
-      <Card className="md:flex-col  flex-row w-full gap-1 p-2">
+      <Head title="Configurações" />
+      <Card className="md:flex-col flex-row w-full gap-1 p-2">
         <NavLink
           to={"/perfil/config"}
           end

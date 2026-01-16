@@ -9,6 +9,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useUsuario } from "@/contexts/usuario-context";
+import Head from "@/helpers/head";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export function Usuarios() {
@@ -40,6 +41,7 @@ export function Usuarios() {
 
   return (
     <div>
+      <Head title="Perfil" />
       <div className="flex items-center justify-between mb-4">
         <h2 className=" text-xl font-semibold">Perfil</h2>
 
