@@ -29,6 +29,15 @@ export function PaginaPrincipal() {
     pagina: 1,
     setTemMais,
   });
+  const { data: eventosMaisAcessados } = useEventos({
+    pagina: 1,
+    setTemMais,
+  });
+  const { data: eventosPagos } = useEventos({
+    pagina: 1,
+    isPago: true,
+    setTemMais,
+  });
 
   const bannersMock = [
     { id: 1, url: banner1 },
@@ -62,7 +71,7 @@ export function PaginaPrincipal() {
             />
           </div>
 
-          <div className="mt-25 flex-col flex gap-5">
+          <div className="mt-25 flex flex-col gap-5">
             <EventoSlide
               eventos={eventos}
               intervalo={8000}
@@ -74,7 +83,7 @@ export function PaginaPrincipal() {
               titulo="Acontecendo Agora"
             />
             <EventoSlide
-              eventos={eventos}
+              eventos={eventosPagos}
               intervalo={12000}
               titulo="Eventos Pagos"
             />

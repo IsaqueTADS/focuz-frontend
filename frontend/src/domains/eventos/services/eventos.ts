@@ -10,7 +10,8 @@ export async function buscarEventos(
   itemsPorPagina?: number,
   statusEventos?: StatusEventos,
   usuarioId?: string,
-  isPago?: boolean
+  isPago?: boolean,
+  maisAcessados?: boolean
 ) {
   const response = await api.get<Evento[]>(`/eventos/`, {
     params: {
@@ -22,6 +23,7 @@ export async function buscarEventos(
       statusEventos,
       usuarioId,
       isPago,
+      maisAcessados
     },
     signal,
   });

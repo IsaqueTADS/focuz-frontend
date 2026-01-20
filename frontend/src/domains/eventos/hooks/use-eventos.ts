@@ -19,6 +19,7 @@ interface IUseEventosProps {
   usuarioId?: string;
   statusEvento?: StatusEventos;
   isPago?: boolean;
+  maisAcessados?: boolean;
   setTemMais: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
@@ -31,6 +32,7 @@ export function useEventos({
   statusEvento,
   usuarioId,
   isPago,
+  maisAcessados,
   setTemMais,
 }: IUseEventosProps): IUseEventos {
   const [data, setData] = React.useState<Evento[]>([]);
@@ -55,7 +57,8 @@ export function useEventos({
           itemsPorPagina,
           statusEvento,
           usuarioId,
-          isPago
+          isPago,
+          maisAcessados
         );
 
         if (data.length < itemsPorPagina) {
@@ -88,6 +91,7 @@ export function useEventos({
     itemsPorPagina,
     usuarioId,
     isPago,
+    maisAcessados,
     setTemMais,
   ]);
 
