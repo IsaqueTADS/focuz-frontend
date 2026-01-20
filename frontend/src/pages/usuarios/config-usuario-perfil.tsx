@@ -82,7 +82,6 @@ export function ConfigUsuarioPerfil() {
   return (
     <div className=" container max-w-2xl p-0 pb-2 mt-0">
       <div className="space-y-6">
-        {/* Card de Foto do Perfil */}
         <Card>
           <CardContent className="flex flex-col items-center gap-6">
             <div className="group relative">
@@ -92,7 +91,7 @@ export function ConfigUsuarioPerfil() {
                   alt={data?.nome}
                   className="object-cover w-40 h-40 rounded-full"
                 />
-                <AvatarFallback className="bg-linear-to-br from-primary/20 to-primary/10 text-primary flex items-center justify-center w-40 h-40 text-2xl font-bold">
+                <AvatarFallback className="bg-linear-to-br from-primary/20 to-primary/10 text-primary flex items-center justify-center w-40 h-40 text-2xl font-bold rounded-full">
                   {obterIniciais(data?.nome)}
                 </AvatarFallback>
               </Avatar>

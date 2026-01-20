@@ -4,7 +4,7 @@ import React from "react";
 import { registrarUsuario } from "../services/registrar-usuario";
 
 interface RetornoUseRegistrarUsuario {
-  carregando: boolean;
+  loading: boolean;
   error: string | null;
   registrarUsuarioFetch: (
     nome: string,
@@ -14,13 +14,13 @@ interface RetornoUseRegistrarUsuario {
 }
 
 export function useRegistrarUsuario(): RetornoUseRegistrarUsuario {
-  const [carregando, setCarregando] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
   const registrarUsuarioFetch = React.useCallback(
     async (nome: string, email: string, senha: string) => {
       try {
-        setCarregando(true);
+        setLoading(true);
         await registrarUsuario(nome, email, senha);
         setError(null);
       } catch (err) {
@@ -34,14 +34,14 @@ export function useRegistrarUsuario(): RetornoUseRegistrarUsuario {
           setError("Erro inesperado");
         }
       } finally {
-        setCarregando(false);
+        setLoading(false);
       }
     },
     []
   );
 
   return {
-    carregando,
+    loading,
     error,
     registrarUsuarioFetch,
   };
