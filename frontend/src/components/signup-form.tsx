@@ -1,3 +1,4 @@
+import React from "react";
 import { Link } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
@@ -21,8 +22,9 @@ export function SignupForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
-  const { registrarUsuarioFetch, loading } = useRegistrarUsuario();
+  const { registrarUsuarioFetch, loading, error } = useRegistrarUsuario();
   const { usuarioLogin } = useUsuario();
+  const [errorSegundaSenha, setErrorSegundaSenha] = React.useState("");
   const nomeForm = useForm("obrigatorio");
   const emailForm = useForm("email");
   const senhaForm = useForm("senha");
@@ -36,9 +38,12 @@ export function SignupForm({
       segundaSenha.validate();
     const validarSegundaSenha = senhaForm.value === segundaSenha.value;
 
-    console.log(validarCampos, validarSegundaSenha);
+    if (!validarSegundaSenha) {
+      setErrorSegundaSenha("As senhas não coincidem");
+      return;
+    }
 
-    if (validarCampos && validarSegundaSenha) {
+    if (validarCampos) {
       await registrarUsuarioFetch(
         nomeForm.value,
         emailForm.value,
@@ -117,7 +122,7 @@ export function SignupForm({
           />
           <FieldDescription>Por favor, confirme sua senha.</FieldDescription>
           <FieldDescription>
-            <Error>{segundaSenha.error}</Error>
+            <Error>{segundaSenha.error || errorSegundaSenha}</Error>
           </FieldDescription>
         </Field>
         <Field>
@@ -137,6 +142,9 @@ export function SignupForm({
             >
               Entrar
             </Link>
+          </FieldDescription>
+          <FieldDescription>
+            <Error>{error}</Error>
           </FieldDescription>
         </Field>
       </FieldGroup>
