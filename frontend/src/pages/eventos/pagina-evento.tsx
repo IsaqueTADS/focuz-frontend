@@ -25,7 +25,6 @@ export function PaginaEvento() {
       rotaAtiva: `/eventos/${eventoId}/mapa`,
       para: `/eventos/${eventoId}/mapa`,
       label: "Mapa Endereço",
-      mostrar: !!data,
     },
   ];
 

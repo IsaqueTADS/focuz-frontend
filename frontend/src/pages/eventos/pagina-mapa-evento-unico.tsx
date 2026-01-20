@@ -58,7 +58,6 @@ export function PaginaMapaEventoUnico() {
   return (
     <div className="max-w-7xl container px-4 py-8 mx-auto">
       <div className="space-y-6">
-        {/* Cabeçalho */}
         <div className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight">
             Localização do Evento
@@ -67,13 +66,10 @@ export function PaginaMapaEventoUnico() {
             Veja onde o evento acontecerá e obtenha direções
           </p>
         </div>
-
-        {/* Grid Principal */}
         <div className="lg:grid-cols-3 grid grid-cols-1 gap-6">
-          {/* Mapa - Ocupa 2 colunas */}
           <div className="lg:col-span-2">
-            <Card className=" justify-center h-full p-0 ">
-              <CardContent className="h-125 lg:h-full flex items-center justify-center p-0 rounded-2xl">
+            <Card className=" justify-center h-full p-0">
+              <CardContent className="h-125 lg:h-full rounded-2xl flex items-center justify-center p-0">
                 <MapaEventoUnico
                   centro={{
                     latitude: +evento.latitude,
@@ -84,9 +80,7 @@ export function PaginaMapaEventoUnico() {
             </Card>
           </div>
 
-          {/* Informações - Ocupa 1 coluna */}
           <div className="space-y-4">
-            {/* Card de Endereço */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -166,7 +160,6 @@ export function PaginaMapaEventoUnico() {
               </CardContent>
             </Card>
 
-            {/* Card de Data e Hora */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -207,7 +200,6 @@ export function PaginaMapaEventoUnico() {
               </CardContent>
             </Card>
 
-            {/* Card de Categoria */}
             <Card>
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
