@@ -2,6 +2,7 @@ import React from "react";
 
 import BannerSlide from "@/components/banner-slide";
 import EventoSlide from "@/components/EventoSlide";
+import { SlideEventoS } from "@/components/swiper/slide-evento";
 import { useEventos } from "@/domains/eventos/hooks/use-eventos";
 import Head from "@/helpers/head";
 
@@ -60,7 +61,7 @@ export function PaginaPrincipal() {
       <div className="@container/main flex flex-1 flex-col gap-2">
         <div className="md:gap-6 md:py-6 flex flex-col gap-4 py-4">
           {/* <SectionCards /> */}
-          <div className="">
+          {/* <div className="">
             <BannerSlide
               banners={bannersMock}
               mostrarControles={true}
@@ -68,9 +69,9 @@ export function PaginaPrincipal() {
               intervalo={8000}
               proporcaoAspecto="largo"
             />
-          </div>
+          </div> */}
 
-          <div className="mt-25 flex flex-col gap-5">
+          {/* <div className="mt-25 flex flex-col gap-5">
             <EventoSlide
               eventos={eventosMaisAcessados}
               intervalo={8000}
@@ -86,6 +87,10 @@ export function PaginaPrincipal() {
               intervalo={12000}
               titulo="Eventos Pagos"
             />
+          </div> */}
+
+          <div className="h-100 relative">
+            <SlideEventoS eventos={eventosAgora} />
           </div>
         </div>
       </div>

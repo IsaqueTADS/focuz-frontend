@@ -11,7 +11,8 @@ import {
 } from "@/components/ui/card";
 import { useUsuario } from "@/contexts/usuario-context";
 
-type TamanhoCardEvento = "sm" | "md" | "lg";
+type TamanhoCardEvento = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
+
 
 interface EventoCardProps {
   evento: Evento;
@@ -19,31 +20,61 @@ interface EventoCardProps {
 }
 
 const sizeStyles = {
+  xs: {
+    card: "w-[260px] h-[300px]",
+    banner: "h-[130px]",
+    title: "text-sm",
+    description: "text-xs",
+    month: "text-base",
+    day: "text-xl",
+  },
+
   sm: {
-    card: "w-[280px] h-[320px]",
-    banner: "h-[120px]",
+    card: "w-[300px] h-[360px]",
+    banner: "h-[165px]",
     title: "text-base",
     description: "text-sm",
     month: "text-lg",
     day: "text-2xl",
   },
+
   md: {
-    card: "w-[360px] h-[420px]",
-    banner: "h-[210px]",
-    title: "text-lg",
+    card: "w-[330px] h-[400px]",
+    banner: "h-[180px]",
+    title: "text-base",
     description: "text-sm",
+    month: "text-lg",
+    day: "text-2xl",
+  },
+
+  lg: {
+    card: "w-[380px] h-[460px]",
+    banner: "h-[200px]",
+    title: "text-lg",
+    description: "text-base",
     month: "text-xl",
     day: "text-3xl",
   },
-  lg: {
-    card: "w-[420px] h-[520px]",
-    banner: "h-[270px]",
+
+  xl: {
+    card: "w-[440px] h-[560px]",
+    banner: "h-[250px]",
     title: "text-xl",
     description: "text-base",
     month: "text-2xl",
     day: "text-4xl",
   },
+
+  "2xl": {
+    card: "w-[500px] h-[640px]",
+    banner: "h-[300px]",
+    title: "text-2xl",
+    description: "text-lg",
+    month: "text-3xl",
+    day: "text-5xl",
+  },
 };
+
 
 
 export function EventoCard({ evento, size = "md" }: EventoCardProps) {
