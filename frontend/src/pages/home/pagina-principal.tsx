@@ -1,8 +1,11 @@
+import { Search } from "lucide-react";
 import React from "react";
+import { NavLink } from "react-router-dom";
 
 import BannerSlide from "@/components/banner-slide";
 import EventoSlide from "@/components/EventoSlide";
 import { SlideEventoS } from "@/components/swiper/slide-evento";
+import { Input } from "@/components/ui/input";
 import { useEventos } from "@/domains/eventos/hooks/use-eventos";
 import Head from "@/helpers/head";
 
@@ -59,8 +62,21 @@ export function PaginaPrincipal() {
     <>
       <Head title="Home" />
       <div className="@container/main flex flex-1 flex-col gap-2">
+        <div className="flex items-center justify-center w-full px-4 mb-1">
+          <NavLink to="/eventos" className="relative w-full max-w-2xl">
+            <div className="group relative">
+              <Search className="left-4 top-1/2 text-muted-foreground group-hover:text-primary absolute z-10 w-5 h-5 transition-colors -translate-y-1/2 pointer-events-none" />
+              <Input
+                placeholder="Pesquise eventos na sua cidade..."
+                className="h-14 hover:border-primary/50 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary pl-12 pr-4 text-base transition-all border-2 shadow-lg cursor-pointer"
+                readOnly
+              />
+            </div>
+          </NavLink>
+        </div>
+
         <div className="md:gap-6 md:py-6 flex flex-col gap-4 py-4">
-          <div className=" md:mb-20  mb-5  ">
+          <div className=" md:mb-20 mb-5">
             <BannerSlide
               banners={bannersMock}
               mostrarControles={true}
@@ -71,7 +87,7 @@ export function PaginaPrincipal() {
           </div>
 
           <div>
-            <h2 className="dark:text-gray-100 sm:text-xl md:text-2xl  text-lg font-semibold text-gray-900">
+            <h2 className="dark:text-gray-100 sm:text-xl md:text-2xl text-lg font-semibold text-gray-900">
               Eventos Acontecendo Agora
             </h2>
             <div className="h-100 relative">
@@ -80,7 +96,7 @@ export function PaginaPrincipal() {
           </div>
 
           <div>
-            <h2 className="dark:text-gray-100 sm:text-xl md:text-2xl  text-lg font-semibold text-gray-900">
+            <h2 className="dark:text-gray-100 sm:text-xl md:text-2xl text-lg font-semibold text-gray-900">
               Eventos Mais Acessados
             </h2>
             <div className="h-100 relative">
@@ -88,7 +104,7 @@ export function PaginaPrincipal() {
             </div>
           </div>
           <div>
-            <h2 className="dark:text-gray-100 sm:text-xl md:text-2xl  text-lg font-semibold text-gray-900">
+            <h2 className="dark:text-gray-100 sm:text-xl md:text-2xl text-lg font-semibold text-gray-900">
               Eventos Pagos
             </h2>
             <div className="h-100 relative">
