@@ -13,6 +13,7 @@ import { PaginaPrincipal } from "@/pages/home/pagina-principal";
 import { Login } from "@/pages/login/login";
 import PaginaLogin from "@/pages/login/pagina-login";
 import PaginaSignup from "@/pages/login/pagina-signup";
+import { RecuperarSenha } from "@/pages/login/recuperar-senha";
 import { ConfigUsuario } from "@/pages/usuarios/config-usuario";
 import { ConfigUsuarioConta } from "@/pages/usuarios/config-usuario-conta";
 import { ConfigUsuarioPerfil } from "@/pages/usuarios/config-usuario-perfil";
@@ -29,6 +30,7 @@ export function AppRoutes() {
       <Route path="/auth" element={<Login />}>
         <Route path="login" element={<PaginaLogin />} />
         <Route path="signup" element={<PaginaSignup />} />
+        <Route path="recuperar" element={<RecuperarSenha />} />
       </Route>
 
       {/* App */}

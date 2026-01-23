@@ -48,3 +48,10 @@ export type PeriodoFiltroEvento =
   | "ultimo_mes"
   | "ultimos_2_meses"
   | "ultimos_3_meses";
+
+
+  "todo_periodo",
+  "ultimos_3_meses",
+  "ultimos_3_meses",
+  "ultimo_mes",
+  "ultima_semana",

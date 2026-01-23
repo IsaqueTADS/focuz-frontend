@@ -33,7 +33,7 @@ export function PaginaPrincipal() {
   const { data: eventosMaisAcessados } = useEventos({
     pagina: 1,
     maisAcessados: true,
-    statusEvento: "futuro",
+    statusEvento: "agoraFuturo",
     setTemMais,
   });
   const { data: eventosPagos } = useEventos({

@@ -60,6 +60,9 @@ export function LoginForm({
           <Error>{email.error}</Error>
         </Field>
         <Field>
+
+        
+          
           <InputMostrarSenha
             label="Senha"
             id="password"
@@ -69,9 +72,18 @@ export function LoginForm({
             }
             onBlur={senha.onBlur}
           />
+          <div className="flex items-center">
+           
+           <a
+             href="#"
+             className="ml-auto text-sm underline-offset-4 hover:underline"
+           >
+             Esqueceu sua senha?
+           </a>
+         </div>
           <Error>{senha.error}</Error>
         </Field>
-        <Field>
+        <Field >
           {loading ? (
             <BotaoLoading />
           ) : (
