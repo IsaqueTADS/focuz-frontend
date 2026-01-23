@@ -42,7 +42,7 @@ const BannerSlide = ({
 
   const classesProporcoesAspecto = {
     video: "aspect-video",
-    largo: "aspect-[22/9]",
+    largo: "aspect-[15/9] md:aspect-[25/9]",
     quadrado: "aspect-square",
   };
 

@@ -60,8 +60,7 @@ export function PaginaPrincipal() {
       <Head title="Home" />
       <div className="@container/main flex flex-1 flex-col gap-2">
         <div className="md:gap-6 md:py-6 flex flex-col gap-4 py-4">
-          {/* <SectionCards /> */}
-          {/* <div className="">
+          <div className=" md:mb-20  mb-5  ">
             <BannerSlide
               banners={bannersMock}
               mostrarControles={true}
@@ -69,28 +68,32 @@ export function PaginaPrincipal() {
               intervalo={8000}
               proporcaoAspecto="largo"
             />
-          </div> */}
+          </div>
 
-          {/* <div className="mt-25 flex flex-col gap-5">
-            <EventoSlide
-              eventos={eventosMaisAcessados}
-              intervalo={8000}
-              titulo="Mais Acessados"
-            />
-            <EventoSlide
-              eventos={eventosAgora}
-              intervalo={12000}
-              titulo="Acontecendo Agora"
-            />
-            <EventoSlide
-              eventos={eventosPagos}
-              intervalo={12000}
-              titulo="Eventos Pagos"
-            />
-          </div> */}
+          <div>
+            <h2 className="dark:text-gray-100 sm:text-xl md:text-2xl  text-lg font-semibold text-gray-900">
+              Eventos Acontecendo Agora
+            </h2>
+            <div className="h-100 relative">
+              <SlideEventoS eventos={eventosAgora} />
+            </div>
+          </div>
 
-          <div className="h-100 relative">
-            <SlideEventoS eventos={eventosAgora} />
+          <div>
+            <h2 className="dark:text-gray-100 sm:text-xl md:text-2xl  text-lg font-semibold text-gray-900">
+              Eventos Mais Acessados
+            </h2>
+            <div className="h-100 relative">
+              <SlideEventoS eventos={eventosMaisAcessados} />
+            </div>
+          </div>
+          <div>
+            <h2 className="dark:text-gray-100 sm:text-xl md:text-2xl  text-lg font-semibold text-gray-900">
+              Eventos Pagos
+            </h2>
+            <div className="h-100 relative">
+              <SlideEventoS eventos={eventosPagos} />
+            </div>
           </div>
         </div>
       </div>
