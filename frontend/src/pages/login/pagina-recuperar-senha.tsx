@@ -1,21 +1,29 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
+import { BotaoLoading } from "@/components/botao-loading";
 import { Button } from "@/components/ui/button";
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useRecuperarSenha } from "@/domains/auth/hook/use-recuperar-senha";
 import useForm from "@/hooks/use-form";
 
-export function RecuperarSenha () {
+export function PaginaRecuperarSenha () {
   const emailForm = useForm('email')
+  const {recuperarSenhaFetch, loading, error} = useRecuperarSenha()
+
+  const navigate = useNavigate()
 
   async function handleRecuperarSenha() {
 
     if(!emailForm.validate()) return ;
 
 
-    
 
-    
+   const response =  await recuperarSenhaFetch(emailForm.value)
+    // if(!response?.error)navigate('/auth/recuperar/otp')
+
+
   }
 
   return <div>
@@ -28,7 +36,10 @@ export function RecuperarSenha () {
         </FieldContent>
        <FieldContent>
         <Button variant={'outline'}>Cancelar</Button>
-        <Button>Enviar</Button>
+
+
+        {loading ? <BotaoLoading>Enviando...</BotaoLoading>  :    <Button onClick={handleRecuperarSenha}>Enviar</Button>}
+       
        </FieldContent>
       </Field>
     </FieldGroup>

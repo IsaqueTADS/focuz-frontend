@@ -2,7 +2,7 @@ import axios from "axios";
 
 export const api = axios.create({
   baseURL: "http://localhost:3000/",
-  timeout: 1000,
+  timeout: 10000,
   headers: {
     "Content-Type": "application/json",
   },
@@ -10,6 +10,6 @@ export const api = axios.create({
 
 export const apiUpload = axios.create({
   baseURL: "http://localhost:3000/",
-  timeout: 8000, 
+  timeout: 10000, 
   
 });
