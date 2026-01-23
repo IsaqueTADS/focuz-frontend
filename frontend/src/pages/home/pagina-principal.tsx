@@ -1,14 +1,10 @@
 import React from "react";
 
 import BannerSlide from "@/components/banner-slide";
-import { ChartAreaInteractive } from "@/components/chart-area-interactive";
-import { DataTable } from "@/components/data-table";
 import EventoSlide from "@/components/EventoSlide";
-import { SectionCards } from "@/components/section-cards";
 import { useEventos } from "@/domains/eventos/hooks/use-eventos";
 import Head from "@/helpers/head";
 
-import data from "../../../data.json";
 import banner1 from "../../assets/mock/banner1.jpg";
 import banner2 from "../../assets/mock/banner2.jpg";
 import banner3 from "../../assets/mock/banner3.jpg";
@@ -25,12 +21,15 @@ import banner14 from "../../assets/mock/banner14.jpg";
 
 export function PaginaPrincipal() {
   const [temMais, setTemMais] = React.useState(false);
-  const { data: eventos } = useEventos({
+  const { data: eventosAgora } = useEventos({
     pagina: 1,
+    statusEvento: "agora",
     setTemMais,
   });
   const { data: eventosMaisAcessados } = useEventos({
     pagina: 1,
+    maisAcessados: true,
+    statusEvento: "futuro",
     setTemMais,
   });
   const { data: eventosPagos } = useEventos({
@@ -73,12 +72,12 @@ export function PaginaPrincipal() {
 
           <div className="mt-25 flex flex-col gap-5">
             <EventoSlide
-              eventos={eventos}
+              eventos={eventosMaisAcessados}
               intervalo={8000}
               titulo="Mais Acessados"
             />
             <EventoSlide
-              eventos={eventos}
+              eventos={eventosAgora}
               intervalo={12000}
               titulo="Acontecendo Agora"
             />
