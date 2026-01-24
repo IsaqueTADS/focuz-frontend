@@ -31,9 +31,6 @@ export function OTPForm({ className, ...props }: React.ComponentProps<"div">) {
     }
     setErrorCodigo(null)
 
-   
-
-   
   }
 
   return (
@@ -48,7 +45,7 @@ export function OTPForm({ className, ...props }: React.ComponentProps<"div">) {
               <div className="flex size-8 items-center justify-center rounded-md">
                 <GalleryVerticalEnd className="size-6" />
               </div>
-              <span className="sr-only">Acme Inc.</span>
+              <span className="sr-only">Focuz.</span>
             </a>
             <h1 className="text-xl font-bold">
               Digite o código de verificação
