@@ -1,8 +1,7 @@
 import React from "react";
-import { useParams } from "react-router-dom";
+import {  useParams } from "react-router-dom";
 
 import type { PlanoImpulso } from "@/@types/plano-impulso";
-import { ButtonLoading } from "@/components/ButtonLoading";
 import SelectDataHora from "@/components/select-data-hora";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import { useBuscarPlanosImpulso } from "@/domains/eventos/impulsos/hook/use-buscar-plano-impulso";
 import Loading from "@/helpers/loading";
 
 
@@ -32,13 +32,17 @@ const ImpulsionarEventos = () => {
     React.useState<Date | null>(null);
   const [dataHoraSelecionadaFim, setDataHoraSelecionadaFim] =
     React.useState<Date | null>(null);
-  const [impulsoPlano, setImpulsoPlano] = React.useState<PlanoImpulso>();
-  const { request, error, loading } = useFetch();
+  // const [impulsoPlano, setImpulsoPlano] = React.useState<PlanoImpulso | null>(null);
+
   const [valorPagar, setValorPagar] = React.useState<number>();
   const [dias, setDias] = React.useState<number>();
   const [impulsoEvento, setImpulsoEvento] = React.useState<{ url: string }>();
   const { eventoId } = useParams();
   console.log(eventoId);
+
+  const {data: dataPlanoImpulso} = useBuscarPlanosImpulso();
+
+  
 
   React.useEffect(() => {
     if (dataHoraSelecionadaFim && dataHoraSelecionadaInico) {
@@ -50,41 +54,20 @@ const ImpulsionarEventos = () => {
       const dias = Math.ceil(diferencaMS / msDia);
       setDias(dias);
 
-      const planoValor = Number(impulsoPlano?.valor);
+      const planoValor = Number(dataPlanoImpulso?.valor);
 
       const valorPagar = dias * planoValor;
 
       setValorPagar(valorPagar);
     }
-  }, [dataHoraSelecionadaInico, dataHoraSelecionadaFim, impulsoPlano]);
+  }, [dataHoraSelecionadaInico, dataHoraSelecionadaFim, dataPlanoImpulso]);
 
-  React.useEffect(() => {
-    async function buscaPlanoImpulso() {
-      const { url, options } = BUSCAR_IMPULSO_PLANO_GET();
-      const { response, json } = await request(url, options);
-
-      if (response?.ok) {
-        setImpulsoPlano(json);
-      }
-    }
-
-    buscaPlanoImpulso();
-  }, [request]);
+ 
 
   async function handleSubmit(event: React.FormEvent) {
-    event.preventDefault();
-    const { url, options } = CRIAR_IMPULSO_EVENTO_POST({
-      eventoId: eventoId || "",
-      impulsoId: impulsoPlano?.id || "",
-      dataHoraInicio: String(dataHoraSelecionadaInico?.toISOString()),
-      dataHoraFim: String(dataHoraSelecionadaFim?.toISOString()),
-    });
-
-    const { response, json } = await request(url, options);
-
-    if (response?.ok) {
-      setImpulsoEvento(json);
-    }
+    event.preventDefault()
+    
+    
   }
 
   React.useEffect(() => {
@@ -99,7 +82,7 @@ const ImpulsionarEventos = () => {
 
   console.log(impulsoEvento);
 
-  if (loading) return <Loading />;
+  // if (loading) return <Loading />;
 
   return (
     <section className="flex flex-col gap-10 p-2">
@@ -120,12 +103,12 @@ const ImpulsionarEventos = () => {
               <SelectValue placeholder="Selecionar plano" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={impulsoPlano?.id || ""}>
+              <SelectItem value={dataPlanoImpulso?.id || "."}>
                 Plano unico :{" "}
                 {new Intl.NumberFormat("pt-BR", {
                   style: "currency",
                   currency: "BRL",
-                }).format(Number(impulsoPlano?.valor))}
+                }).format(Number(dataPlanoImpulso?.valor ))} por dia
               </SelectItem>
             </SelectContent>
           </Select>
@@ -196,11 +179,11 @@ const ImpulsionarEventos = () => {
             </Dialog>
           </div>
 
-          {loading ? (
+          {/* {loading ? (
             <ButtonLoading>Impulsionando...</ButtonLoading>
           ) : (
             <Button className="self-end">Impulsionar</Button>
-          )}
+          )} */}
           <div className="mb-9 h-5 max-w-[300px]">
             {/* <Error>{error}</Error> */}
           </div>

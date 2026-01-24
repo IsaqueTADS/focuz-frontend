@@ -40,7 +40,7 @@ export function PaginaEvento() {
         />
 
         {data?.id === evento?.usuario_id && (
-          <Link to={`/perfil/evento/impulsionar/${evento?.id}`}>
+          <Link to={`/eventos/impulsionar/${evento?.id}`}>
             <Button className="">
               <Sparkles />
               Impulsonar Evento

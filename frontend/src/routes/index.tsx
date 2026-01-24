@@ -26,6 +26,7 @@ import { Usuarios } from "@/pages/usuarios/usuarios";
 
 import { ProtectRoute } from "./guards/protect-routes";
 import { PaginaImpulsarEvento } from "@/pages/eventos/impulsos/pagina-impulsionar-evento";
+import ImpulsionarEventos from "@/pages/eventos/impulsos/impulsionar-evento";
 
 export function AppRoutes() {
   return (
@@ -82,6 +83,7 @@ export function AppRoutes() {
             }
           />
 
+          <Route path="impulsionar/:eventoId" element={<ProtectRoute> <ImpulsionarEventos /></ProtectRoute>} />
           <Route path="impulsionar" element={<ProtectRoute> <PaginaImpulsarEvento />  </ProtectRoute>} />
 
 
