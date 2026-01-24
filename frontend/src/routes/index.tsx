@@ -25,6 +25,7 @@ import { PerfilUsuario } from "@/pages/usuarios/perfil-usuario";
 import { Usuarios } from "@/pages/usuarios/usuarios";
 
 import { ProtectRoute } from "./guards/protect-routes";
+import { PaginaImpulsarEvento } from "@/pages/eventos/impulsos/pagina-impulsionar-evento";
 
 export function AppRoutes() {
   return (
@@ -66,7 +67,10 @@ export function AppRoutes() {
           <Route path=":eventoId" element={<PaginaEvento />}>
             <Route index element={<PaginaEventoUnico />} />
             <Route path="mapa" element={<PaginaMapaEventoUnico />} />
-            
+          </Route>
+
+          <Route >
+
           </Route>
 
           <Route
@@ -77,6 +81,12 @@ export function AppRoutes() {
               </ProtectRoute>
             }
           />
+
+          <Route path="impulsionar" element={<ProtectRoute> <PaginaImpulsarEvento />  </ProtectRoute>} />
+
+
+
+
         </Route>
 
         {/* Not found */}

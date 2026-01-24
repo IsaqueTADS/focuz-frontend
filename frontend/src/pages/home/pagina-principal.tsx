@@ -3,11 +3,11 @@ import React from "react";
 import { NavLink } from "react-router-dom";
 
 import BannerSlide from "@/components/banner-slide";
-import EventoSlide from "@/components/EventoSlide";
 import { SlideEventoS } from "@/components/swiper/slide-evento";
 import { Input } from "@/components/ui/input";
 import { useEventos } from "@/domains/eventos/hooks/use-eventos";
 import Head from "@/helpers/head";
+import Loading from "@/helpers/loading";
 
 import banner1 from "../../assets/mock/banner1.jpg";
 import banner2 from "../../assets/mock/banner2.jpg";
@@ -25,22 +25,26 @@ import banner14 from "../../assets/mock/banner14.jpg";
 
 export function PaginaPrincipal() {
   const [temMais, setTemMais] = React.useState(false);
-  const { data: eventosAgora } = useEventos({
+  const { data: eventosAgora, loading: loadingEventosAgora } = useEventos({
     pagina: 1,
     statusEvento: "agora",
     setTemMais,
   });
-  const { data: eventosMaisAcessados } = useEventos({
+  const { data: eventosMaisAcessados, loading: loadingEventosMaisAcessados } = useEventos({
     pagina: 1,
     maisAcessados: true,
     statusEvento: "agoraFuturo",
     setTemMais,
   });
-  const { data: eventosPagos } = useEventos({
+  const { data: eventosPagos, loading: loadingEventosPagos } = useEventos({
     pagina: 1,
     isPago: true,
     setTemMais,
   });
+
+  if (loadingEventosAgora || loadingEventosMaisAcessados || loadingEventosPagos) {
+    return <Loading />;
+  }
 
   const bannersMock = [
     { id: 1, url: banner1 },
@@ -58,6 +62,7 @@ export function PaginaPrincipal() {
     // pula o 13
     { id: 14, url: banner14 },
   ];
+ 
   return (
     <>
       <Head title="Home" />
