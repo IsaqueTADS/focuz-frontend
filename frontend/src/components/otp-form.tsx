@@ -1,5 +1,6 @@
 import { GalleryVerticalEnd } from "lucide-react"
 import React from "react"
+import { Link, useNavigate } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -21,6 +22,8 @@ export function OTPForm({ className, ...props }: React.ComponentProps<"div">) {
   const [codigo, setCodigo] = React.useState("")
   const [errorCodigo, setErrorCodigo] = React.useState<string | null>(null)
 
+  const navigate = useNavigate()
+
   
  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -30,6 +33,11 @@ export function OTPForm({ className, ...props }: React.ComponentProps<"div">) {
       return
     }
     setErrorCodigo(null)
+  
+    sessionStorage.setItem("codigoRecuperacao", codigo)
+    navigate(`/auth/recuperar/novasenha`)
+
+   
 
   }
 
@@ -84,13 +92,19 @@ export function OTPForm({ className, ...props }: React.ComponentProps<"div">) {
             </InputOTP>
 
             <FieldDescription className="text-center">
-              Não recebeu o código? <a href="#">Reenviar</a>
+              Não recebeu o código? <Link to={'/auth/recuperar'} >Reenviar</Link>
             </FieldDescription>
           </Field>
 
           <Field>
             <Button type="submit">Verificar</Button>
+            <Button variant={'outline'}  onClick={()=> {
+              navigate('/auth/login')
+              sessionStorage.removeItem("emailRecuperacao");
+              sessionStorage.removeItem("codigoRecuperacao");
+            }} >Cancelar</Button>
           </Field>
+         
           <Field>
             <Error>{errorCodigo}</Error>
           </Field>

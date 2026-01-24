@@ -8,7 +8,7 @@ import { redefinirSenha } from "../services/redefinir-senha";
 interface RetornoUseRedefinirSenha {
   loading: boolean;
   error: string | null;
-  redefinirSenhaFetch: (email: string, codigo: string, novaSenha: string) => Promise<RedefinirSenhaResultado | null>
+  redefinirSenhaFetch: (email: string, codigo: string, novaSenha: string) => Promise<RedefinirSenhaResultado | null | void>
 }
 
 interface RedefinirSenhaResultado {
@@ -17,28 +17,24 @@ interface RedefinirSenhaResultado {
 
 export function useRedefinirSenha(): RetornoUseRedefinirSenha {
   const [loading, setLoading] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+  const [error, setError] = React.useState<string | null >(null);
 
   const redefinirSenhaFetch = React.useCallback(
-    async (  email: string, codigo: string, novaSenha: string,) : Promise<RedefinirSenhaResultado | null> => {
+    async (  email: string, codigo: string, novaSenha: string,) : Promise<RedefinirSenhaResultado | null | void> => {
       try {
         setLoading(true);
-       const response = await redefinirSenha(email, codigo, novaSenha)
-       const error = response.data
-        setError(null);
-        return {
-          error
-        }
+        await redefinirSenha(email, codigo, novaSenha)
       } catch (err) {
         if (axios.isAxiosError(err)) {
           if (err.code === "ERR_CANCELED") {
-            return null;
+            return ;
           }
           setError(err.response?.data?.error ?? "Erro ao processar requisição");
+          return {error: err.response?.data?.error ?? "Erro ao processar requisição"}
         } else {
           setError("Erro inesperado");
+          return {error: "Erro inesperado" }
         }
-        return null;
       } finally {
         setLoading(false);
       }

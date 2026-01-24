@@ -13,6 +13,7 @@ import { PaginaMapaEventoUnico } from "@/pages/eventos/pagina-mapa-evento-unico"
 import { PaginaPrincipal } from "@/pages/home/pagina-principal";
 import { Login } from "@/pages/login/login";
 import PaginaLogin from "@/pages/login/pagina-login";
+import { PaginaNovaSenha } from "@/pages/login/pagina-nova-senha";
 import { PaginaRecuperarSenha } from "@/pages/login/pagina-recuperar-senha";
 import PaginaSignup from "@/pages/login/pagina-signup";
 import { PaginaOTP } from "@/pages/login/paginta-otp";
@@ -34,6 +35,7 @@ export function AppRoutes() {
         <Route path="signup" element={<PaginaSignup />} />
         <Route path="recuperar" element={<PaginaRecuperarSenha />} />
         <Route path="recuperar/otp" element={<PaginaOTP/>} />
+        <Route path="recuperar/novasenha" element={<PaginaNovaSenha />} />
       </Route>
 
       {/* App */}

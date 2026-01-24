@@ -20,7 +20,10 @@ export function PaginaRecuperarSenha() {
     if (!emailForm.validate()) return;
 
     const response = await recuperarSenhaFetch(emailForm.value);
-    if (!response?.error) navigate("/auth/recuperar/otp");
+    if (!response?.error){ 
+      navigate("/auth/recuperar/otp")
+      sessionStorage.setItem("emailRecuperacao", emailForm.value)
+    };
   }
 
   return (
