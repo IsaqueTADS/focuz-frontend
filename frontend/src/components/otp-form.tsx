@@ -1,4 +1,5 @@
 import { GalleryVerticalEnd } from "lucide-react"
+import React from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -13,12 +14,31 @@ import {
   InputOTPSeparator,
   InputOTPSlot,
 } from "@/components/ui/input-otp"
+import Error from "@/helpers/error"
 import { cn } from "@/lib/utils"
 
 export function OTPForm({ className, ...props }: React.ComponentProps<"div">) {
+  const [codigo, setCodigo] = React.useState("")
+  const [errorCodigo, setErrorCodigo] = React.useState<string | null>(null)
+
+  
+ async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+
+    if (codigo.length !== 6) {
+      setErrorCodigo("Código incompleto")
+      return
+    }
+    setErrorCodigo(null)
+
+   
+
+   
+  }
+
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <form>
+      <form onSubmit={handleSubmit}>
         <FieldGroup>
           <div className="flex flex-col items-center gap-2 text-center">
             <a
@@ -30,45 +50,60 @@ export function OTPForm({ className, ...props }: React.ComponentProps<"div">) {
               </div>
               <span className="sr-only">Acme Inc.</span>
             </a>
-            <h1 className="text-xl font-bold">Enter verification code</h1>
+            <h1 className="text-xl font-bold">
+              Digite o código de verificação
+            </h1>
             <FieldDescription>
-              We sent a 6-digit code to your email address
+              Enviamos um código de 6 dígitos para o seu endereço de e-mail
             </FieldDescription>
           </div>
+
           <Field>
             <FieldLabel htmlFor="otp" className="sr-only">
-              Verification code
+              Código de verificação
             </FieldLabel>
+
             <InputOTP
               maxLength={6}
               id="otp"
               required
               containerClassName="gap-4"
+              value={codigo}
+              onChange={setCodigo}
             >
               <InputOTPGroup className="gap-2.5 *:data-[slot=input-otp-slot]:h-16 *:data-[slot=input-otp-slot]:w-12 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border *:data-[slot=input-otp-slot]:text-xl">
                 <InputOTPSlot index={0} />
                 <InputOTPSlot index={1} />
                 <InputOTPSlot index={2} />
               </InputOTPGroup>
+
               <InputOTPSeparator />
+
               <InputOTPGroup className="gap-2.5 *:data-[slot=input-otp-slot]:h-16 *:data-[slot=input-otp-slot]:w-12 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border *:data-[slot=input-otp-slot]:text-xl">
                 <InputOTPSlot index={3} />
                 <InputOTPSlot index={4} />
                 <InputOTPSlot index={5} />
               </InputOTPGroup>
             </InputOTP>
+
             <FieldDescription className="text-center">
-              Didn&apos;t receive the code? <a href="#">Resend</a>
+              Não recebeu o código? <a href="#">Reenviar</a>
             </FieldDescription>
           </Field>
+
           <Field>
-            <Button type="submit">Verify</Button>
+            <Button type="submit">Verificar</Button>
+          </Field>
+          <Field>
+            <Error>{errorCodigo}</Error>
           </Field>
         </FieldGroup>
       </form>
+
       <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
-        and <a href="#">Privacy Policy</a>.
+        Ao clicar em continuar, você concorda com nossos{" "}
+        <a href="#">Termos de Serviço</a> e{" "}
+        <a href="#">Política de Privacidade</a>.
       </FieldDescription>
     </div>
   )
