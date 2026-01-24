@@ -74,12 +74,8 @@ export function LoginForm({
           />
           <div className="flex items-center">
            
-           <a
-             href="#"
-             className="ml-auto text-sm underline-offset-4 hover:underline"
-           >
-             Esqueceu sua senha?
-           </a>
+          
+           <Link to={'/auth/recuperar'}  className="ml-auto text-sm underline-offset-4 hover:underline">  Esqueceu sua senha?</Link>
          </div>
           <Error>{senha.error}</Error>
         </Field>
