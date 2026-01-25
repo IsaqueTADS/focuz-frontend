@@ -84,7 +84,7 @@ export function AppRoutes() {
           />
 
           <Route path="impulsionar/:eventoId" element={<ProtectRoute> <ImpulsionarEventos /></ProtectRoute>} />
-          <Route path="impulsionar" element={<ProtectRoute> <PaginaImpulsarEvento />  </ProtectRoute>} />
+          <Route path="impulsionado/:impulsoEventoId " element={<ProtectRoute> <PaginaImpulsarEvento />  </ProtectRoute>} />
 
 
 

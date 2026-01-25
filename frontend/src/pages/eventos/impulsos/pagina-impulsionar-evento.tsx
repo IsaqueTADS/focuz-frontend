@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import type { ImagemState } from "@/@types/imagem";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useUsuario } from "@/contexts/usuario-context";
 
 
 
@@ -14,25 +15,26 @@ export function PaginaImpulsarEvento() {
   const [imagem, setImagem] = React.useState<ImagemState>();
   const { impulsoEventoId } = useParams();
   const navigate = useNavigate();
+  const {data: usuario} = useUsuario()
 
 
-  // async function handleSubmit(event: React.FormEvent) {
-  //   event.preventDefault();
+  async function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
 
-  //   const formData = new FormData();
-  //   formData.append("banner_evento_impulso", imagem?.arquivo || "");
+    const formData = new FormData();
+    formData.append("banner_evento_impulso", imagem?.arquivo || "");
 
-  //   const { url, options } = ATUALIZAR_BANNER_IMPULSO(
-  //     formData,
-  //     impulsoEventoId || "",
-  //   );
+    const { url, options } = ATUALIZAR_BANNER_IMPULSO(
+      formData,
+      impulsoEventoId || "",
+    );
 
-  //   const { response } = await request(url, options);
+  
 
-  //   if (response?.ok) {
-  //     navigate(`/perfil/eventos/me/impulsos/${usuarioContexto?.data?.id}`);
-  //   }
-  // }
+    if (response?.ok) {
+      navigate(`/perfil/eventos/me/impulsos/${usuario?.id}`);
+    }
+  }
 
   return (
     <section className="flex flex-col gap-10 p-2">
@@ -44,7 +46,7 @@ export function PaginaImpulsarEvento() {
 
       <div className="flex gap-3">
         <form
-          // onSubmit={handleSubmit}
+          onSubmit={handleSubmit}
           className="flex w-auto flex-col gap-8 rounded-2xl border p-6"
         >
           <Label htmlFor="arquivo">Envie o banner para o impulso</Label>

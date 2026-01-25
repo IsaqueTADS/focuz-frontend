@@ -2,6 +2,7 @@ import React from "react";
 import {  useParams } from "react-router-dom";
 
 import type { PlanoImpulso } from "@/@types/plano-impulso";
+import { BotaoLoading } from "@/components/botao-loading";
 import SelectDataHora from "@/components/select-data-hora";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +23,8 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { useBuscarPlanosImpulso } from "@/domains/eventos/impulsos/hook/use-buscar-plano-impulso";
+import { useCriarImpulso } from "@/domains/eventos/impulsos/hook/use-criar-impulso";
+import Error from "@/helpers/error";
 import Loading from "@/helpers/loading";
 
 
@@ -36,12 +39,12 @@ const ImpulsionarEventos = () => {
 
   const [valorPagar, setValorPagar] = React.useState<number>();
   const [dias, setDias] = React.useState<number>();
-  const [impulsoEvento, setImpulsoEvento] = React.useState<{ url: string }>();
+  const [impulsoEvento, setImpulsoEvento] = React.useState<{ url: string } | null>(null);
   const { eventoId } = useParams();
-  console.log(eventoId);
+
 
   const {data: dataPlanoImpulso} = useBuscarPlanosImpulso();
-
+  const {criarImpulsoFetch, data: dataCriarImpulso, loading,error} = useCriarImpulso()
   
 
   React.useEffect(() => {
@@ -66,9 +69,16 @@ const ImpulsionarEventos = () => {
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
-    
-    
+
+    await criarImpulsoFetch(eventoId || '', dataPlanoImpulso?.id || '', String(dataHoraSelecionadaInico?.toISOString()), String(dataHoraSelecionadaFim?.toISOString()) )
+
   }
+
+  React.useEffect(() => {
+    
+    setImpulsoEvento(dataCriarImpulso)
+   
+  }, [dataCriarImpulso]);
 
   React.useEffect(() => {
     async function redirecionarCheckout() {
@@ -179,13 +189,13 @@ const ImpulsionarEventos = () => {
             </Dialog>
           </div>
 
-          {/* {loading ? (
-            <ButtonLoading>Impulsionando...</ButtonLoading>
+        {loading ? (
+            <BotaoLoading>Impulsionando...</BotaoLoading>
           ) : (
             <Button className="self-end">Impulsionar</Button>
-          )} */}
+          )} 
           <div className="mb-9 h-5 max-w-[300px]">
-            {/* <Error>{error}</Error> */}
+            <Error>{error}</Error>
           </div>
         </form>
       </div>
