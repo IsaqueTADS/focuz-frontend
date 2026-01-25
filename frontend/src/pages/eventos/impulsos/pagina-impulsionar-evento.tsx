@@ -2,13 +2,13 @@ import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import type { ImagemState } from "@/@types/imagem";
+import { BotaoLoading } from "@/components/botao-loading";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useUsuario } from "@/contexts/usuario-context";
-
-
-
-
+import { useAtualizarBannerEventoImpulsionado } from "@/domains/eventos/impulsos/hook/use-atualizar-banner-evento-impulsionado";
+import Error from "@/helpers/error";
 
 export function PaginaImpulsarEvento() {
  
@@ -17,6 +17,8 @@ export function PaginaImpulsarEvento() {
   const navigate = useNavigate();
   const {data: usuario} = useUsuario()
 
+  const {atualizarBannerEventoImpulsionadoFetch, error, loading} = useAtualizarBannerEventoImpulsionado()
+
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -24,18 +26,12 @@ export function PaginaImpulsarEvento() {
     const formData = new FormData();
     formData.append("banner_evento_impulso", imagem?.arquivo || "");
 
-    const { url, options } = ATUALIZAR_BANNER_IMPULSO(
-      formData,
-      impulsoEventoId || "",
-    );
+    await  atualizarBannerEventoImpulsionadoFetch(formData, impulsoEventoId || '')
 
-  
 
-    if (response?.ok) {
-      navigate(`/perfil/eventos/me/impulsos/${usuario?.id}`);
-    }
+    // navigate(`/eventos/impulsionado/${usuario?.id}`);
+   
   }
-
   return (
     <section className="flex flex-col gap-10 p-2">
       <header className="flex h-4 w-full">
@@ -43,7 +39,6 @@ export function PaginaImpulsarEvento() {
           Editar Impulso
         </h1>
       </header>
-
       <div className="flex gap-3">
         <form
           onSubmit={handleSubmit}
@@ -64,21 +59,21 @@ export function PaginaImpulsarEvento() {
               });
             }}
           />
-
-          {/* {loading ? (
-            <ButtonLoading>Enviando...</ButtonLoading>
+          {loading ? (
+            <BotaoLoading>Enviando...</BotaoLoading>
           ) : (
             <Button type="submit" className="self-end">
               Enviar
             </Button>
-          )} */}
+          )}
+
+        <p>Voce podera trocar o banner do evento depois caso deseje enqaunto o impulso estiver em</p>
+
 
           <div className="mb-9 h-5 max-w-[300px]">
-            {/* <Error>{error}</Error> */}
-            
+            <Error>{error}</Error>
           </div>
         </form>
-
         {imagem?.vizualizacao && (
           <div
             style={{ backgroundImage: `url("${imagem.vizualizacao}")` }}

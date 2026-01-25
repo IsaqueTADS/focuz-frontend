@@ -7,7 +7,7 @@ import { atualizarBannerEventoImpulsionado } from "../services/atualizar-banner-
 interface RetornoUseAtualizarBannerEventoImpulsionado {
   loading: boolean;
   error: string | null;
-  atualizarBannerEventoImpulsionadoFetch: (formData: FormData) => Promise<AtualizarBannerEventoImpulsionadoResultado | null | void>
+  atualizarBannerEventoImpulsionadoFetch: (formData: FormData, impulsoEventoId : string) => Promise<AtualizarBannerEventoImpulsionadoResultado | null | void>
   
 }
 
@@ -21,11 +21,11 @@ export function useAtualizarBannerEventoImpulsionado(): RetornoUseAtualizarBanne
 
 
   const atualizarBannerEventoImpulsionadoFetch = React.useCallback(
-    async ( formData: FormData  ) : Promise<AtualizarBannerEventoImpulsionadoResultado | null | void> => {
+    async ( formData: FormData, impulsoEventoId : string   ) : Promise<AtualizarBannerEventoImpulsionadoResultado | null | void> => {
       try {
         setError(null);
         setLoading(true);
-        await atualizarBannerEventoImpulsionado(formData)
+        await atualizarBannerEventoImpulsionado(formData, impulsoEventoId)
        
       } catch (err) {
         if (axios.isAxiosError(err)) {

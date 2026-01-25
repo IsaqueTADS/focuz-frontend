@@ -1,9 +1,10 @@
 import { Route, Routes } from "react-router-dom";
 
-import { OTPForm } from "@/components/otp-form";
 import PaginaNotFound from "@/components/pagina-notfound";
 import PaginaDashboard from "@/pages/dashboard/pagina-dashboard";
 import { Eventos } from "@/pages/eventos/eventos";
+import ImpulsionarEventos from "@/pages/eventos/impulsos/impulsionar-evento";
+import { PaginaImpulsarEvento } from "@/pages/eventos/impulsos/pagina-impulsionar-evento";
 import { PaginaCriarEvento } from "@/pages/eventos/pagina-criar-evento";
 import { PaginaEditarEvento } from "@/pages/eventos/pagina-editar-evento";
 import { PaginaEvento } from "@/pages/eventos/pagina-evento";
@@ -25,8 +26,6 @@ import { PerfilUsuario } from "@/pages/usuarios/perfil-usuario";
 import { Usuarios } from "@/pages/usuarios/usuarios";
 
 import { ProtectRoute } from "./guards/protect-routes";
-import { PaginaImpulsarEvento } from "@/pages/eventos/impulsos/pagina-impulsionar-evento";
-import ImpulsionarEventos from "@/pages/eventos/impulsos/impulsionar-evento";
 
 export function AppRoutes() {
   return (
@@ -84,9 +83,7 @@ export function AppRoutes() {
           />
 
           <Route path="impulsionar/:eventoId" element={<ProtectRoute> <ImpulsionarEventos /></ProtectRoute>} />
-          <Route path="impulsionado/:impulsoEventoId " element={<ProtectRoute> <PaginaImpulsarEvento />  </ProtectRoute>} />
-
-
+          <Route path="impulsionado/:impulsoEventoId" element={<ProtectRoute> <PaginaImpulsarEvento />  </ProtectRoute>} />
 
 
         </Route>
