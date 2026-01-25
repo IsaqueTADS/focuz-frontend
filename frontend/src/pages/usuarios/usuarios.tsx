@@ -22,6 +22,7 @@ export function Usuarios() {
       rotaAtiva: "/perfil",
       para: "/perfil",
       label: "Meu Perfil",
+      mostrar: !!data,
     },
     {
       valor: "meuseventos",
@@ -35,6 +36,13 @@ export function Usuarios() {
       rotaAtiva: "/perfil/config",
       para: "/perfil/config",
       label: "Configurações",
+      mostrar: !!data,
+    },
+    {
+      valor: "historico",
+      rotaAtiva: "/perfil/historico/impulsos",
+      para: "/perfil/historico/impulsos",
+      label: "Meus Impulsos",
       mostrar: !!data,
     },
   ];

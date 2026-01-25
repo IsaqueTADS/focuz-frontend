@@ -22,6 +22,7 @@ import { ConfigUsuario } from "@/pages/usuarios/config-usuario";
 import { ConfigUsuarioConta } from "@/pages/usuarios/config-usuario-conta";
 import { ConfigUsuarioPerfil } from "@/pages/usuarios/config-usuario-perfil";
 import { EventosUsuarios } from "@/pages/usuarios/eventos-usuario";
+import { PaginaHistoricoImpulso } from "@/pages/usuarios/pagina-historico-impulsos";
 import { PerfilUsuario } from "@/pages/usuarios/perfil-usuario";
 import { Usuarios } from "@/pages/usuarios/usuarios";
 
@@ -58,6 +59,7 @@ export function AppRoutes() {
             <Route index element={<ConfigUsuarioPerfil />} />
             <Route path="conta" element={<ConfigUsuarioConta />} />
           </Route>
+          <Route path="historico/impulsos" element={<PaginaHistoricoImpulso />}/> 
         </Route>
 
         {/* Eventos */}
