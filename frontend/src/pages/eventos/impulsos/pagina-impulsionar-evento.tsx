@@ -55,10 +55,7 @@ export function PaginaImpulsarEvento() {
             </div>
           </div>
         </div>
-
-        {/* Grid de conteúdo */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Card do formulário */}
           <Card>
             <CardHeader>
               <CardTitle>Banner do Impulso</CardTitle>
@@ -106,7 +103,7 @@ export function PaginaImpulsarEvento() {
                 </div>
 
                 <div className="min-h-5">
-                  <e>{error}</e>
+                  <Error>{error}</Error>
                 </div>
 
                 <div className="flex flex-col-reverse sm:flex-row gap-3">
@@ -138,8 +135,6 @@ export function PaginaImpulsarEvento() {
               </form>
             </CardContent>
           </Card>
-
-          {/* Card de preview */}
           <Card className="flex flex-col">
             <CardHeader>
               <CardTitle>Pré-visualização</CardTitle>
@@ -181,8 +176,6 @@ export function PaginaImpulsarEvento() {
             </CardContent>
           </Card>
         </div>
-
-        {/* Card de informações adicionais */}
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Dicas para um banner efetivo</CardTitle>

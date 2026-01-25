@@ -25,6 +25,7 @@ export function useCriarImpulso(): RetornoUseCriarImpulso {
       dataHoraInicio: string,
       dataHoraFim: string,) : Promise<CriarImpulsoResultado | null | void> => {
       try {
+        setError(null);
         setLoading(true);
        const data = await criarImpulso(eventoId, impulsoId, dataHoraInicio, dataHoraFim)
        setData(data)
