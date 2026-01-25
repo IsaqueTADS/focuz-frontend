@@ -16,4 +16,3 @@ export function CentralizarMapa({ posicao }: { posicao?: Coordenadas }) {
 
   return null;
 }
-

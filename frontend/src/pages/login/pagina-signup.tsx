@@ -1,4 +1,3 @@
-
 import { LogoFocuz } from "@/components/logo-focuz";
 import { ModeToggle } from "@/components/mode-toggle";
 import { SignupForm } from "@/components/signup-form";

@@ -5,7 +5,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import type { ImagemState } from "@/@types/imagem";
 import { BotaoLoading } from "@/components/botao-loading";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useUsuario } from "@/contexts/usuario-context";
@@ -37,13 +43,13 @@ export function PaginaImpulsarEvento() {
   }
 
   return (
-    <div className="container max-w-6xl mx-auto px-4 py-8">
+    <div className="container max-w-6xl px-4 py-8 mx-auto">
       <div className="space-y-6">
         {/* Cabeçalho */}
         <div className="space-y-2">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <Rocket className="h-5 w-5 text-primary" />
+            <div className="bg-primary/10 flex items-center justify-center w-10 h-10 rounded-full">
+              <Rocket className="text-primary w-5 h-5" />
             </div>
             <div>
               <h1 className="text-3xl font-bold tracking-tight">
@@ -55,7 +61,7 @@ export function PaginaImpulsarEvento() {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="lg:grid-cols-2 grid grid-cols-1 gap-6">
           <Card>
             <CardHeader>
               <CardTitle>Banner do Impulso</CardTitle>
@@ -89,13 +95,13 @@ export function PaginaImpulsarEvento() {
                     onClick={() => inputFileRef.current?.click()}
                     className="w-full"
                   >
-                    <ImagePlus className="h-4 w-4 mr-2" />
+                    <ImagePlus className="w-4 h-4 mr-2" />
                     {imagem?.arquivo ? "Alterar Banner" : "Adicionar Banner"}
                   </Button>
                 </div>
 
-                <div className="rounded-lg bg-muted/50 p-4 border">
-                  <p className="text-sm text-muted-foreground">
+                <div className="bg-muted/50 p-4 border rounded-lg">
+                  <p className="text-muted-foreground text-sm">
                     <strong className="text-foreground">Importante:</strong>{" "}
                     Você poderá trocar o banner do evento depois caso deseje,
                     enquanto o impulso estiver ativo.
@@ -106,28 +112,28 @@ export function PaginaImpulsarEvento() {
                   <Error>{error}</Error>
                 </div>
 
-                <div className="flex flex-col-reverse sm:flex-row gap-3">
+                <div className="sm:flex-row flex flex-col-reverse gap-3">
                   <Button
                     type="button"
                     variant="outline"
                     onClick={() => navigate(-1)}
-                    className="w-full sm:w-auto"
+                    className="sm:w-auto w-full"
                     disabled={loading}
                   >
                     Cancelar
                   </Button>
 
                   {loading ? (
-                    <BotaoLoading className="w-full sm:flex-1">
+                    <BotaoLoading className="sm:flex-1 w-full">
                       Enviando...
                     </BotaoLoading>
                   ) : (
                     <Button
                       type="submit"
-                      className="w-full sm:flex-1"
+                      className="sm:flex-1 w-full"
                       disabled={!imagem?.arquivo}
                     >
-                      <Rocket className="h-4 w-4 mr-2" />
+                      <Rocket className="w-4 h-4 mr-2" />
                       Atualizar Impulso
                     </Button>
                   )}
@@ -138,37 +144,35 @@ export function PaginaImpulsarEvento() {
           <Card className="flex flex-col">
             <CardHeader>
               <CardTitle>Pré-visualização</CardTitle>
-              <CardDescription>
-                Veja como seu banner ficará
-              </CardDescription>
+              <CardDescription>Veja como seu banner ficará</CardDescription>
             </CardHeader>
-            <CardContent className="flex-1 flex items-center justify-center">
+            <CardContent className="flex items-center justify-center flex-1">
               {imagem?.vizualizacao ? (
                 <div className="relative w-full h-full min-h-[400px] rounded-lg overflow-hidden border group">
                   <img
                     src={imagem.vizualizacao}
                     alt="Preview do banner"
-                    className="w-full h-full object-cover"
+                    className="object-cover w-full h-full"
                   />
-                  <div className="absolute top-2 right-2">
+                  <div className="top-2 right-2 absolute">
                     <Button
                       type="button"
                       variant="destructive"
                       size="sm"
                       onClick={() => setImagem(undefined)}
                     >
-                      <Trash2 className="h-4 w-4 mr-1" />
+                      <Trash2 className="w-4 h-4 mr-1" />
                       Remover
                     </Button>
                   </div>
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center text-center p-8 border-2 border-dashed rounded-lg w-full min-h-[400px]">
-                  <ImagePlus className="h-12 w-12 text-muted-foreground mb-4" />
-                  <p className="text-sm font-medium text-muted-foreground">
+                  <ImagePlus className="text-muted-foreground w-12 h-12 mb-4" />
+                  <p className="text-muted-foreground text-sm font-medium">
                     Nenhum banner selecionado
                   </p>
-                  <p className="text-xs text-muted-foreground mt-1">
+                  <p className="text-muted-foreground mt-1 text-xs">
                     Adicione uma imagem para ver a pré-visualização
                   </p>
                 </div>
@@ -178,13 +182,17 @@ export function PaginaImpulsarEvento() {
         </div>
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Dicas para um banner efetivo</CardTitle>
+            <CardTitle className="text-base">
+              Dicas para um banner efetivo
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <ul className="text-muted-foreground space-y-2 text-sm">
               <li className="flex items-start gap-2">
                 <span className="text-primary mt-0.5">•</span>
-                <span>Use imagens de alta qualidade (mínimo 1200x630 pixels)</span>
+                <span>
+                  Use imagens de alta qualidade (mínimo 1200x630 pixels)
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-primary mt-0.5">•</span>
@@ -192,11 +200,15 @@ export function PaginaImpulsarEvento() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-primary mt-0.5">•</span>
-                <span>Destaque as informações principais (data, local, horário)</span>
+                <span>
+                  Destaque as informações principais (data, local, horário)
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-primary mt-0.5">•</span>
-                <span>Use cores que chamem atenção mas mantenham a harmonia</span>
+                <span>
+                  Use cores que chamem atenção mas mantenham a harmonia
+                </span>
               </li>
             </ul>
           </CardContent>

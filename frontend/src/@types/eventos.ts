@@ -1,6 +1,5 @@
-
 import type { CategoriasEvento } from "./categoria-evento";
-import type {  CidadeEstadoEvento } from "./cidades";
+import type { CidadeEstadoEvento } from "./cidades";
 import type { Usuario } from "./usuario";
 
 export interface Evento {
@@ -49,5 +48,3 @@ export type PeriodoFiltroEvento =
   | "ultimo_mes"
   | "ultimos_2_meses"
   | "ultimos_3_meses";
-
-

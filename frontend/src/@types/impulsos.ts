@@ -13,9 +13,8 @@ export interface ImpulsoUsuario {
   atualizado_em: string;
   criado_em: string;
   acessos: number;
-  evento: Evento
+  evento: Evento;
 }
-
 
 export interface ImpulsosUsuario {
   pagina: number;

@@ -30,19 +30,24 @@ export function PaginaPrincipal() {
     statusEvento: "agora",
     setTemMais,
   });
-  const { data: eventosMaisAcessados, loading: loadingEventosMaisAcessados } = useEventos({
-    pagina: 1,
-    maisAcessados: true,
-    statusEvento: "agoraFuturo",
-    setTemMais,
-  });
+  const { data: eventosMaisAcessados, loading: loadingEventosMaisAcessados } =
+    useEventos({
+      pagina: 1,
+      maisAcessados: true,
+      statusEvento: "agoraFuturo",
+      setTemMais,
+    });
   const { data: eventosPagos, loading: loadingEventosPagos } = useEventos({
     pagina: 1,
     isPago: true,
     setTemMais,
   });
 
-  if (loadingEventosAgora || loadingEventosMaisAcessados || loadingEventosPagos) {
+  if (
+    loadingEventosAgora ||
+    loadingEventosMaisAcessados ||
+    loadingEventosPagos
+  ) {
     return <Loading />;
   }
 
@@ -62,7 +67,7 @@ export function PaginaPrincipal() {
     // pula o 13
     { id: 14, url: banner14 },
   ];
- 
+
   return (
     <>
       <Head title="Home" />

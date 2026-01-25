@@ -7,9 +7,9 @@ export async function criarImpulso(
   dataHoraFim: string,
   signal?: AbortSignal
 ) {
-  const response = await api.post<{url: string}>(
+  const response = await api.post<{ url: string }>(
     `/impulsos/criar`,
-    {eventoId, impulsoId, dataHoraInicio, dataHoraFim},
+    { eventoId, impulsoId, dataHoraInicio, dataHoraFim },
     {
       signal,
     }

@@ -36,7 +36,7 @@ export function AppRoutes() {
         <Route path="login" element={<PaginaLogin />} />
         <Route path="signup" element={<PaginaSignup />} />
         <Route path="recuperar" element={<PaginaRecuperarSenha />} />
-        <Route path="recuperar/otp" element={<PaginaOTP/>} />
+        <Route path="recuperar/otp" element={<PaginaOTP />} />
         <Route path="recuperar/novasenha" element={<PaginaNovaSenha />} />
       </Route>
 
@@ -59,21 +59,30 @@ export function AppRoutes() {
             <Route index element={<ConfigUsuarioPerfil />} />
             <Route path="conta" element={<ConfigUsuarioConta />} />
           </Route>
-          <Route path="historico/impulsos" element={<PaginaHistoricoImpulso />}/> 
+          <Route
+            path="historico/impulsos"
+            element={<PaginaHistoricoImpulso />}
+          />
         </Route>
 
         {/* Eventos */}
         <Route path="eventos" element={<Eventos />}>
           <Route index element={<PaginaEventoPrincipal />} />
-          <Route path="editar/:eventoId" element={<ProtectRoute> <PaginaEditarEvento />  </ProtectRoute>} />
+          <Route
+            path="editar/:eventoId"
+            element={
+              <ProtectRoute>
+                {" "}
+                <PaginaEditarEvento />{" "}
+              </ProtectRoute>
+            }
+          />
           <Route path=":eventoId" element={<PaginaEvento />}>
             <Route index element={<PaginaEventoUnico />} />
             <Route path="mapa" element={<PaginaMapaEventoUnico />} />
           </Route>
 
-          <Route >
-
-          </Route>
+          <Route></Route>
 
           <Route
             path="criar"
@@ -84,10 +93,24 @@ export function AppRoutes() {
             }
           />
 
-          <Route path="impulsionar/:eventoId" element={<ProtectRoute> <ImpulsionarEventos /></ProtectRoute>} />
-          <Route path="impulsionado/:impulsoEventoId" element={<ProtectRoute> <PaginaImpulsarEvento />  </ProtectRoute>} />
-
-
+          <Route
+            path="impulsionar/:eventoId"
+            element={
+              <ProtectRoute>
+                {" "}
+                <ImpulsionarEventos />
+              </ProtectRoute>
+            }
+          />
+          <Route
+            path="impulsionado/:impulsoEventoId"
+            element={
+              <ProtectRoute>
+                {" "}
+                <PaginaImpulsarEvento />{" "}
+              </ProtectRoute>
+            }
+          />
         </Route>
 
         {/* Not found */}

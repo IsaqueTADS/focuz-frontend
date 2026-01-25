@@ -5,7 +5,13 @@ import { useParams } from "react-router-dom";
 import { BotaoLoading } from "@/components/botao-loading";
 import SelectDataHora from "@/components/select-data-hora";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -34,13 +40,20 @@ const ImpulsionarEventos = () => {
     React.useState<Date | null>(null);
   const [valorPagar, setValorPagar] = React.useState<number>();
   const [dias, setDias] = React.useState<number>();
-  const [impulsoEvento, setImpulsoEvento] = React.useState<{ url: string } | null>(null);
+  const [impulsoEvento, setImpulsoEvento] = React.useState<{
+    url: string;
+  } | null>(null);
   const [planoSelecionado, setPlanoSelecionado] = React.useState<string>("");
   const [clicou, setClicou] = React.useState(false);
-  
+
   const { eventoId } = useParams();
   const { data: dataPlanoImpulso } = useBuscarPlanosImpulso();
-  const { criarImpulsoFetch, data: dataCriarImpulso, loading, error } = useCriarImpulso();
+  const {
+    criarImpulsoFetch,
+    data: dataCriarImpulso,
+    loading,
+    error,
+  } = useCriarImpulso();
 
   // Encontra o plano selecionado
   const planoAtual = planoSelecionado ? dataPlanoImpulso : null;
@@ -59,13 +72,13 @@ const ImpulsionarEventos = () => {
       const valorPagar = dias * planoValor;
 
       setValorPagar(valorPagar);
-      setClicou(false)
+      setClicou(false);
     }
   }, [dataHoraSelecionadaInicio, dataHoraSelecionadaFim, planoAtual]);
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
-    setClicou(true)
+    setClicou(true);
     await criarImpulsoFetch(
       eventoId || "",
       planoSelecionado || "",
@@ -96,13 +109,13 @@ const ImpulsionarEventos = () => {
   };
 
   return (
-    <div className="container max-w-4xl mx-auto px-4 py-8">
+    <div className="container max-w-4xl px-4 py-8 mx-auto">
       <div className="space-y-6">
         {/* Cabeçalho */}
         <div className="space-y-2">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <TrendingUp className="h-5 w-5 text-primary" />
+            <div className="bg-primary/10 flex items-center justify-center w-10 h-10 rounded-full">
+              <TrendingUp className="text-primary w-5 h-5" />
             </div>
             <div>
               <h1 className="text-3xl font-bold tracking-tight">
@@ -120,7 +133,7 @@ const ImpulsionarEventos = () => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Rocket className="h-5 w-5 text-primary" />
+                <Rocket className="text-primary w-5 h-5" />
                 Plano de Impulso
               </CardTitle>
               <CardDescription>
@@ -130,22 +143,28 @@ const ImpulsionarEventos = () => {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="plano">Plano Selecionado</Label>
-                <Select value={planoSelecionado} onValueChange={setPlanoSelecionado}>
+                <Select
+                  value={planoSelecionado}
+                  onValueChange={setPlanoSelecionado}
+                >
                   <SelectTrigger id="plano" className="w-full">
                     <SelectValue placeholder="Selecione um plano" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value={dataPlanoImpulso?.id || "."}>
-                      Plano Único - {formatarMoeda(Number(dataPlanoImpulso?.valor))} por dia
+                      Plano Único -{" "}
+                      {formatarMoeda(Number(dataPlanoImpulso?.valor))} por dia
                     </SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               {planoSelecionado && (
-                <div className="rounded-lg bg-muted/50 p-4 border">
-                  <p className="text-sm text-muted-foreground">
-                    <strong className="text-foreground">Benefícios:</strong> Seu evento aparecerá em destaque na página inicial e terá prioridade nos resultados de busca.
+                <div className="bg-muted/50 p-4 border rounded-lg">
+                  <p className="text-muted-foreground text-sm">
+                    <strong className="text-foreground">Benefícios:</strong> Seu
+                    evento aparecerá em destaque na página inicial e terá
+                    prioridade nos resultados de busca.
                   </p>
                 </div>
               )}
@@ -156,7 +175,7 @@ const ImpulsionarEventos = () => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Calendar className="h-5 w-5 text-primary" />
+                <Calendar className="text-primary w-5 h-5" />
                 Período do Impulso
               </CardTitle>
               <CardDescription>
@@ -164,19 +183,24 @@ const ImpulsionarEventos = () => {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="md:grid-cols-2 grid grid-cols-1 gap-4">
                 <div className="space-y-2">
                   <Label>Data e Hora de Início</Label>
                   <Dialog>
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
-                        className="w-full justify-start text-left font-normal"
+                        className="justify-start w-full font-normal text-left"
                         disabled={!planoSelecionado}
                       >
-                        <Clock className="mr-2 h-4 w-4" />
+                        <Clock className="w-4 h-4 mr-2" />
                         {dataHoraSelecionadaInicio
-                          ? `${dataHoraSelecionadaInicio.toLocaleDateString("pt-BR")} ${dataHoraSelecionadaInicio.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`
+                          ? `${dataHoraSelecionadaInicio.toLocaleDateString(
+                              "pt-BR"
+                            )} ${dataHoraSelecionadaInicio.toLocaleTimeString(
+                              "pt-BR",
+                              { hour: "2-digit", minute: "2-digit" }
+                            )}`
                           : "Selecionar data e hora"}
                       </Button>
                     </DialogTrigger>
@@ -198,18 +222,25 @@ const ImpulsionarEventos = () => {
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
-                        className="w-full justify-start text-left font-normal"
+                        className="justify-start w-full font-normal text-left"
                         disabled={!planoSelecionado}
                       >
-                        <Clock className="mr-2 h-4 w-4" />
+                        <Clock className="w-4 h-4 mr-2" />
                         {dataHoraSelecionadaFim
-                          ? `${dataHoraSelecionadaFim.toLocaleDateString("pt-BR")} ${dataHoraSelecionadaFim.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`
+                          ? `${dataHoraSelecionadaFim.toLocaleDateString(
+                              "pt-BR"
+                            )} ${dataHoraSelecionadaFim.toLocaleTimeString(
+                              "pt-BR",
+                              { hour: "2-digit", minute: "2-digit" }
+                            )}`
                           : "Selecionar data e hora"}
                       </Button>
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle>Definir Data e Hora de Término</DialogTitle>
+                        <DialogTitle>
+                          Definir Data e Hora de Término
+                        </DialogTitle>
                         <DialogDescription>
                           Selecione quando o impulso terminará
                         </DialogDescription>
@@ -221,7 +252,7 @@ const ImpulsionarEventos = () => {
               </div>
 
               {!planoSelecionado && (
-                <p className="text-sm text-muted-foreground text-center">
+                <p className="text-muted-foreground text-sm text-center">
                   Selecione um plano primeiro para definir o período
                 </p>
               )}
@@ -229,17 +260,19 @@ const ImpulsionarEventos = () => {
           </Card>
 
           {/* Card de Resumo */}
-          <Card className="border-2 border-primary/20">
+          <Card className="border-primary/20 border-2">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <DollarSign className="h-5 w-5 text-primary" />
+                <DollarSign className="text-primary w-5 h-5" />
                 Resumo do Impulso
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">Duração do impulso</span>
+                  <span className="text-muted-foreground text-sm">
+                    Duração do impulso
+                  </span>
                   <span className="text-sm font-medium">
                     {dias ? `${dias} ${dias === 1 ? "dia" : "dias"}` : "—"}
                   </span>
@@ -248,9 +281,13 @@ const ImpulsionarEventos = () => {
                 <Separator />
 
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">Valor por dia</span>
+                  <span className="text-muted-foreground text-sm">
+                    Valor por dia
+                  </span>
                   <span className="text-sm font-medium">
-                    {planoAtual?.valor ? formatarMoeda(Number(planoAtual.valor)) : "—"}
+                    {planoAtual?.valor
+                      ? formatarMoeda(Number(planoAtual.valor))
+                      : "—"}
                   </span>
                 </div>
 
@@ -258,15 +295,15 @@ const ImpulsionarEventos = () => {
 
                 <div className="flex items-center justify-between">
                   <span className="text-base font-semibold">Total a pagar</span>
-                  <span className="text-xl font-bold text-primary">
+                  <span className="text-primary text-xl font-bold">
                     {valorPagar ? formatarMoeda(valorPagar) : "—"}
                   </span>
                 </div>
               </div>
 
               {planoSelecionado && (
-                <div className="rounded-lg bg-primary/10 p-4 border border-primary/20">
-                  <p className="text-sm text-primary font-medium text-center">
+                <div className="bg-primary/10 border-primary/20 p-4 border rounded-lg">
+                  <p className="text-primary text-sm font-medium text-center">
                     Você será redirecionado para o pagamento após confirmar
                   </p>
                 </div>
@@ -280,28 +317,33 @@ const ImpulsionarEventos = () => {
           </div>
 
           {/* Botões */}
-          <div className="flex flex-col-reverse sm:flex-row gap-3 justify-end">
+          <div className="sm:flex-row flex flex-col-reverse justify-end gap-3">
             <Button
               type="button"
               variant="outline"
               onClick={() => window.history.back()}
-              className="w-full sm:w-auto"
+              className="sm:w-auto w-full"
               disabled={loading}
             >
               Cancelar
             </Button>
 
             {loading ? (
-              <BotaoLoading className="w-full sm:flex-1">
+              <BotaoLoading className="sm:flex-1 w-full">
                 Processando impulso...
               </BotaoLoading>
             ) : (
               <Button
                 type="submit"
-                className="w-full sm:flex-1"
-                disabled={!planoSelecionado || !dataHoraSelecionadaInicio || !dataHoraSelecionadaFim || clicou }
+                className="sm:flex-1 w-full"
+                disabled={
+                  !planoSelecionado ||
+                  !dataHoraSelecionadaInicio ||
+                  !dataHoraSelecionadaFim ||
+                  clicou
+                }
               >
-                <Rocket className="h-4 w-4 mr-2" />
+                <Rocket className="w-4 h-4 mr-2" />
                 Confirmar e Pagar
               </Button>
             )}

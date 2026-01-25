@@ -19,7 +19,7 @@ const Loading: React.FC<Loading2Props> = ({ className }) => {
             key={index}
             className={cn(
               "bg-primary h-2.5 w-2.5 rounded-full",
-              "animate-bounce",
+              "animate-bounce"
             )}
             style={{
               animationDelay: `${index * 0.16}s`,

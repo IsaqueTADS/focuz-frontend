@@ -13,7 +13,6 @@ import { useUsuario } from "@/contexts/usuario-context";
 
 type TamanhoCardEvento = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 
-
 interface EventoCardProps {
   evento: Evento;
   size?: TamanhoCardEvento;
@@ -75,8 +74,6 @@ const sizeStyles = {
   },
 };
 
-
-
 export function EventoCard({ evento, size = "md" }: EventoCardProps) {
   const styles = sizeStyles[size];
 
@@ -126,10 +123,7 @@ export function EventoCard({ evento, size = "md" }: EventoCardProps) {
           </div>
 
           {data && data?.id === evento.usuario_id && (
-            <Link
-              to={`/eventos/editar/${evento.id}`}
-              className="flex gap-2"
-            >
+            <Link to={`/eventos/editar/${evento.id}`} className="flex gap-2">
               <SquarePen />
 
               <p>Editar</p>

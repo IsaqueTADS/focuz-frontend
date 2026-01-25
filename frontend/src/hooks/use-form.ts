@@ -20,7 +20,9 @@ type TipoValidacao =
 interface UseFormRetorno {
   value: string;
   error: string | null;
-  onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onChange: (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => void;
   onBlur: () => boolean;
   validate: () => boolean;
   setValue: (valor: string) => void;
@@ -69,7 +71,8 @@ function obterSchema(tipoValidacao: TipoValidacao): z.ZodString | null {
       .max(tipoValidacao.max, `Máximo de ${tipoValidacao.max} caracteres`);
   }
 
-  return null;tituloForm
+  return null;
+  tituloForm;
 }
 
 const useForm = (tipoValidacao: TipoValidacao): UseFormRetorno => {

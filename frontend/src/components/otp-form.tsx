@@ -1,44 +1,40 @@
-import { GalleryVerticalEnd } from "lucide-react"
-import React from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { GalleryVerticalEnd } from "lucide-react";
+import React from "react";
+import { Link, useNavigate } from "react-router-dom";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/components/ui/field"
+} from "@/components/ui/field";
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
-} from "@/components/ui/input-otp"
-import Error from "@/helpers/error"
-import { cn } from "@/lib/utils"
+} from "@/components/ui/input-otp";
+import Error from "@/helpers/error";
+import { cn } from "@/lib/utils";
 
 export function OTPForm({ className, ...props }: React.ComponentProps<"div">) {
-  const [codigo, setCodigo] = React.useState("")
-  const [errorCodigo, setErrorCodigo] = React.useState<string | null>(null)
+  const [codigo, setCodigo] = React.useState("");
+  const [errorCodigo, setErrorCodigo] = React.useState<string | null>(null);
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  
- async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
 
     if (codigo.length !== 6) {
-      setErrorCodigo("Código incompleto")
-      return
+      setErrorCodigo("Código incompleto");
+      return;
     }
-    setErrorCodigo(null)
-  
-    sessionStorage.setItem("codigoRecuperacao", codigo)
-    navigate(`/auth/recuperar/novasenha`)
+    setErrorCodigo(null);
 
-   
-
+    sessionStorage.setItem("codigoRecuperacao", codigo);
+    navigate(`/auth/recuperar/novasenha`);
   }
 
   return (
@@ -50,7 +46,7 @@ export function OTPForm({ className, ...props }: React.ComponentProps<"div">) {
               href="#"
               className="flex flex-col items-center gap-2 font-medium"
             >
-              <div className="flex size-8 items-center justify-center rounded-md">
+              <div className="size-8 flex items-center justify-center rounded-md">
                 <GalleryVerticalEnd className="size-6" />
               </div>
               <span className="sr-only">Focuz.</span>
@@ -92,19 +88,24 @@ export function OTPForm({ className, ...props }: React.ComponentProps<"div">) {
             </InputOTP>
 
             <FieldDescription className="text-center">
-              Não recebeu o código? <Link to={'/auth/recuperar'} >Reenviar</Link>
+              Não recebeu o código? <Link to={"/auth/recuperar"}>Reenviar</Link>
             </FieldDescription>
           </Field>
 
           <Field>
             <Button type="submit">Verificar</Button>
-            <Button variant={'outline'}  onClick={()=> {
-              navigate('/auth/login')
-              sessionStorage.removeItem("emailRecuperacao");
-              sessionStorage.removeItem("codigoRecuperacao");
-            }} >Cancelar</Button>
+            <Button
+              variant={"outline"}
+              onClick={() => {
+                navigate("/auth/login");
+                sessionStorage.removeItem("emailRecuperacao");
+                sessionStorage.removeItem("codigoRecuperacao");
+              }}
+            >
+              Cancelar
+            </Button>
           </Field>
-         
+
           <Field>
             <Error>{errorCodigo}</Error>
           </Field>
@@ -117,5 +118,5 @@ export function OTPForm({ className, ...props }: React.ComponentProps<"div">) {
         <a href="#">Política de Privacidade</a>.
       </FieldDescription>
     </div>
-  )
+  );
 }

@@ -4,7 +4,13 @@ import { useNavigate } from "react-router-dom";
 
 import { BotaoLoading } from "@/components/botao-loading";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRecuperarSenha } from "@/domains/auth/hook/use-recuperar-senha";
@@ -20,22 +26,20 @@ export function PaginaRecuperarSenha() {
     if (!emailForm.validate()) return;
 
     const response = await recuperarSenhaFetch(emailForm.value);
-    if (!response?.error){ 
-      navigate("/auth/recuperar/otp")
-      sessionStorage.setItem("emailRecuperacao", emailForm.value)
-    };
+    if (!response?.error) {
+      navigate("/auth/recuperar/otp");
+      sessionStorage.setItem("emailRecuperacao", emailForm.value);
+    }
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-background to-muted/20 p-4">
+    <div className="bg-gradient-to-br from-background to-muted/20 flex items-center justify-center min-h-screen p-4">
       <Card className="w-full max-w-md shadow-lg">
         <CardHeader className="space-y-3 text-center">
-          <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-            <KeyRound className="h-6 w-6 text-primary" />
+          <div className="bg-primary/10 flex items-center justify-center w-12 h-12 mx-auto rounded-full">
+            <KeyRound className="text-primary w-6 h-6" />
           </div>
-          <CardTitle className="text-2xl font-bold">
-            Recuperar Senha
-          </CardTitle>
+          <CardTitle className="text-2xl font-bold">Recuperar Senha</CardTitle>
           <CardDescription>
             Digite seu email para receber um código de recuperação
           </CardDescription>
@@ -44,7 +48,7 @@ export function PaginaRecuperarSenha() {
         <CardContent className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor="email" className="flex items-center gap-2">
-              <Mail className="h-4 w-4" />
+              <Mail className="w-4 h-4" />
               Email
             </Label>
             <Input
@@ -62,35 +66,37 @@ export function PaginaRecuperarSenha() {
           </div>
 
           {error && (
-            <div className="rounded-lg bg-destructive/10 border border-destructive/50 p-3">
-              <p className="text-sm text-destructive font-medium">{error}</p>
+            <div className="bg-destructive/10 border-destructive/50 p-3 border rounded-lg">
+              <p className="text-destructive text-sm font-medium">{error}</p>
             </div>
           )}
 
-          <div className="rounded-lg bg-muted/50 p-4 border">
-            <p className="text-sm text-muted-foreground">
-              <strong className="text-foreground">Importante:</strong> Enviaremos um código de verificação para o email informado. Verifique sua caixa de entrada e spam.
+          <div className="bg-muted/50 p-4 border rounded-lg">
+            <p className="text-muted-foreground text-sm">
+              <strong className="text-foreground">Importante:</strong>{" "}
+              Enviaremos um código de verificação para o email informado.
+              Verifique sua caixa de entrada e spam.
             </p>
           </div>
 
-          <div className="flex flex-col-reverse sm:flex-row gap-3">
+          <div className="sm:flex-row flex flex-col-reverse gap-3">
             <Button
               variant="outline"
-              onClick={() => navigate('/auth/login')}
-              className="w-full sm:w-auto"
+              onClick={() => navigate("/auth/login")}
+              className="sm:w-auto w-full"
               disabled={loading}
             >
               Cancelar
             </Button>
 
             {loading ? (
-              <BotaoLoading className="w-full sm:flex-1">
+              <BotaoLoading className="sm:flex-1 w-full">
                 Enviando código...
               </BotaoLoading>
             ) : (
               <Button
                 onClick={handleRecuperarSenha}
-                className="w-full sm:flex-1"
+                className="sm:flex-1 w-full"
               >
                 Enviar Código
               </Button>

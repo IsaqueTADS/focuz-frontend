@@ -4,10 +4,7 @@ import { NovaSenhaForm } from "@/components/nova-senha-form";
 import { VoltarButton } from "@/components/voltar-button";
 import ImagemRedefinirSenha from "@/svgs/imagem-redefinir-senha";
 
-
 export function PaginaNovaSenha() {
-  
-
   return (
     <div className="min-h-svh lg:grid-cols-2 grid">
       <div className="md:p-10 flex flex-col gap-4 p-6">
@@ -15,12 +12,12 @@ export function PaginaNovaSenha() {
           <LogoFocuz />
           <ModeToggle />
         </div>
-        <div className="flex  flex-col items-center justify-center flex-1">
+        <div className="flex flex-col items-center justify-center flex-1">
           <div className="w-full">
             <VoltarButton />
           </div>
           <div className="w-full max-w-xs">
-          <NovaSenhaForm />
+            <NovaSenhaForm />
           </div>
         </div>
       </div>

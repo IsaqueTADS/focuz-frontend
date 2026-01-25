@@ -8,7 +8,7 @@ export async function redefinirSenha(
 ) {
   const response = await api.post(
     `/auth/redefinir-senha`,
-    {email, codigo, novaSenha},
+    { email, codigo, novaSenha },
     {
       signal,
     }

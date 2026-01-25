@@ -35,14 +35,7 @@ export async function buscarCoordenadasPorTexto(
   cidade: string,
   estado: string
 ): Promise<Coordenadas | null> {
-  const query = [
-    texto,
-    cidade,
-    estado,
-    "Brasil",
-  ]
-    .filter(Boolean)
-    .join(", ");
+  const query = [texto, cidade, estado, "Brasil"].filter(Boolean).join(", ");
 
   const resposta = await axios.get(
     "https://nominatim.openstreetmap.org/search",

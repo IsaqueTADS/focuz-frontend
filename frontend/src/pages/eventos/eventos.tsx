@@ -7,7 +7,7 @@ import Head from "@/helpers/head";
 export function Eventos() {
   return (
     <div>
-      <Head title="Eventos"/>
+      <Head title="Eventos" />
       <div className="mb-7 flex gap-2">
         <VoltarButton />
         <AvancarButton />

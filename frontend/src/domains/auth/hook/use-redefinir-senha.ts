@@ -3,37 +3,45 @@ import React from "react";
 
 import { redefinirSenha } from "../services/redefinir-senha";
 
-
-
 interface RetornoUseRedefinirSenha {
   loading: boolean;
   error: string | null;
-  redefinirSenhaFetch: (email: string, codigo: string, novaSenha: string) => Promise<RedefinirSenhaResultado | null | void>
+  redefinirSenhaFetch: (
+    email: string,
+    codigo: string,
+    novaSenha: string
+  ) => Promise<RedefinirSenhaResultado | null | void>;
 }
 
 interface RedefinirSenhaResultado {
-  error?: string | null
+  error?: string | null;
 }
 
 export function useRedefinirSenha(): RetornoUseRedefinirSenha {
   const [loading, setLoading] = React.useState(false);
-  const [error, setError] = React.useState<string | null >(null);
+  const [error, setError] = React.useState<string | null>(null);
 
   const redefinirSenhaFetch = React.useCallback(
-    async (  email: string, codigo: string, novaSenha: string,) : Promise<RedefinirSenhaResultado | null | void> => {
+    async (
+      email: string,
+      codigo: string,
+      novaSenha: string
+    ): Promise<RedefinirSenhaResultado | null | void> => {
       try {
         setLoading(true);
-        await redefinirSenha(email, codigo, novaSenha)
+        await redefinirSenha(email, codigo, novaSenha);
       } catch (err) {
         if (axios.isAxiosError(err)) {
           if (err.code === "ERR_CANCELED") {
-            return ;
+            return;
           }
           setError(err.response?.data?.error ?? "Erro ao processar requisição");
-          return {error: err.response?.data?.error ?? "Erro ao processar requisição"}
+          return {
+            error: err.response?.data?.error ?? "Erro ao processar requisição",
+          };
         } else {
           setError("Erro inesperado");
-          return {error: "Erro inesperado" }
+          return { error: "Erro inesperado" };
         }
       } finally {
         setLoading(false);
@@ -45,6 +53,6 @@ export function useRedefinirSenha(): RetornoUseRedefinirSenha {
   return {
     loading,
     error,
-    redefinirSenhaFetch
+    redefinirSenhaFetch,
   };
 }

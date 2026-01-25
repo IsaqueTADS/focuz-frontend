@@ -1,6 +1,5 @@
-
 import React from "react";
-import { useNavigate} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import { BotaoLoading } from "@/components/botao-loading";
 import { InputMostrarSenha } from "@/components/input-mostrar-senha";
@@ -21,20 +20,18 @@ export function NovaSenhaForm({
   ...props
 }: React.ComponentProps<"form">) {
   const novaSenha = useForm("senha");
-  const confirmarSenha = useForm('obrigatorio');
+  const confirmarSenha = useForm("obrigatorio");
   // const [loading, setLoading] = React.useState(false);
   const [erro, setErro] = React.useState("");
-  
 
   const email = sessionStorage.getItem("emailRecuperacao");
   const codigo = sessionStorage.getItem("codigoRecuperacao");
 
   const navigate = useNavigate();
 
-  const {redefinirSenhaFetch, error, loading} = useRedefinirSenha()
+  const { redefinirSenhaFetch, error, loading } = useRedefinirSenha();
 
   const handleSubmit = async () => {
-  
     const senhaValida = novaSenha.validate();
     const confirmacaoValida = confirmarSenha.validate();
 
@@ -44,23 +41,21 @@ export function NovaSenhaForm({
       setErro("As senhas não coincidem");
       return;
     }
-    if(!email || !codigo) {
+    if (!email || !codigo) {
       setErro("O codigo ou email não foram definidos, volte e refaça.");
-      return
+      return;
     }
     setErro("");
 
-    const response = await redefinirSenhaFetch(email, codigo ,  novaSenha.value)
-    
-    console.log(error,response?.error)
-    if(response?.error) return;
-      
+    const response = await redefinirSenhaFetch(email, codigo, novaSenha.value);
+
+    console.log(error, response?.error);
+    if (response?.error) return;
+
     sessionStorage.removeItem("emailRecuperacao");
     sessionStorage.removeItem("codigoRecuperacao");
-  
-    navigate("/auth/login");
 
-    
+    navigate("/auth/login");
   };
 
   return (
@@ -72,7 +67,7 @@ export function NovaSenhaForm({
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
           <h1 className="text-2xl font-bold">Criar Nova Senha</h1>
-          <p className="text-balance text-sm text-muted-foreground">
+          <p className="text-balance text-muted-foreground text-sm">
             Digite sua nova senha para recuperar o acesso à sua conta
           </p>
         </div>
@@ -116,7 +111,6 @@ export function NovaSenhaForm({
               Redefinir Senha
             </Button>
           )}
-
         </Field>
         <FieldDescription>
           <Error>{error}</Error>
@@ -127,11 +121,12 @@ export function NovaSenhaForm({
             Lembrou sua senha?{" "}
             <button
               type="button"
-              onClick={() => {navigate("/auth/login")
+              onClick={() => {
+                navigate("/auth/login");
                 sessionStorage.removeItem("emailRecuperacao");
                 sessionStorage.removeItem("codigoRecuperacao");
               }}
-              className="underline underline-offset-4"
+              className="underline-offset-4 underline"
             >
               Voltar ao login
             </button>

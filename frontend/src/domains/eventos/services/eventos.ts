@@ -23,7 +23,7 @@ export async function buscarEventos(
       statusEventos,
       usuarioId,
       isPago,
-      maisAcessados
+      maisAcessados,
     },
     signal,
   });

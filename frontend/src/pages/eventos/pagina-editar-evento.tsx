@@ -78,16 +78,23 @@ export function PaginaEditarEvento() {
   // Estados do formulário
   const [local, setLocal] = React.useState<Coordenadas | undefined>();
   const [enderecoTexto, setEnderecoTexto] = React.useState<string | null>(null);
-  const [cidade, setCidade] = React.useState<CidadeEstadoEvento | CidadeEstado | null>(null);
+  const [cidade, setCidade] = React.useState<
+    CidadeEstadoEvento | CidadeEstado | null
+  >(null);
   const [cidadeId, setCidadeId] = React.useState<string>("");
   const [estadoId, setEstadoId] = React.useState<string>("");
   const [imagem, setImagem] = React.useState<ImagemState>();
   const [pago, setPago] = React.useState(false);
   const [categoria, setCategoria] = React.useState("");
-  const [coordenadas, setCoordenadas] = React.useState<Coordenadas | null>(null);
-  const [dataHoraSelecionadaInicio, setDataHoraSelecionadaInicio] = React.useState<Date | null>(null);
-  const [dataHoraSelecionadaFim, setDataHoraSelecionadaFim] = React.useState<Date | null>(null);
-  const [valoresIniciais, setValoresIniciais] = React.useState<ValoresIniciais | null>(null);
+  const [coordenadas, setCoordenadas] = React.useState<Coordenadas | null>(
+    null
+  );
+  const [dataHoraSelecionadaInicio, setDataHoraSelecionadaInicio] =
+    React.useState<Date | null>(null);
+  const [dataHoraSelecionadaFim, setDataHoraSelecionadaFim] =
+    React.useState<Date | null>(null);
+  const [valoresIniciais, setValoresIniciais] =
+    React.useState<ValoresIniciais | null>(null);
 
   // Hooks
   const tituloForm = useForm("obrigatorio");
@@ -139,7 +146,10 @@ export function PaginaEditarEvento() {
     }
 
     if (valores.latitude && valores.longitude) {
-      const coords = { latitude: valores.latitude, longitude: valores.longitude };
+      const coords = {
+        latitude: valores.latitude,
+        longitude: valores.longitude,
+      };
       setLocal(coords);
       setCoordenadas(coords);
     }
@@ -228,7 +238,8 @@ export function PaginaEditarEvento() {
       cidadeId !== valoresIniciais.cidadeId ||
       coordenadas?.latitude !== valoresIniciais.latitude ||
       coordenadas?.longitude !== valoresIniciais.longitude ||
-      dataHoraSelecionadaInicio?.toISOString() !== valoresIniciais.dataHoraInicio ||
+      dataHoraSelecionadaInicio?.toISOString() !==
+        valoresIniciais.dataHoraInicio ||
       dataHoraSelecionadaFim?.toISOString() !== valoresIniciais.dataHoraFim ||
       telefoneForm.value !== valoresIniciais.telefone ||
       emailForm.value !== valoresIniciais.email ||
@@ -282,8 +293,14 @@ export function PaginaEditarEvento() {
       formData.append("isEventoPago", pago.toString());
     }
 
-    if (dataHoraSelecionadaInicio?.toISOString() !== valoresIniciais.dataHoraInicio) {
-      formData.append("dataHoraInicio", dataHoraSelecionadaInicio!.toISOString());
+    if (
+      dataHoraSelecionadaInicio?.toISOString() !==
+      valoresIniciais.dataHoraInicio
+    ) {
+      formData.append(
+        "dataHoraInicio",
+        dataHoraSelecionadaInicio!.toISOString()
+      );
     }
 
     if (dataHoraSelecionadaFim?.toISOString() !== valoresIniciais.dataHoraFim) {
@@ -542,7 +559,7 @@ export function PaginaEditarEvento() {
             <CardDescription>Defina quando o evento acontecerá</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="md:grid-cols-2 grid grid-cols-1 gap-4">
               <div className="space-y-2">
                 <Label className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
@@ -632,7 +649,7 @@ export function PaginaEditarEvento() {
                       alt="Preview do banner"
                       className="object-cover w-full h-full"
                     />
-                    <div className="absolute top-2 right-2">
+                    <div className="top-2 right-2 absolute">
                       <Button
                         type="button"
                         variant="destructive"
@@ -681,7 +698,7 @@ export function PaginaEditarEvento() {
                 >
                   Evento Pago
                 </Label>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground text-sm">
                   Marque se os participantes precisam pagar ingresso
                 </p>
               </div>
@@ -694,11 +711,11 @@ export function PaginaEditarEvento() {
           </CardContent>
         </Card>
 
-        <div className="flex flex-col sm:flex-row justify-end gap-3">
+        <div className="sm:flex-row flex flex-col justify-end gap-3">
           <Button
             variant="outline"
             type="button"
-            className="w-full sm:w-auto"
+            className="sm:w-auto w-full"
             onClick={() => navigate(-1)}
           >
             Cancelar
@@ -708,7 +725,7 @@ export function PaginaEditarEvento() {
           ) : (
             <Button
               type="submit"
-              className="w-full sm:w-auto"
+              className="sm:w-auto w-full"
               disabled={!formularioAlterado}
             >
               Salvar Alterações
