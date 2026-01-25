@@ -1,9 +1,6 @@
 import React from "react";
 
-import type {
-  ImpulsosUsuario,
-  ImpulsoUsuario,
-} from "@/@types/impulsos";
+import type { ImpulsosUsuario, ImpulsoUsuario } from "@/@types/impulsos";
 
 import { buscarImpulsosUsuario } from "../services/buscar-impulsos-usuario";
 
@@ -43,23 +40,20 @@ export function useBuscarImpulsosUsuario({
         setLoading(true);
         setError(null);
 
-        const response: ImpulsosUsuario =
-          await buscarImpulsosUsuario(
-            pagina,
-            itemsPorPagina,
-            controller.signal
-          );
+        const response: ImpulsosUsuario = await buscarImpulsosUsuario(
+          pagina,
+          itemsPorPagina,
+          controller.signal
+        );
 
         setPaginaAtual(response.pagina);
         setTotalPaginas(response.total);
         setTotalRegistros(response.totalRegistros);
         setTemMais(response.pagina < response.total);
 
-        setImpulsos((prev) =>
-          pagina === 1
-            ? response.impulsos
-            : [...prev, ...response.impulsos]
-        );
+        console.log(response.impulsos);
+
+        setImpulsos(response.impulsos);
       } catch (err) {
         if (err instanceof Error && err.name !== "CanceledError") {
           setError(err.message);
