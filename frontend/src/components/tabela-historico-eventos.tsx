@@ -91,7 +91,7 @@ export function TabelaHistoricoEvento() {
             <TableRow key={impulso.id}>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <TableCell className="font-medium cursor-pointer">
+                  <TableCell className=" max-w-55 whitespace-nowrap font-medium truncate cursor-pointer">
                     {impulso.evento.titulo}
                   </TableCell>
                 </TooltipTrigger>
@@ -119,7 +119,6 @@ export function TabelaHistoricoEvento() {
             .slice(0, 5)
             .map((_, index) => {
               const numeroPagina = index + 1;
-
               return (
                 <PaginationItem key={numeroPagina}>
                   <PaginationLink

@@ -1,4 +1,5 @@
 import {
+  IconCreditCard,
   IconDashboard,
   IconListDetails,
   IconSettings,
@@ -41,6 +42,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       },
     ],
     navSecondary: [
+      {
+        title: "Meus Impulsos",
+        url: "/perfil/historico/impulsos",
+        icon:  IconCreditCard ,
+      },
       {
         title: "Configurações",
         url: "/perfil/config",
