@@ -5,6 +5,7 @@ import { NavLink } from "react-router-dom";
 import BannerSlide from "@/components/banner-slide";
 import { SlideEventoS } from "@/components/swiper/slide-evento";
 import { Input } from "@/components/ui/input";
+import { useBuscarEventosImpulsionados } from "@/domains/eventos/hooks/use-buscar-eventos-impulsionados";
 import { useEventos } from "@/domains/eventos/hooks/use-eventos";
 import Head from "@/helpers/head";
 import Loading from "@/helpers/loading";
@@ -30,6 +31,9 @@ export function PaginaPrincipal() {
     statusEvento: "agora",
     setTemMais,
   });
+
+  const {data: eventosImpulsionados} = useBuscarEventosImpulsionados();
+
   const { data: eventosMaisAcessados, loading: loadingEventosMaisAcessados } =
     useEventos({
       pagina: 1,
@@ -88,10 +92,10 @@ export function PaginaPrincipal() {
         <div className="md:gap-6 md:py-6 flex flex-col gap-4 py-4">
           <div className=" md:mb-20 mb-5">
             <BannerSlide
-              banners={bannersMock}
+              eventos={eventosImpulsionados}
               mostrarControles={true}
               autoplay={true}
-              intervalo={8000}
+              intervalo={5000}
               proporcaoAspecto="largo"
             />
           </div>
