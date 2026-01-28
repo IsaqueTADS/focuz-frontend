@@ -1,18 +1,9 @@
-import {
-  Calendar,
-  Clock,
-  Mail,
-  MapPin,
-  Phone,
-  SquarePen,
-  User,
-} from "lucide-react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Calendar, Clock, MapPin, SquarePen, User } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -29,9 +20,6 @@ export function PaginaInfoEventoImpulsionado() {
   const { evento: eventoImpulsionadoUnico, loading } =
     useBuscarEventoUnicoImpulsionado(eventoImpulsoId || "", false);
 
-  // const { deletarEventoFetch } = useDeletarEvento();
-  const navigate = useNavigate();
-
   const formatarData = (data: string) => {
     return new Date(data).toLocaleDateString("pt-BR", {
       day: "2-digit",
@@ -45,7 +33,6 @@ export function PaginaInfoEventoImpulsionado() {
   return (
     <div className="max-w-7xl container px-4 py-8 mx-auto">
       <div className="space-y-6">
-        {/* Topo: criador + ação */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             {eventoImpulsionadoUnico?.evento?.usuario.foto_url ? (
@@ -84,7 +71,6 @@ export function PaginaInfoEventoImpulsionado() {
             )}
         </div>
 
-        {/* Banner (mantém como tá) */}
         <div className="h-72 md:h-96 rounded-xl relative w-full overflow-hidden shadow-lg">
           <img
             src={eventoImpulsionadoUnico?.banner_url}
@@ -107,17 +93,16 @@ export function PaginaInfoEventoImpulsionado() {
           </div>
         </div>
 
-        {/* Info focada: título (sem vazar) + visualizações + status básicos */}
         <div className="grid min-w-0 grid-cols-1 gap-6">
           <Card className="min-w-0">
             <CardHeader className="min-w-0">
               <div className="flex flex-col min-w-0 gap-3">
                 <div className="min-w-0">
-                  <CardTitle className="min-w-0 w-full max-w-full text-2xl md:text-3xl break-words whitespace-normal [overflow-wrap:anywhere]">
+                  <CardTitle className="md:text-3xl wrap-break-word w-full max-w-full min-w-0 text-2xl whitespace-normal">
                     {eventoImpulsionadoUnico?.evento?.titulo}
                   </CardTitle>
 
-                  <CardDescription className="line-clamp-1 min-w-0 break-words">
+                  <CardDescription className="line-clamp-1 wrap-break-word min-w-0">
                     {eventoImpulsionadoUnico?.evento?.categoriaEvento.titulo ||
                       "Categoria não especificada"}
                   </CardDescription>
