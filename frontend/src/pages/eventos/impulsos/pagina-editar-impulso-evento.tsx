@@ -15,11 +15,15 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useUsuario } from "@/contexts/usuario-context";
+import { useBuscarEventoUnicoImpulsionado } from "@/domains/eventos/hooks/use-buscar-evento-unico-impulsionado";
 import { useAtualizarBannerEventoImpulsionado } from "@/domains/eventos/impulsos/hook/use-atualizar-banner-evento-impulsionado";
 import Error from "@/helpers/error";
 
-export function PaginaImpulsarEvento() {
-  const [imagem, setImagem] = React.useState<ImagemState>();
+const IMAGEM_VAZIA: ImagemState = { vizualizacao: "", arquivo: null };
+
+export function PaginaEditarImpulsoEvento() {
+  const [imagem, setImagem] = React.useState<ImagemState>(IMAGEM_VAZIA);
+
   const { impulsoEventoId } = useParams();
   const navigate = useNavigate();
   const { data: usuario } = useUsuario();
@@ -28,24 +32,95 @@ export function PaginaImpulsarEvento() {
   const { atualizarBannerEventoImpulsionadoFetch, error, loading } =
     useAtualizarBannerEventoImpulsionado();
 
+  const { evento: eventoImpulsionadoUnico } = useBuscarEventoUnicoImpulsionado(
+    impulsoEventoId || ""
+  );
+
+  // Guarda o preview atual criado via URL.createObjectURL pra revogar depois
+  const objectUrlRef = React.useRef<string | null>(null);
+
+  // Carrega banner do backend, mas NÃO sobrescreve se o usuário já escolheu arquivo local
+  React.useEffect(() => {
+    if (!eventoImpulsionadoUnico?.banner_url) return;
+
+    setImagem((estadoAtual) => {
+      // se já tem arquivo local selecionado, mantém
+      if (estadoAtual.arquivo) return estadoAtual;
+
+      return {
+        vizualizacao: eventoImpulsionadoUnico.banner_url,
+        arquivo: null,
+      };
+    });
+  }, [eventoImpulsionadoUnico?.banner_url]);
+
+  // Cleanup do objectURL ao desmontar
+  React.useEffect(() => {
+    return () => {
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+    };
+  }, []);
+
+  function handleSelecionarArquivo(target: HTMLInputElement) {
+    const file = target.files?.[0] ?? null;
+
+    // revoga preview antigo, se existir
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+    }
+
+    if (!file) {
+      setImagem(IMAGEM_VAZIA);
+      return;
+    }
+
+    const url = URL.createObjectURL(file);
+    objectUrlRef.current = url;
+
+    setImagem({
+      vizualizacao: url,
+      arquivo: file,
+    });
+  }
+
+  function handleRemoverBanner() {
+    // revoga preview criado via objectURL
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+    }
+
+    // limpa estado
+    setImagem(IMAGEM_VAZIA);
+
+    // limpa o input file pra permitir selecionar o mesmo arquivo de novo
+    if (inputFileRef.current) inputFileRef.current.value = "";
+  }
+
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
 
-    const formData = new FormData();
-    formData.append("banner_evento_impulso", imagem?.arquivo || "");
+    if (!imagem.arquivo) return;
 
-    await atualizarBannerEventoImpulsionadoFetch(
+    const formData = new FormData();
+    formData.append("banner_evento_impulso", imagem.arquivo);
+
+    const response = await atualizarBannerEventoImpulsionadoFetch(
       formData,
       impulsoEventoId || ""
     );
 
-    // navigate(`/eventos/impulsionado/${usuario?.id}`);
+    if (!response?.error) {
+      navigate(
+        `/eventos/impulsionado/unico/${impulsoEventoId}/evento/${eventoImpulsionadoUnico?.evento.id}/info`
+      );
+    }
   }
 
   return (
     <div className="container max-w-6xl px-4 py-8 mx-auto">
       <div className="space-y-6">
-        {/* Cabeçalho */}
         <div className="space-y-2">
           <div className="flex items-center gap-3">
             <div className="bg-primary/10 flex items-center justify-center w-10 h-10 rounded-full">
@@ -61,6 +136,7 @@ export function PaginaImpulsarEvento() {
             </div>
           </div>
         </div>
+
         <div className="lg:grid-cols-2 grid grid-cols-1 gap-6">
           <Card>
             <CardHeader>
@@ -80,14 +156,7 @@ export function PaginaImpulsarEvento() {
                     id="arquivo"
                     accept="image/*"
                     className="hidden"
-                    onChange={({ target }) => {
-                      setImagem({
-                        vizualizacao: target.files?.[0]
-                          ? URL.createObjectURL(target.files[0])
-                          : "",
-                        arquivo: target.files?.[0] || null,
-                      });
-                    }}
+                    onChange={({ target }) => handleSelecionarArquivo(target)}
                   />
                   <Button
                     type="button"
@@ -96,7 +165,7 @@ export function PaginaImpulsarEvento() {
                     className="w-full"
                   >
                     <ImagePlus className="w-4 h-4 mr-2" />
-                    {imagem?.arquivo ? "Alterar Banner" : "Adicionar Banner"}
+                    {imagem.arquivo ? "Alterar Banner" : "Adicionar Banner"}
                   </Button>
                 </div>
 
@@ -131,7 +200,7 @@ export function PaginaImpulsarEvento() {
                     <Button
                       type="submit"
                       className="sm:flex-1 w-full"
-                      disabled={!imagem?.arquivo}
+                      disabled={!imagem.arquivo}
                     >
                       <Rocket className="w-4 h-4 mr-2" />
                       Atualizar Impulso
@@ -141,13 +210,14 @@ export function PaginaImpulsarEvento() {
               </form>
             </CardContent>
           </Card>
+
           <Card className="flex flex-col">
             <CardHeader>
               <CardTitle>Pré-visualização</CardTitle>
               <CardDescription>Veja como seu banner ficará</CardDescription>
             </CardHeader>
             <CardContent className="flex items-center justify-center flex-1">
-              {imagem?.vizualizacao ? (
+              {imagem.vizualizacao ? (
                 <div className="relative w-full h-full min-h-[400px] rounded-lg overflow-hidden border group">
                   <img
                     src={imagem.vizualizacao}
@@ -159,7 +229,7 @@ export function PaginaImpulsarEvento() {
                       type="button"
                       variant="destructive"
                       size="sm"
-                      onClick={() => setImagem(undefined)}
+                      onClick={handleRemoverBanner}
                     >
                       <Trash2 className="w-4 h-4 mr-1" />
                       Remover
@@ -180,19 +250,16 @@ export function PaginaImpulsarEvento() {
             </CardContent>
           </Card>
         </div>
+
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">
-              Dicas para um banner efetivo
-            </CardTitle>
+            <CardTitle className="text-base">Dicas para um banner efetivo</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="text-muted-foreground space-y-2 text-sm">
               <li className="flex items-start gap-2">
                 <span className="text-primary mt-0.5">•</span>
-                <span>
-                  Use imagens de alta qualidade (mínimo 1200x630 pixels)
-                </span>
+                <span>Use imagens de alta qualidade (mínimo 1200x630 pixels)</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-primary mt-0.5">•</span>
@@ -200,15 +267,11 @@ export function PaginaImpulsarEvento() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-primary mt-0.5">•</span>
-                <span>
-                  Destaque as informações principais (data, local, horário)
-                </span>
+                <span>Destaque as informações principais (data, local, horário)</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-primary mt-0.5">•</span>
-                <span>
-                  Use cores que chamem atenção mas mantenham a harmonia
-                </span>
+                <span>Use cores que chamem atenção mas mantenham a harmonia</span>
               </li>
             </ul>
           </CardContent>

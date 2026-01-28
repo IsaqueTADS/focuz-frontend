@@ -4,7 +4,7 @@ import PaginaNotFound from "@/components/pagina-notfound";
 import PaginaDashboard from "@/pages/dashboard/pagina-dashboard";
 import { Eventos } from "@/pages/eventos/eventos";
 import ImpulsionarEventos from "@/pages/eventos/impulsos/impulsionar-evento";
-import { PaginaImpulsarEvento } from "@/pages/eventos/impulsos/pagina-impulsionar-evento";
+import { PaginaEditarImpulsoEvento } from "@/pages/eventos/impulsos/pagina-editar-impulso-evento";
 import { PaginaCriarEvento } from "@/pages/eventos/pagina-criar-evento";
 import { PaginaEditarEvento } from "@/pages/eventos/pagina-editar-evento";
 import { PaginaEvento } from "@/pages/eventos/pagina-evento";
@@ -12,6 +12,7 @@ import { PaginaEventoImpulsionado } from "@/pages/eventos/pagina-evento-impulsio
 import { PaginaEventoUnico } from "@/pages/eventos/pagina-evento-unico";
 import { PaginaEventoUnicoImpulsionado } from "@/pages/eventos/pagina-evento-unico-impulsionado";
 import { PaginaEventoPrincipal } from "@/pages/eventos/pagina-eventos-principal";
+import { PaginaInfoEventoImpulsionado } from "@/pages/eventos/pagina-info-evento-impulsionado";
 import { PaginaMapaEventoUnico } from "@/pages/eventos/pagina-mapa-evento-unico";
 import { PaginaPrincipal } from "@/pages/home/pagina-principal";
 import { Login } from "@/pages/login/login";
@@ -89,7 +90,14 @@ export function AppRoutes() {
             element={<PaginaEventoImpulsionado />}
           >
             <Route index element={<PaginaEventoUnicoImpulsionado />} />
-            <Route path="evento/:eventoId/mapa" element={<PaginaMapaEventoUnico />} />
+            <Route
+              path="evento/:eventoId/mapa"
+              element={<PaginaMapaEventoUnico />}
+            />
+            <Route
+              path="evento/:eventoId/info"
+              element={<PaginaInfoEventoImpulsionado />}
+            />
           </Route>
 
           <Route
@@ -115,7 +123,7 @@ export function AppRoutes() {
             element={
               <ProtectRoute>
                 {" "}
-                <PaginaImpulsarEvento />{" "}
+                <PaginaEditarImpulsoEvento />{" "}
               </ProtectRoute>
             }
           />

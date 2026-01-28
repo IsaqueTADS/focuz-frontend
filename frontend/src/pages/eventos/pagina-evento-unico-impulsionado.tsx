@@ -9,9 +9,7 @@ import {
   User,
 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { toast } from "sonner";
 
-import { TabsNavegacao } from "@/components/tabs-navegacao";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -33,7 +31,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useUsuario } from "@/contexts/usuario-context";
-import { useEventoUnicoImpulsionado } from "@/domains/eventos/hooks/use-evento-unico-impulsionado";
+import { useBuscarEventoUnicoImpulsionado } from "@/domains/eventos/hooks/use-buscar-evento-unico-impulsionado";
 
 import { PaginaEventoUnicoSkeleton } from "./pagina-evento-unico-skeleton";
 
@@ -41,7 +39,7 @@ export function PaginaEventoUnicoImpulsionado() {
   const { data } = useUsuario();
   const { eventoImpulsoId } = useParams();
 
-  const { evento: eventoImpulsionadoUnico, loading } = useEventoUnicoImpulsionado(eventoImpulsoId || "");
+  const { evento: eventoImpulsionadoUnico, loading } = useBuscarEventoUnicoImpulsionado(eventoImpulsoId || "");
 
   // const { deletarEventoFetch } = useDeletarEvento();
   const navigate = useNavigate();

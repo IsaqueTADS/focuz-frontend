@@ -1,14 +1,16 @@
 import { Outlet, useParams } from "react-router-dom";
 
 import { TabsNavegacao } from "@/components/tabs-navegacao";
-import { useEventoUnicoImpulsionado } from "@/domains/eventos/hooks/use-evento-unico-impulsionado";
+import { useUsuario } from "@/contexts/usuario-context";
+import { useBuscarEventoUnicoImpulsionado } from "@/domains/eventos/hooks/use-buscar-evento-unico-impulsionado";
 
 export function PaginaEventoImpulsionado() {
   const { eventoImpulsoId } = useParams();
 
-  const { evento: eventoImpulsionadoUnico } = useEventoUnicoImpulsionado(
+  const { evento: eventoImpulsionadoUnico } = useBuscarEventoUnicoImpulsionado(
     eventoImpulsoId || ""
   );
+  const { data } = useUsuario();
 
   const abas = [
     {
@@ -22,6 +24,13 @@ export function PaginaEventoImpulsionado() {
       rotaAtiva: `/eventos/impulsionado/unico/${eventoImpulsoId}/evento/${eventoImpulsionadoUnico?.evento.id}/mapa`,
       para: `/eventos/impulsionado/unico/${eventoImpulsoId}/evento/${eventoImpulsionadoUnico?.evento.id}/mapa`,
       label: "Mapa Endereço",
+    },
+    {
+      valor: "info_evento_impulsionado",
+      rotaAtiva: `/eventos/impulsionado/unico/${eventoImpulsoId}/evento/${eventoImpulsionadoUnico?.evento.id}/info`,
+      para: `/eventos/impulsionado/unico/${eventoImpulsoId}/evento/${eventoImpulsionadoUnico?.evento.id}/info`,
+      label: "Banner Impulso",
+      mostrar: !!(data && data.id === eventoImpulsionadoUnico?.evento.usuario_id) ,
     },
   ];
 

@@ -10,7 +10,7 @@ interface IUseEventosImpulsionado {
   error: string | null;
 }
 
-export function useEventoUnicoImpulsionado(
+export function useBuscarEventoUnicoImpulsionado(
   eventoId: string
 ): IUseEventosImpulsionado {
   const [evento, setEvento] = React.useState<EventoImpulsionado | null>(null);
