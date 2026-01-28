@@ -39,7 +39,8 @@ export function PaginaEventoUnicoImpulsionado() {
   const { data } = useUsuario();
   const { eventoImpulsoId } = useParams();
 
-  const { evento: eventoImpulsionadoUnico, loading } = useBuscarEventoUnicoImpulsionado(eventoImpulsoId || "");
+  const { evento: eventoImpulsionadoUnico, loading } =
+    useBuscarEventoUnicoImpulsionado(eventoImpulsoId || "");
 
   // const { deletarEventoFetch } = useDeletarEvento();
   const navigate = useNavigate();
@@ -154,19 +155,20 @@ export function PaginaEventoUnicoImpulsionado() {
         <div className="lg:grid-cols-3 grid grid-cols-1 gap-6">
           <div className="lg:col-span-2 space-y-6">
             <Card>
-              <CardHeader>
-                <CardTitle className="text-3xl">
+              <CardHeader className="min-w-0">
+                <CardTitle className="min-w-0 w-full text-2xl md:text-3xl break-words whitespace-normal [overflow-wrap:anywhere]">
                   {eventoImpulsionadoUnico?.evento?.titulo}
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="line-clamp-1 break-words">
                   {eventoImpulsionadoUnico?.evento?.categoriaEvento.titulo ||
                     "Categoria não especificada"}
                 </CardDescription>
               </CardHeader>
+
               <CardContent>
                 {eventoImpulsionadoUnico?.evento?.descricao ? (
-                  <p className="text-base leading-relaxed whitespace-pre-wrap">
-                    {eventoImpulsionadoUnico?.evento.descricao}
+                  <p className="line-clamp-4 text-base leading-relaxed break-words whitespace-pre-wrap">
+                    {eventoImpulsionadoUnico?.evento?.descricao}
                   </p>
                 ) : (
                   <p className="text-muted-foreground italic">

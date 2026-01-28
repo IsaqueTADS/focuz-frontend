@@ -160,16 +160,19 @@ export function PaginaEventoUnico() {
         <div className="lg:grid-cols-3 grid grid-cols-1 gap-6">
           <div className="lg:col-span-2 space-y-6">
             <Card>
-              <CardHeader>
-                <CardTitle className="text-3xl">{evento?.titulo}</CardTitle>
-                <CardDescription>
+              <CardHeader className="min-w-0">
+                <CardTitle className="min-w-0 w-full text-2xl md:text-3xl break-words whitespace-normal [overflow-wrap:anywhere]">
+                  {evento?.titulo}
+                </CardTitle>
+                <CardDescription className="line-clamp-1 break-words">
                   {evento?.categoriaEvento.titulo ||
                     "Categoria não especificada"}
                 </CardDescription>
               </CardHeader>
+
               <CardContent>
                 {evento?.descricao ? (
-                  <p className="text-base leading-relaxed whitespace-pre-wrap">
+                  <p className="line-clamp-4 text-base leading-relaxed break-words whitespace-pre-wrap">
                     {evento.descricao}
                   </p>
                 ) : (
@@ -179,6 +182,7 @@ export function PaginaEventoUnico() {
                 )}
               </CardContent>
             </Card>
+
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">

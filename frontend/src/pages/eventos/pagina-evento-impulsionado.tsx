@@ -38,10 +38,10 @@ export function PaginaEventoImpulsionado() {
 
   return (
     <section className="flex flex-col gap-0 p-2">
-      <nav className="max-w-7xl flex flex-wrap justify-between w-full mx-auto space-y-6">
+      <nav className="max-w-7xl ">
         <TabsNavegacao
           abas={abas}
-          className="md:mb-6 flex mb-4"
+          className="md:mb-6 flex mb-4 w-auto h-auto"
           tabsListClassName="!flex !flex-warap  !h-auto  "
         />
       </nav>
