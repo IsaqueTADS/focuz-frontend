@@ -11,7 +11,8 @@ interface IUseEventosImpulsionado {
 }
 
 export function useBuscarEventoUnicoImpulsionado(
-  eventoId: string
+  eventoId: string,
+  contarAcessos: boolean
 ): IUseEventosImpulsionado {
   const [evento, setEvento] = React.useState<EventoImpulsionado | null>(null);
   const [loading, setLoading] = React.useState(false);
@@ -24,7 +25,11 @@ export function useBuscarEventoUnicoImpulsionado(
       try {
         setLoading(true);
 
-        const data = await buscarEventoUnicoImpulsionado(eventoId);
+        const data = await buscarEventoUnicoImpulsionado(
+          contarAcessos,
+          eventoId,
+          controller.signal
+        );
 
         setEvento(data);
         setError(null);
@@ -43,7 +48,7 @@ export function useBuscarEventoUnicoImpulsionado(
     return () => {
       controller.abort();
     };
-  }, [eventoId]);
+  }, [eventoId, contarAcessos]);
 
   return { loading, evento, error };
 }

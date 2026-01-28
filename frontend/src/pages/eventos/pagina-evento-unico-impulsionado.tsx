@@ -40,7 +40,7 @@ export function PaginaEventoUnicoImpulsionado() {
   const { eventoImpulsoId } = useParams();
 
   const { evento: eventoImpulsionadoUnico, loading } =
-    useBuscarEventoUnicoImpulsionado(eventoImpulsoId || "");
+    useBuscarEventoUnicoImpulsionado(eventoImpulsoId || "", true);
 
   // const { deletarEventoFetch } = useDeletarEvento();
   const navigate = useNavigate();

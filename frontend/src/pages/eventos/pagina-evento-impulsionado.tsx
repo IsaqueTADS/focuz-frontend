@@ -8,7 +8,8 @@ export function PaginaEventoImpulsionado() {
   const { eventoImpulsoId } = useParams();
 
   const { evento: eventoImpulsionadoUnico } = useBuscarEventoUnicoImpulsionado(
-    eventoImpulsoId || ""
+    eventoImpulsoId || "",
+    false
   );
   const { data } = useUsuario();
 
@@ -30,7 +31,9 @@ export function PaginaEventoImpulsionado() {
       rotaAtiva: `/eventos/impulsionado/unico/${eventoImpulsoId}/evento/${eventoImpulsionadoUnico?.evento.id}/info`,
       para: `/eventos/impulsionado/unico/${eventoImpulsoId}/evento/${eventoImpulsionadoUnico?.evento.id}/info`,
       label: "Banner Impulso",
-      mostrar: !!(data && data.id === eventoImpulsionadoUnico?.evento.usuario_id) ,
+      mostrar: !!(
+        data && data.id === eventoImpulsionadoUnico?.evento.usuario_id
+      ),
     },
   ];
 
@@ -41,7 +44,7 @@ export function PaginaEventoImpulsionado() {
       <nav className="max-w-7xl ">
         <TabsNavegacao
           abas={abas}
-          className="md:mb-6 flex mb-4 w-auto h-auto"
+          className="md:mb-6 flex w-auto h-auto mb-4"
           tabsListClassName="!flex !flex-warap  !h-auto  "
         />
       </nav>
