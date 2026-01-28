@@ -1,5 +1,6 @@
 import Autoplay from "embla-carousel-autoplay";
 import React from "react";
+import { Link } from "react-router-dom";
 
 import type { EventoImpulsionado } from "@/@types/eventos";
 import {
@@ -39,7 +40,7 @@ const BannerSlide = ({
     return Autoplay({
       delay: intervalo,
       stopOnInteraction: true,
-      stopOnMouseEnter: true,
+      stopOnMouseEnter: false,
     });
   }, [autoplay, intervalo]);
 
@@ -59,20 +60,20 @@ const BannerSlide = ({
       <CarouselContent className="md:-ml-4 -ml-2">
         {eventos.map((evento, indice) => (
           <CarouselItem key={evento.id} className="md:pl-4 pl-2">
-            <div
-              className={`relative w-full overflow-hidden rounded-2xl md:rounded-3xl ${
-                classesProporcoesAspecto[proporcaoAspecto]
-              } group`}
-            >
-              <img
-                src={evento.banner_url}
-                alt={evento.evento.titulo || `Banner ${indice + 1}`}
-                className="group-hover:scale-105 object-cover w-full h-full transition-transform duration-700 ease-out"
-                loading={indice === 0 ? "eager" : "lazy"}
-              />
+            <Link to={`/eventos/${evento.evento.id}`}>
+              <div
+                className={`relative w-full overflow-hidden rounded-2xl md:rounded-3xl ${classesProporcoesAspecto[proporcaoAspecto]} group`}
+              >
+                <img
+                  src={evento.banner_url}
+                  alt={evento.evento.titulo || `Banner ${indice + 1}`}
+                  className="group-hover:scale-105 object-cover w-full h-full transition-transform duration-700 ease-out"
+                  loading={indice === 0 ? "eager" : "lazy"}
+                />
 
-              <div className="bg-linear-to-t from-black/20 to-transparent group-hover:opacity-100 absolute inset-0 transition-opacity duration-300 opacity-0" />
-            </div>
+                <div className="bg-linear-to-t from-black/20 to-transparent group-hover:opacity-100 absolute inset-0 transition-opacity duration-300 opacity-0" />
+              </div>
+            </Link>
           </CarouselItem>
         ))}
       </CarouselContent>

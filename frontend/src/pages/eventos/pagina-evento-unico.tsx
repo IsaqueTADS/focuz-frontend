@@ -142,11 +142,19 @@ export function PaginaEventoUnico() {
             alt={evento?.titulo}
             className="object-cover w-full h-full"
           />
-          {evento?.is_evento_pago && (
-            <div className="top-4 right-4 absolute px-4 py-2 text-sm font-semibold text-white bg-green-500 rounded-full shadow-lg">
-              Evento Pago
-            </div>
-          )}
+          <div className=" top-4 right-4 md:flex-col absolute flex flex-row gap-2">
+            {evento?.is_evento_pago && (
+              <div className="md:px-4 md:py-2 md:text-sm px-3 py-1 text-xs font-semibold text-white bg-green-500 rounded-full shadow-lg">
+                Evento Pago
+              </div>
+            )}
+
+            {evento?.is_impulsonado && (
+              <div className="md:px-4 md:py-2 md:text-sm px-3 py-1 text-xs font-semibold text-white bg-purple-600 rounded-full shadow-lg">
+                Evento Impulsionado
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="lg:grid-cols-3 grid grid-cols-1 gap-6">
