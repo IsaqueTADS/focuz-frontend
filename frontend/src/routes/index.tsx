@@ -8,7 +8,9 @@ import { PaginaImpulsarEvento } from "@/pages/eventos/impulsos/pagina-impulsiona
 import { PaginaCriarEvento } from "@/pages/eventos/pagina-criar-evento";
 import { PaginaEditarEvento } from "@/pages/eventos/pagina-editar-evento";
 import { PaginaEvento } from "@/pages/eventos/pagina-evento";
+import { PaginaEventoImpulsionado } from "@/pages/eventos/pagina-evento-impulsionado";
 import { PaginaEventoUnico } from "@/pages/eventos/pagina-evento-unico";
+import { PaginaEventoUnicoImpulsionado } from "@/pages/eventos/pagina-evento-unico-impulsionado";
 import { PaginaEventoPrincipal } from "@/pages/eventos/pagina-eventos-principal";
 import { PaginaMapaEventoUnico } from "@/pages/eventos/pagina-mapa-evento-unico";
 import { PaginaPrincipal } from "@/pages/home/pagina-principal";
@@ -82,7 +84,13 @@ export function AppRoutes() {
             <Route path="mapa" element={<PaginaMapaEventoUnico />} />
           </Route>
 
-          <Route></Route>
+          <Route
+            path="impulsionado/unico/:eventoImpulsoId"
+            element={<PaginaEventoImpulsionado />}
+          >
+            <Route index element={<PaginaEventoUnicoImpulsionado />} />
+            <Route path="evento/:eventoId/mapa" element={<PaginaMapaEventoUnico />} />
+          </Route>
 
           <Route
             path="criar"

@@ -39,7 +39,7 @@ const BannerSlide = ({
 
     return Autoplay({
       delay: intervalo,
-      stopOnInteraction: true,
+      stopOnInteraction: false,
       stopOnMouseEnter: false,
     });
   }, [autoplay, intervalo]);
@@ -60,7 +60,7 @@ const BannerSlide = ({
       <CarouselContent className="md:-ml-4 -ml-2">
         {eventos.map((evento, indice) => (
           <CarouselItem key={evento.id} className="md:pl-4 pl-2">
-            <Link to={`/eventos/${evento.evento.id}`}>
+            <Link to={`/eventos/impulsionado/unico/${evento.id}`}>
               <div
                 className={`relative w-full overflow-hidden rounded-2xl md:rounded-3xl ${classesProporcoesAspecto[proporcaoAspecto]} group`}
               >
