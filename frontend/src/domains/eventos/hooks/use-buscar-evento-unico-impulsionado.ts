@@ -1,3 +1,4 @@
+import { AxiosError } from "axios";
 import React from "react";
 
 import type { EventoImpulsionado } from "@/@types/eventos";
@@ -34,9 +35,8 @@ export function useBuscarEventoUnicoImpulsionado(
         setEvento(data);
         setError(null);
       } catch (err) {
-        console.log(err);
-        if (err instanceof Error && err.name !== "CanceledError") {
-          setError(err.message);
+        if (err instanceof AxiosError && err.name !== "CanceledError") {
+          setError(err.response?.data.error);
         }
       } finally {
         setLoading(false);

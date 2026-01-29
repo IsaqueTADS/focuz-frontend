@@ -1,5 +1,14 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Pagination,
   PaginationContent,
@@ -9,6 +18,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -24,6 +34,25 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useBuscarImpulsosUsuario } from "@/domains/usuarios/hooks/use-buscar-impulsos-usuario";
+import { cn } from "@/lib/utils";
+import { formartarData } from "@/utils/formatar-data";
+
+function formatarMoedaBRL(valor: unknown) {
+  const n = typeof valor === "number" ? valor : Number(valor);
+  if (Number.isNaN(n)) return "—";
+  return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function badgeStatus(status: string) {
+  const s = (status || "").toLowerCase();
+
+  if (s.includes("pago") || s.includes("aprov")) return "success";
+  if (s.includes("pend") || s.includes("aguard")) return "warning";
+  if (s.includes("cancel") || s.includes("reprov") || s.includes("falh"))
+    return "destructive";
+
+  return "secondary";
+}
 
 export function TabelaHistoricoEvento() {
   const [pagina, setPagina] = React.useState(1);
@@ -42,108 +71,226 @@ export function TabelaHistoricoEvento() {
     setPagina(novaPagina);
   }
 
+  const inicio = (paginaAtual - 1) * itensPorPagina + 1;
+  const fim = Math.min(
+    paginaAtual * itensPorPagina,
+    inicio - 1 + impulsos.length
+  );
+
   return (
-    <div className="space-y-4">
-      <div className="flex justify-end">
-        <select
-          value={itensPorPagina}
-          onChange={(e) => {
-            setPagina(1);
-            setItensPorPagina(Number(e.target.value));
-          }}
-          className="px-2 py-1 text-sm border rounded"
-        >
-          <option value={10}>10 por página</option>
-          <option value={30}>30 por página</option>
-          <option value={50}>50 por página</option>
-        </select>
-      </div>
+    <Card className="rounded-2xl shadow-sm">
+      <CardHeader className="gap-2">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <CardTitle>Histórico de impulsos</CardTitle>
+            <CardDescription>
+              Acompanhe status, método e valores dos seus impulsos.
+            </CardDescription>
+          </div>
 
-      <Table className="">
-        <TableCaption>Histórico de impulsos</TableCaption>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Evento</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Método de pagamento</TableHead>
-            <TableHead className="text-right">Valor</TableHead>
-          </TableRow>
-        </TableHeader>
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground">Itens:</span>
+            <select
+              value={itensPorPagina}
+              onChange={(e) => {
+                setPagina(1);
+                setItensPorPagina(Number(e.target.value));
+              }}
+              className="h-9 rounded-md border bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <option value={10}>10</option>
+              <option value={30}>30</option>
+              <option value={50}>50</option>
+            </select>
+          </div>
+        </div>
+      </CardHeader>
 
-        <TableBody>
-          {loading && (
-            <TableRow>
-              <TableCell colSpan={4} className="text-center">
-                Carregando registros...
-              </TableCell>
-            </TableRow>
-          )}
+      <CardContent className="space-y-4">
+        <div className="overflow-hidden rounded-xl border">
+          <Table>
+            <TableCaption className="sr-only">
+              Histórico de impulsos
+            </TableCaption>
 
-          {!loading && impulsos.length === 0 && (
-            <TableRow>
-              <TableCell colSpan={4} className="text-center">
-                Nenhum registro encontrado
-              </TableCell>
-            </TableRow>
-          )}
+            <TableHeader>
+              <TableRow className="bg-muted/40 hover:bg-muted/40">
+                <TableHead className="w-[45%]">Evento</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Método</TableHead>
+                <TableHead className="text-right">Valor</TableHead>
+                <TableHead className="text-right">Data</TableHead>
+              </TableRow>
+            </TableHeader>
 
-          {impulsos.map((impulso) => (
-            <TableRow key={impulso.id}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <TableCell className=" max-w-55 whitespace-nowrap font-medium truncate cursor-pointer">
-                    {impulso.evento.titulo}
+            <TableBody>
+              {loading &&
+                Array.from({ length: 6 }).map((_, i) => (
+                  <TableRow key={i} className="hover:bg-transparent">
+                    <TableCell>
+                      <Skeleton className="h-4 w-[70%]" />
+                    </TableCell>
+                    <TableCell>
+                      <Skeleton className="h-4 w-24" />
+                    </TableCell>
+                    <TableCell>
+                      <Skeleton className="h-4 w-28" />
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <Skeleton className="ml-auto h-4 w-24" />
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <Skeleton className="ml-auto h-4 w-28" />
+                    </TableCell>
+                  </TableRow>
+                ))}
+
+              {!loading && impulsos.length === 0 && (
+                <TableRow>
+                  <TableCell colSpan={5} className="py-10 text-center">
+                    <div className="space-y-1">
+                      <p className="text-sm font-medium">
+                        Nenhum registro encontrado
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        Quando você impulsionar eventos, eles vão aparecer aqui.
+                      </p>
+                    </div>
                   </TableCell>
-                </TooltipTrigger>
-                <TooltipContent>{impulso.evento.titulo}</TooltipContent>
-              </Tooltip>
+                </TableRow>
+              )}
 
-              <TableCell>{impulso.status_pagamento}</TableCell>
-              <TableCell>{impulso.metodo_pagamento}</TableCell>
-              <TableCell className="text-right">
-                {impulso.valor_total}
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-      <Pagination className="mt-5">
-        <PaginationContent>
-          <PaginationItem>
-            <PaginationPrevious onClick={() => irParaPagina(paginaAtual - 1)}>
-              Anterior
-            </PaginationPrevious>
-          </PaginationItem>
-
-          {Array.from({ length: totalPaginas })
-            .slice(0, 5)
-            .map((_, index) => {
-              const numeroPagina = index + 1;
-              return (
-                <PaginationItem key={numeroPagina}>
-                  <PaginationLink
-                    isActive={numeroPagina === paginaAtual}
-                    onClick={() => irParaPagina(numeroPagina)}
+              {!loading &&
+                impulsos.map((impulso) => (
+                  <TableRow
+                    key={impulso.id}
+                    className="transition-colors hover:bg-muted/40"
                   >
-                    {numeroPagina}
-                  </PaginationLink>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <TableCell className="max-w-0 cursor-pointer font-medium">
+                          <Link
+                            to={`/eventos/impulsionado/unico/${impulso.id}/evento/${impulso.evento.id}/info`}
+                            className="block truncate hover:underline"
+                          >
+                            {impulso.evento.titulo}
+                          </Link>
+                        </TableCell>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-xs">
+                        {impulso.evento.titulo}
+                      </TooltipContent>
+                    </Tooltip>
+
+                    <TableCell>
+                      <Badge
+                        variant={
+                          badgeStatus(String(impulso.status_pagamento)) as any
+                        }
+                        className={cn(
+                          "capitalize",
+                          badgeStatus(String(impulso.status_pagamento)) ===
+                            "success" &&
+                            "bg-emerald-600 text-white hover:bg-emerald-600/90"
+                        )}
+                      >
+                        {String(impulso.status_pagamento)}
+                      </Badge>
+                    </TableCell>
+
+                    <TableCell className="text-muted-foreground">
+                      {String(impulso.metodo_pagamento)}
+                    </TableCell>
+
+                    <TableCell className="tabular-nums text-right">
+                      {formatarMoedaBRL(impulso.valor_total)}
+                    </TableCell>
+
+                    <TableCell className="tabular-nums text-right text-muted-foreground">
+                      {formartarData(impulso.criado_em)}
+                    </TableCell>
+                  </TableRow>
+                ))}
+            </TableBody>
+          </Table>
+        </div>
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted-foreground">
+            {loading || impulsos.length === 0 ? (
+              "—"
+            ) : (
+              <>
+                Mostrando{" "}
+                <span className="font-medium text-foreground">{inicio}</span>–
+                <span className="font-medium text-foreground">{fim}</span>
+                {temMais || totalPaginas > 1 ? (
+                  <>
+                    {" "}
+                    • página{" "}
+                    <span className="font-medium text-foreground">
+                      {paginaAtual}
+                    </span>{" "}
+                    de{" "}
+                    <span className="font-medium text-foreground">
+                      {totalPaginas}
+                    </span>
+                  </>
+                ) : null}
+              </>
+            )}
+          </p>
+
+          <Pagination>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious
+                  onClick={() => irParaPagina(paginaAtual - 1)}
+                  className={cn(
+                    paginaAtual <= 1 && "pointer-events-none opacity-50"
+                  )}
+                >
+                  Anterior
+                </PaginationPrevious>
+              </PaginationItem>
+
+              {Array.from({ length: totalPaginas })
+                .slice(0, 5)
+                .map((_, index) => {
+                  const numeroPagina = index + 1;
+                  return (
+                    <PaginationItem key={numeroPagina}>
+                      <PaginationLink
+                        isActive={numeroPagina === paginaAtual}
+                        onClick={() => irParaPagina(numeroPagina)}
+                      >
+                        {numeroPagina}
+                      </PaginationLink>
+                    </PaginationItem>
+                  );
+                })}
+
+              {totalPaginas > 5 && (
+                <PaginationItem>
+                  <PaginationEllipsis />
                 </PaginationItem>
-              );
-            })}
+              )}
 
-          {totalPaginas > 5 && (
-            <PaginationItem>
-              <PaginationEllipsis />
-            </PaginationItem>
-          )}
-
-          <PaginationItem>
-            <PaginationNext onClick={() => irParaPagina(paginaAtual + 1)}>
-              Próxima
-            </PaginationNext>
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>
-    </div>
+              <PaginationItem>
+                <PaginationNext
+                  onClick={() => irParaPagina(paginaAtual + 1)}
+                  className={cn(
+                    paginaAtual >= totalPaginas &&
+                      "pointer-events-none opacity-50"
+                  )}
+                >
+                  Próxima
+                </PaginationNext>
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
