@@ -30,7 +30,7 @@ export function ConfigUsuarioConta() {
   const senhaAntiga = useForm("obrigatorio");
   const novaSenha = useForm("senha");
 
-  const { atualizarSenha, error, loading } = useAtualizarSenha();
+  const { atualizarSenha, error } = useAtualizarSenha();
 
   function lidarAtualizarSenha() {
     if (senhaAntiga.validate() && novaSenha.validate()) {

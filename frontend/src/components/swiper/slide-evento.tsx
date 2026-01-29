@@ -2,7 +2,6 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "./slide-evento.css";
 
-import React from "react";
 import { Autoplay, Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 

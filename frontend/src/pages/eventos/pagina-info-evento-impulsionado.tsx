@@ -34,7 +34,7 @@ export function PaginaInfoEventoImpulsionado() {
     <div className="max-w-7xl container px-4 py-8 mx-auto">
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 card-hover">
             {eventoImpulsionadoUnico?.evento?.usuario.foto_url ? (
               <img
                 src={eventoImpulsionadoUnico?.evento.usuario.foto_url}
@@ -71,7 +71,7 @@ export function PaginaInfoEventoImpulsionado() {
             )}
         </div>
 
-        <div className="h-72 md:h-96 rounded-xl relative w-full overflow-hidden shadow-lg">
+        <div className="h-72 md:h-96 rounded-xl relative w-full overflow-hidden shadow-lg card-hover-1">
           <img
             src={eventoImpulsionadoUnico?.banner_url}
             alt={eventoImpulsionadoUnico?.evento?.titulo}
@@ -94,7 +94,7 @@ export function PaginaInfoEventoImpulsionado() {
         </div>
 
         <div className="grid min-w-0 grid-cols-1 gap-6">
-          <Card className="min-w-0">
+          <Card className="min-w-0 card-hover-1">
             <CardHeader className="min-w-0">
               <div className="flex flex-col min-w-0 gap-3">
                 <div className="min-w-0">

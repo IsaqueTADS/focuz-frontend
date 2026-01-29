@@ -76,7 +76,7 @@ export function PaginaEventoUnico() {
     <div className="max-w-7xl container px-4 py-8 mx-auto">
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 card-hover">
             {evento?.usuario.foto_url ? (
               <img
                 src={evento.usuario.foto_url}
@@ -161,10 +161,10 @@ export function PaginaEventoUnico() {
           <div className="lg:col-span-2 space-y-6">
             <Card className="card-hover">
               <CardHeader className="min-w-0">
-                <CardTitle className="min-w-0 w-full text-2xl md:text-3xl break-words whitespace-normal [overflow-wrap:anywhere]">
+                <CardTitle className="min-w-0 w-full text-2xl md:text-3xl wrap-break-word whitespace-normal ">
                   {evento?.titulo}
                 </CardTitle>
-                <CardDescription className="line-clamp-1 break-words">
+                <CardDescription className="line-clamp-1 wrap-break-word">
                   {evento?.categoriaEvento.titulo ||
                     "Categoria não especificada"}
                 </CardDescription>
@@ -172,7 +172,7 @@ export function PaginaEventoUnico() {
 
               <CardContent>
                 {evento?.descricao ? (
-                  <p className="line-clamp-4 text-base leading-relaxed break-words whitespace-pre-wrap">
+                  <p className="line-clamp-4 text-base leading-relaxed wrap-break-word whitespace-pre-wrap">
                     {evento.descricao}
                   </p>
                 ) : (

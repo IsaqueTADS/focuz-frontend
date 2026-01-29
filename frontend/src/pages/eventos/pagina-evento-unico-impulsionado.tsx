@@ -43,7 +43,7 @@ export function PaginaEventoUnicoImpulsionado() {
     useBuscarEventoUnicoImpulsionado(eventoImpulsoId || "", true);
 
   // const { deletarEventoFetch } = useDeletarEvento();
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const formatarData = (data: string) => {
     return new Date(data).toLocaleDateString("pt-BR", {
@@ -66,7 +66,7 @@ export function PaginaEventoUnicoImpulsionado() {
     <div className="max-w-7xl container px-4 py-8 mx-auto">
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="card-hover flex items-center gap-3">
             {eventoImpulsionadoUnico?.evento?.usuario.foto_url ? (
               <img
                 src={eventoImpulsionadoUnico?.evento.usuario.foto_url}
@@ -131,7 +131,7 @@ export function PaginaEventoUnicoImpulsionado() {
             )}
         </div>
 
-        <div className="h-72 md:h-96 rounded-xl relative w-full overflow-hidden shadow-lg">
+        <div className="h-72 md:h-96 rounded-xl card-hover relative w-full overflow-hidden shadow-lg">
           <img
             src={eventoImpulsionadoUnico?.evento?.banner_evento_url}
             alt={eventoImpulsionadoUnico?.evento?.titulo}
@@ -154,12 +154,12 @@ export function PaginaEventoUnicoImpulsionado() {
 
         <div className="lg:grid-cols-3 grid grid-cols-1 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <Card>
+            <Card className="card-hover">
               <CardHeader className="min-w-0">
-                <CardTitle className="min-w-0 w-full text-2xl md:text-3xl break-words whitespace-normal [overflow-wrap:anywhere]">
+                <CardTitle className="md:text-3xl wrap-break-word w-full min-w-0 text-2xl whitespace-normal">
                   {eventoImpulsionadoUnico?.evento?.titulo}
                 </CardTitle>
-                <CardDescription className="line-clamp-1 break-words">
+                <CardDescription className="line-clamp-1 wrap-break-word">
                   {eventoImpulsionadoUnico?.evento?.categoriaEvento.titulo ||
                     "Categoria não especificada"}
                 </CardDescription>
@@ -167,7 +167,7 @@ export function PaginaEventoUnicoImpulsionado() {
 
               <CardContent>
                 {eventoImpulsionadoUnico?.evento?.descricao ? (
-                  <p className="line-clamp-4 text-base leading-relaxed break-words whitespace-pre-wrap">
+                  <p className="line-clamp-4 wrap-break-word text-base leading-relaxed whitespace-pre-wrap">
                     {eventoImpulsionadoUnico?.evento?.descricao}
                   </p>
                 ) : (
@@ -177,7 +177,7 @@ export function PaginaEventoUnicoImpulsionado() {
                 )}
               </CardContent>
             </Card>
-            <Card>
+            <Card className="card-hover">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Calendar className="text-primary w-5 h-5" />
@@ -241,7 +241,7 @@ export function PaginaEventoUnicoImpulsionado() {
           </div>
 
           <div className="space-y-6">
-            <Card>
+            <Card className="card-hover">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <MapPin className="text-primary w-5 h-5" />
@@ -273,7 +273,7 @@ export function PaginaEventoUnicoImpulsionado() {
                 </div>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="card-hover">
               <CardHeader>
                 <CardTitle>Informações de Contato</CardTitle>
                 <CardDescription>
