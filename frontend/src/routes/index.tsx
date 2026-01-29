@@ -96,7 +96,11 @@ export function AppRoutes() {
             />
             <Route
               path="evento/:eventoId/info"
-              element={<PaginaInfoEventoImpulsionado />}
+              element={
+                <ProtectRoute>
+                  <PaginaInfoEventoImpulsionado />
+                </ProtectRoute>
+              }
             />
           </Route>
 

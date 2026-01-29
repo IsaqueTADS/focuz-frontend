@@ -1,10 +1,9 @@
 import {
   IconCreditCard,
-  IconDashboard,
   IconListDetails,
   IconSettings,
 } from "@tabler/icons-react";
-import { CalendarPlus, User } from "lucide-react";
+import { CalendarPlus, House, User } from "lucide-react";
 import * as React from "react";
 
 import { NavMain } from "@/components/nav-main";
@@ -33,7 +32,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {
         title: "Home",
         url: "/",
-        icon: IconDashboard,
+        icon: House,
       },
       {
         title: "Eventos",
@@ -45,7 +44,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {
         title: "Meus Impulsos",
         url: "/perfil/historico/impulsos",
-        icon:  IconCreditCard ,
+        icon: IconCreditCard,
       },
       {
         title: "Configurações",
