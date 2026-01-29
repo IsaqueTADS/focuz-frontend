@@ -20,29 +20,68 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export function GraficoAcessosEventos({ eventos }: PropsGraficoAcessosEventos) {
+  const eventosFormatados = eventos.map((evento) => ({
+    ...evento,
+    tituloOriginal: evento.titulo,
+    titulo:
+      evento.titulo.length > 20
+        ? evento.titulo.substring(0, 20) + "..."
+        : evento.titulo,
+  }));
+
+
+  const numEventos = eventosFormatados.length;
+  const alturaMinimaPorBarra = 80; 
+  const alturaCalculada = Math.max(
+    numEventos * alturaMinimaPorBarra,
+    300 
+  );
+
+
+  const barSize = 55;
+
   return (
-    <div className="h-85 md:min-h-90 md:mb-5 w-full">
-      <ChartContainer config={chartConfig} className=" w-full h-full">
-        <BarChart data={eventos} layout="vertical">
+    <div
+      className="bg-card w-full rounded-lg"
+      style={{ height: `${alturaCalculada}px` }}
+    >
+      <ChartContainer config={chartConfig} className="w-full h-full p-4">
+        <BarChart
+          data={eventosFormatados}
+          layout="vertical"
+          margin={{ top: 5, right: 20, left: 10, bottom: 5 }}
+        >
           <XAxis
             type="number"
             tickLine={false}
             axisLine={false}
-            tickMargin={7}
+            tickMargin={8}
+            tick={{ fontSize: 12 }}
           />
           <YAxis
             type="category"
             dataKey="titulo"
             tickLine={false}
             axisLine={false}
-            tickMargin={7}
-            width={100}
+            tickMargin={10}
+            width={150}
+            tick={{ fontSize: 12 }}
+            interval={0}
           />
           <ChartTooltip
             cursor={false}
             content={
               <ChartTooltipContent
-                labelFormatter={(_, payload) => payload?.[0]?.payload?.titulo}
+                labelFormatter={(_, payload) => {
+                  const titulo =
+                    payload?.[0]?.payload?.tituloOriginal ||
+                    payload?.[0]?.payload?.titulo;
+                  return (
+                    <div className="max-w-xs">
+                      <p className="wrap-break-word font-semibold">{titulo}</p>
+                    </div>
+                  );
+                }}
               />
             }
           />
@@ -50,8 +89,8 @@ export function GraficoAcessosEventos({ eventos }: PropsGraficoAcessosEventos) {
           <Bar
             dataKey="acessos"
             fill="var(--color-acessos)"
-            radius={5}
-            barSize={70}
+            radius={[0, 6, 6, 0]}
+            barSize={barSize}
           />
         </BarChart>
       </ChartContainer>
