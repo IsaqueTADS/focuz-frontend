@@ -1,16 +1,22 @@
-import { Outlet, useParams } from "react-router-dom";
+import { Link, Outlet, useParams } from "react-router-dom";
 
 import { TabsNavegacao } from "@/components/tabs-navegacao";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { useUsuario } from "@/contexts/usuario-context";
 import { useBuscarEventoUnicoImpulsionado } from "@/domains/eventos/hooks/use-buscar-evento-unico-impulsionado";
+import Loading from "@/helpers/loading";
 
 export function PaginaEventoImpulsionado() {
   const { eventoImpulsoId } = useParams();
 
-  const { evento: eventoImpulsionadoUnico } = useBuscarEventoUnicoImpulsionado(
-    eventoImpulsoId || "",
-    false
-  );
+  const { evento: eventoImpulsionadoUnico, loading } =
+    useBuscarEventoUnicoImpulsionado(eventoImpulsoId || "", false);
   const { data } = useUsuario();
 
   const abas = [
@@ -36,8 +42,28 @@ export function PaginaEventoImpulsionado() {
       ),
     },
   ];
+  if (loading) return <Loading />;
+  if (!eventoImpulsionadoUnico) {
+    return (
+      <div className="max-w-7xl container px-4 py-8 mx-auto">
+        <Card className="card-hover-1">
+          <CardHeader>
+            <CardTitle>Nenhum evento impulsionado encontrado</CardTitle>
+            <CardDescription>
+              Esse impulsionamento não existe, pode ter sido removido, expirado
+              ou o link está incorreto.
+            </CardDescription>
 
-  if (!eventoImpulsionadoUnico) return null;
+            <div className="flex gap-2 pt-4">
+              <Button asChild variant="secondary" size="sm">
+                <Link to="/eventos">Voltar para eventos</Link>
+              </Button>
+            </div>
+          </CardHeader>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <section className="flex flex-col gap-0 p-2">

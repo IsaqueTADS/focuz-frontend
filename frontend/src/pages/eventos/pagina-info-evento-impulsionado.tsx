@@ -28,12 +28,30 @@ export function PaginaInfoEventoImpulsionado() {
     });
   };
 
-  if (!eventoImpulsoId || loading || !eventoImpulsionadoUnico)
-    return <PaginaEventoUnicoSkeleton />;
+  // 1) URL inválida (sem id)
+  if (!eventoImpulsoId) {
+    return (
+      <div className="max-w-7xl container px-4 py-8 mx-auto">
+        <Card className="card-hover-1">
+          <CardHeader>
+            <CardTitle>Impulso inválido</CardTitle>
+            <CardDescription>
+              Não foi possível identificar o impulso na URL.
+            </CardDescription>
+          </CardHeader>
+        </Card>
+      </div>
+    );
+  }
+
+  // 2) Carregando
+  if (loading) return <PaginaEventoUnicoSkeleton />;
+
+  // 3) Carregou e não achou nada
 
   return (
     <>
-      {eventoImpulsionadoUnico ? (
+      {eventoImpulsionadoUnico && (
         <div className="max-w-7xl container px-4 py-8 mx-auto">
           <div className="space-y-6">
             <div className="flex items-center justify-between">
@@ -145,8 +163,6 @@ export function PaginaInfoEventoImpulsionado() {
             </div>
           </div>
         </div>
-      ) : (
-        <div>Nenhum evento econtrado</div>
       )}
     </>
   );
