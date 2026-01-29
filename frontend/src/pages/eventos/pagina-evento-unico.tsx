@@ -105,7 +105,7 @@ export function PaginaEventoUnico() {
 
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button variant="destructive" size="sm">
+                  <Button variant="destructive" size="sm" disabled={evento.is_impulsonado}>
                     <Trash className="w-4 h-4 mr-2" />
                     <span className="sm:inline hidden">Deletar</span>
                   </Button>

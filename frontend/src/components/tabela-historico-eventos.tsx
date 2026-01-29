@@ -189,7 +189,7 @@ export function TabelaHistoricoEvento() {
                     <TableRow key={impulso.id} className="hover:bg-muted/40">
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <TableCell className="max-w-0 font-medium truncate">
+                          <TableCell className=" font-medium truncate">
                             <Link
                               to={`/eventos/impulsionado/unico/${impulso.id}/evento/${impulso.evento.id}/info`}
                               className="hover:underline"
