@@ -26,6 +26,7 @@ export function PaginaEvento() {
       para: `/eventos/${eventoId}/mapa`,
       label: "Mapa Endereço",
     },
+    
   ];
 
   if (!evento) return null;

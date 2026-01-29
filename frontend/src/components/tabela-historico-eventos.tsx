@@ -35,7 +35,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useBuscarImpulsosUsuario } from "@/domains/usuarios/hooks/use-buscar-impulsos-usuario";
 import { cn } from "@/lib/utils";
-import { formartarData } from "@/utils/formatar-data";
+import { formartarData, formatarDataHora } from "@/utils/formatar-data";
 
 function formatarMoedaBRL(valor: unknown) {
   const n = typeof valor === "number" ? valor : Number(valor);
@@ -43,15 +43,29 @@ function formatarMoedaBRL(valor: unknown) {
   return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
-function badgeStatus(status: string) {
+function badgeStatusPagamento(status: string) {
   const s = (status || "").toLowerCase();
-
   if (s.includes("pago") || s.includes("aprov")) return "success";
   if (s.includes("pend") || s.includes("aguard")) return "warning";
   if (s.includes("cancel") || s.includes("reprov") || s.includes("falh"))
     return "destructive";
-
   return "secondary";
+}
+
+function situacaoPorDataFim(dataFim: unknown) {
+  if (!dataFim) return { label: "—", variant: "secondary" as const };
+
+  const fim = new Date(String(dataFim));
+  if (Number.isNaN(fim.getTime()))
+    return { label: "—", variant: "secondary" as const };
+
+  const agora = new Date();
+
+  if (fim.getTime() >= agora.getTime()) {
+    return { label: "Ativo", variant: "success" as const };
+  }
+
+  return { label: "Expirado", variant: "destructive" as const };
 }
 
 export function TabelaHistoricoEvento() {
@@ -71,11 +85,14 @@ export function TabelaHistoricoEvento() {
     setPagina(novaPagina);
   }
 
-  const inicio = (paginaAtual - 1) * itensPorPagina + 1;
-  const fim = Math.min(
+  const inicioLista = (paginaAtual - 1) * itensPorPagina + 1;
+  const fimLista = Math.min(
     paginaAtual * itensPorPagina,
-    inicio - 1 + impulsos.length
+    inicioLista - 1 + impulsos.length
   );
+
+  // agora são 8 colunas
+  const COLS = 8;
 
   return (
     <Card className="rounded-2xl shadow-sm">
@@ -84,7 +101,7 @@ export function TabelaHistoricoEvento() {
           <div className="space-y-1">
             <CardTitle>Histórico de impulsos</CardTitle>
             <CardDescription>
-              Acompanhe status, método e valores dos seus impulsos.
+              Acompanhe status, método, valores e datas dos seus impulsos.
             </CardDescription>
           </div>
 
@@ -115,11 +132,14 @@ export function TabelaHistoricoEvento() {
 
             <TableHeader>
               <TableRow className="bg-muted/40 hover:bg-muted/40">
-                <TableHead className="w-[45%]">Evento</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Método</TableHead>
-                <TableHead className="text-right">Valor</TableHead>
-                <TableHead className="text-right">Data</TableHead>
+                <TableHead className="w-[28%]">Evento</TableHead>
+                <TableHead className="w-[12%]">Pagamento</TableHead>
+                <TableHead className="w-[12%]">Método</TableHead>
+                <TableHead className="w-[10%] text-right">Valor</TableHead>
+                <TableHead className="w-[10%] text-right">Início</TableHead>
+                <TableHead className="w-[10%] text-right">Fim</TableHead>
+                <TableHead className="w-[10%]">Situação</TableHead>
+                <TableHead className="w-[8%] text-right">Criado em</TableHead>
               </TableRow>
             </TableHeader>
 
@@ -142,12 +162,21 @@ export function TabelaHistoricoEvento() {
                     <TableCell className="text-right">
                       <Skeleton className="ml-auto h-4 w-28" />
                     </TableCell>
+                    <TableCell className="text-right">
+                      <Skeleton className="ml-auto h-4 w-28" />
+                    </TableCell>
+                    <TableCell>
+                      <Skeleton className="h-4 w-20" />
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <Skeleton className="ml-auto h-4 w-24" />
+                    </TableCell>
                   </TableRow>
                 ))}
 
               {!loading && impulsos.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={5} className="py-10 text-center">
+                  <TableCell colSpan={COLS} className="py-10 text-center">
                     <div className="space-y-1">
                       <p className="text-sm font-medium">
                         Nenhum registro encontrado
@@ -161,56 +190,83 @@ export function TabelaHistoricoEvento() {
               )}
 
               {!loading &&
-                impulsos.map((impulso) => (
-                  <TableRow
-                    key={impulso.id}
-                    className="transition-colors hover:bg-muted/40"
-                  >
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <TableCell className="max-w-0 cursor-pointer font-medium">
-                          <Link
-                            to={`/eventos/impulsionado/unico/${impulso.id}/evento/${impulso.evento.id}/info`}
-                            className="block truncate hover:underline"
-                          >
-                            {impulso.evento.titulo}
-                          </Link>
-                        </TableCell>
-                      </TooltipTrigger>
-                      <TooltipContent className="max-w-xs">
-                        {impulso.evento.titulo}
-                      </TooltipContent>
-                    </Tooltip>
+                impulsos.map((impulso) => {
+                  const situacao = situacaoPorDataFim(impulso.data_hora_fim);
 
-                    <TableCell>
-                      <Badge
-                        variant={
-                          badgeStatus(String(impulso.status_pagamento)) as any
-                        }
-                        className={cn(
-                          "capitalize",
-                          badgeStatus(String(impulso.status_pagamento)) ===
-                            "success" &&
-                            "bg-emerald-600 text-white hover:bg-emerald-600/90"
-                        )}
-                      >
-                        {String(impulso.status_pagamento)}
-                      </Badge>
-                    </TableCell>
+                  return (
+                    <TableRow
+                      key={impulso.id}
+                      className="transition-colors hover:bg-muted/40"
+                    >
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <TableCell className="max-w-0 cursor-pointer font-medium">
+                            <Link
+                              to={`/eventos/impulsionado/unico/${impulso.id}/evento/${impulso.evento.id}/info`}
+                              className="block truncate hover:underline"
+                            >
+                              {impulso.evento.titulo}
+                            </Link>
+                          </TableCell>
+                        </TooltipTrigger>
+                        <TooltipContent className="max-w-xs">
+                          {impulso.evento.titulo}
+                        </TooltipContent>
+                      </Tooltip>
 
-                    <TableCell className="text-muted-foreground">
-                      {String(impulso.metodo_pagamento)}
-                    </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            badgeStatusPagamento(
+                              String(impulso.status_pagamento)
+                            ) as any
+                          }
+                          className={cn(
+                            "capitalize",
+                            badgeStatusPagamento(
+                              String(impulso.status_pagamento)
+                            ) === "success" &&
+                              "bg-emerald-600 text-white hover:bg-emerald-600/90"
+                          )}
+                        >
+                          {String(impulso.status_pagamento)}
+                        </Badge>
+                      </TableCell>
 
-                    <TableCell className="tabular-nums text-right">
-                      {formatarMoedaBRL(impulso.valor_total)}
-                    </TableCell>
+                      <TableCell className="text-muted-foreground">
+                        {String(impulso.metodo_pagamento)}
+                      </TableCell>
 
-                    <TableCell className="tabular-nums text-right text-muted-foreground">
-                      {formartarData(impulso.criado_em)}
-                    </TableCell>
-                  </TableRow>
-                ))}
+                      <TableCell className="tabular-nums text-right">
+                        {formatarMoedaBRL(impulso.valor_total)}
+                      </TableCell>
+
+                      <TableCell className="tabular-nums whitespace-nowrap text-right text-muted-foreground">
+                        {formatarDataHora(impulso.data_hora_inicio)}
+                      </TableCell>
+
+                      <TableCell className="tabular-nums whitespace-nowrap text-right text-muted-foreground">
+                        {formatarDataHora(impulso.data_hora_fim)}
+                      </TableCell>
+
+                      <TableCell>
+                        <Badge
+                          variant={situacao.variant as any}
+                          className={cn(
+                            situacao.variant === "success" &&
+                              "bg-emerald-600 text-white hover:bg-emerald-600/90"
+                          )}
+                        >
+                          {situacao.label}
+                        </Badge>
+                      </TableCell>
+
+                      <TableCell className="tabular-nums whitespace-nowrap text-right text-muted-foreground">
+                        {formartarData(impulso.criado_em)}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
             </TableBody>
           </Table>
         </div>
@@ -222,8 +278,9 @@ export function TabelaHistoricoEvento() {
             ) : (
               <>
                 Mostrando{" "}
-                <span className="font-medium text-foreground">{inicio}</span>–
-                <span className="font-medium text-foreground">{fim}</span>
+                <span className="font-medium text-foreground">{inicioLista}</span>
+                –
+                <span className="font-medium text-foreground">{fimLista}</span>
                 {temMais || totalPaginas > 1 ? (
                   <>
                     {" "}

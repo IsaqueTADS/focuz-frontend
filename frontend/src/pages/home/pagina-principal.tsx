@@ -43,7 +43,7 @@ export function PaginaPrincipal() {
   const { data: eventosMaisAcessados, loading: loadingEventosMaisAcessados } =
     useEventos({
       pagina: 1,
-      itemsPorPagina: 25,
+      itemsPorPagina: 20,
       maisAcessados: true,
       statusEvento: "agoraFuturo",
       setTemMais,
@@ -51,7 +51,7 @@ export function PaginaPrincipal() {
 
   const { data: eventosPagos, loading: loadingEventosPagos } = useEventos({
     pagina: 1,
-    itemsPorPagina: 25,
+    itemsPorPagina: 40,
     isPago: true,
     setTemMais,
   });
