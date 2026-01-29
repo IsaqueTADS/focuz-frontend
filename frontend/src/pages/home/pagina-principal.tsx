@@ -33,6 +33,7 @@ export function PaginaPrincipal() {
 
   const { data: eventosAgora, loading: loadingEventosAgora } = useEventos({
     pagina: 1,
+    itemsPorPagina: 25,
     statusEvento: "agora",
     setTemMais,
   });
@@ -42,6 +43,7 @@ export function PaginaPrincipal() {
   const { data: eventosMaisAcessados, loading: loadingEventosMaisAcessados } =
     useEventos({
       pagina: 1,
+      itemsPorPagina: 25,
       maisAcessados: true,
       statusEvento: "agoraFuturo",
       setTemMais,
@@ -49,12 +51,14 @@ export function PaginaPrincipal() {
 
   const { data: eventosPagos, loading: loadingEventosPagos } = useEventos({
     pagina: 1,
+    itemsPorPagina: 25,
     isPago: true,
     setTemMais,
   });
 
   const { data: eventosFuturos, loading: loadingEventosFuturos } = useEventos({
     pagina: 1,
+    itemsPorPagina: 25,
     statusEvento: "futuro",
     setTemMais,
   });
@@ -95,7 +99,7 @@ export function PaginaPrincipal() {
         </div>
 
         {eventosImpulsionados && eventosImpulsionados.length > 0 && (
-          <Card className="overflow-hidden border-2 ">
+          <Card className=" overflow-hidden border-2">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -212,7 +216,7 @@ export function PaginaPrincipal() {
               </Badge>
             </div>
             <div className="relative">
-              <SlideEvento eventos={eventosAgora} />
+              <SlideEvento eventos={eventosAgora} autoplay={true} />
             </div>
           </TabsContent>
 
@@ -232,7 +236,7 @@ export function PaginaPrincipal() {
               </Badge>
             </div>
             <div className="relative">
-              <SlideEvento eventos={eventosMaisAcessados} />
+              <SlideEvento eventos={eventosMaisAcessados}  autoplay={true}/>
             </div>
           </TabsContent>
 
@@ -255,7 +259,7 @@ export function PaginaPrincipal() {
               </Badge>
             </div>
             <div className="relative">
-              <SlideEvento eventos={eventosPagos} />
+              <SlideEvento eventos={eventosPagos} autoplay={true} />
             </div>
           </TabsContent>
 
@@ -275,7 +279,7 @@ export function PaginaPrincipal() {
               </Badge>
             </div>
             <div className="relative">
-              <SlideEvento eventos={eventosFuturos} />
+              <SlideEvento eventos={eventosFuturos} autoplay={true} />
             </div>
           </TabsContent>
         </Tabs>

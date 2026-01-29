@@ -35,7 +35,7 @@ export function SlideEvento({
         autoplay
           ? {
               delay,
-              disableOnInteraction: false,
+              disableOnInteraction: true,
             }
           : false
       }

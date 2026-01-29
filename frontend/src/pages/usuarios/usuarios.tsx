@@ -42,7 +42,7 @@ export function Usuarios() {
       valor: "historico",
       rotaAtiva: "/perfil/historico/impulsos",
       para: "/perfil/historico/impulsos",
-      label: "Meus Impulsos",
+      label: "Meu Impulsos",
       mostrar: !!data,
     },
   ];
