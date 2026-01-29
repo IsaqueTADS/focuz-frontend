@@ -6,7 +6,7 @@ export async function editarEvento(
   signal?: AbortSignal
 ) {
   const response = await apiUpload.put(
-    `/eventos/atualizar${eventoId}`,
+    `/eventos/atualizar/${eventoId}`,
     formData,
     {
       signal,

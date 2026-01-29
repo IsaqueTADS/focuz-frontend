@@ -78,9 +78,7 @@ export function PaginaEditarEvento() {
   // Estados do formulário
   const [local, setLocal] = React.useState<Coordenadas | undefined>();
   const [enderecoTexto, setEnderecoTexto] = React.useState<string | null>(null);
-  const [cidade, setCidade] = React.useState<
-    CidadeEstadoEvento | CidadeEstado | null
-  >(null);
+  const [cidade, setCidade] = React.useState<CidadeEstado | null>(null);
   const [cidadeId, setCidadeId] = React.useState<string>("");
   const [estadoId, setEstadoId] = React.useState<string>("");
   const [imagem, setImagem] = React.useState<ImagemState>();
@@ -89,12 +87,14 @@ export function PaginaEditarEvento() {
   const [coordenadas, setCoordenadas] = React.useState<Coordenadas | null>(
     null
   );
+  const [errorValidar, setErrorValidar] = React.useState("");
   const [dataHoraSelecionadaInicio, setDataHoraSelecionadaInicio] =
     React.useState<Date | null>(null);
   const [dataHoraSelecionadaFim, setDataHoraSelecionadaFim] =
     React.useState<Date | null>(null);
   const [valoresIniciais, setValoresIniciais] =
     React.useState<ValoresIniciais | null>(null);
+  const [atualizou, setAtualizou] = React.useState(false);
 
   // Hooks
   const tituloForm = useForm("obrigatorio");
@@ -104,13 +104,16 @@ export function PaginaEditarEvento() {
   const instagram = useForm("instagram");
   const inputFileRef = React.useRef<HTMLInputElement>(null);
 
-  const { editarEventoFetch, loading, error } = useEditarEvento();
+  const {
+    editarEventoFetch,
+    loading,
+    error: errorEditarEvento,
+  } = useEditarEvento();
   const { evento, loading: loadingEvento } = useEventoUnico({
     eventoId: eventoId || "",
   });
 
-  // Carregar dados do evento
-  React.useEffect(() => {
+  const carregarDadosEvento = React.useEffectEvent(() => {
     if (!evento || valoresIniciais) return; // Só carrega uma vez
 
     const valores: ValoresIniciais = {
@@ -142,7 +145,12 @@ export function PaginaEditarEvento() {
     instagram.setValue(valores.instagram);
 
     if (evento.cidade) {
-      setCidade(evento.cidade);
+      setCidade({
+        id: evento.cidade.id,
+        nome: evento.cidade.nome,
+        estado_id: evento.cidade.estado.id,
+        estado: evento.cidade.estado,
+      });
     }
 
     if (valores.latitude && valores.longitude) {
@@ -171,7 +179,11 @@ export function PaginaEditarEvento() {
 
     // Armazena valores iniciais para comparação
     setValoresIniciais(valores);
-  }, [evento, valoresIniciais]);
+  });
+
+  React.useEffect(() => {
+    carregarDadosEvento();
+  }, [evento]);
 
   // Buscar endereço por coordenadas
   React.useEffect(() => {
@@ -195,57 +207,43 @@ export function PaginaEditarEvento() {
 
     if (!tituloForm.value.trim()) {
       erros.push("Título é obrigatório");
+      setErrorValidar("Título é obrigatório");
       tituloForm.validate();
     }
 
     if (!descricaoForm.value.trim()) {
       erros.push("Descrição é obrigatória");
+      setErrorValidar("Descrição é obrigatória");
+
       descricaoForm.validate();
     }
 
     if (!categoria) {
       erros.push("Categoria é obrigatória");
+      setErrorValidar("Categoria é obrigatória");
     }
 
     if (!cidadeId) {
       erros.push("Cidade é obrigatória");
+      setErrorValidar("Cidade é obrigatória");
     }
 
     if (!dataHoraSelecionadaInicio) {
       erros.push("Data de início é obrigatória");
+      setErrorValidar("Data de início é obrigatória");
     }
 
     if (!dataHoraSelecionadaFim) {
       erros.push("Data de término é obrigatória");
+      setErrorValidar("Data de término é obrigatória");
     }
 
     if (!coordenadas) {
       erros.push("Localização é obrigatória");
+      setErrorValidar("Localização é obrigatória");
     }
 
     return erros.length === 0;
-  };
-
-  // Verificar se houve mudanças
-  const houveAlteracoes = (): boolean => {
-    if (!valoresIniciais) return false;
-
-    return (
-      tituloForm.value !== valoresIniciais.titulo ||
-      descricaoForm.value !== valoresIniciais.descricao ||
-      pago !== valoresIniciais.isEventoPago ||
-      categoria !== valoresIniciais.categoriaEventoId ||
-      cidadeId !== valoresIniciais.cidadeId ||
-      coordenadas?.latitude !== valoresIniciais.latitude ||
-      coordenadas?.longitude !== valoresIniciais.longitude ||
-      dataHoraSelecionadaInicio?.toISOString() !==
-        valoresIniciais.dataHoraInicio ||
-      dataHoraSelecionadaFim?.toISOString() !== valoresIniciais.dataHoraFim ||
-      telefoneForm.value !== valoresIniciais.telefone ||
-      emailForm.value !== valoresIniciais.email ||
-      instagram.value !== valoresIniciais.instagram ||
-      imagem?.arquivo instanceof File
-    );
   };
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -338,14 +336,12 @@ export function PaginaEditarEvento() {
 
     await editarEventoFetch(formData, eventoId || "");
 
-    if (!error) {
+    if (!errorEditarEvento) {
       navigate(`/eventos/${eventoId}`);
     }
   };
 
   if (loadingEvento || !evento) return <Loading />;
-
-  const formularioAlterado = houveAlteracoes();
 
   return (
     <div className="container max-w-4xl px-4 py-8 mx-auto">
@@ -485,17 +481,16 @@ export function PaginaEditarEvento() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
+              <CardDescription>
+                cidade: {evento.cidade.nome} , estado:{" "}
+                {evento.cidade.estado.nome}
+              </CardDescription>
               <Label>
                 Cidade e Estado <span className="text-destructive">*</span>
               </Label>
               <SelectEstadoCidade
-                onCidadeChange={(novaCidade) => {
-                  setCidade(novaCidade);
-                  setCidadeId(novaCidade?.id || "");
-                }}
-                className="flex flex-wrap"
-                estadoSelecionadoId={estadoId}
-                cidadeSelecionadaId={cidadeId}
+                onCidadeChange={setCidade}
+                className="flex flex-wrap gap-2"
               />
             </div>
 
@@ -726,12 +721,13 @@ export function PaginaEditarEvento() {
             <Button
               type="submit"
               className="sm:w-auto w-full"
-              disabled={!formularioAlterado}
+              disabled={!!errorValidar || !atualizou}
             >
               Salvar Alterações
             </Button>
           )}
         </div>
+        <Error>{errorEditarEvento || errorValidar}</Error>
       </form>
     </div>
   );
