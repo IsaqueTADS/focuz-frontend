@@ -89,9 +89,10 @@ export function EventoCard({ evento, size = "md" }: EventoCardProps) {
   return (
     <Card
       className={clsx(
-        "overflow-hidden rounded-2xl p-0  pb-4 gap-0",
+        "overflow-hidden rounded-2xl p-0  pb-4 gap-0 transition-transform duration-300 hover:scale-102",
         styles.card
       )}
+     
     >
       <Link to={`/eventos/${evento.id}`} className="p-0">
         <CardHeader className="p-0">

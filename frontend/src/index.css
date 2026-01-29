@@ -116,6 +116,15 @@
   --sidebar-ring: oklch(0.408 0.123 38.172);
 }
 
+@layer components {
+  .card-hover {
+    @apply transition-transform duration-300 hover:scale-[1.02];
+  }
+  .card-hover-1 {
+    @apply transition-transform duration-300 hover:scale-[1.007];
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

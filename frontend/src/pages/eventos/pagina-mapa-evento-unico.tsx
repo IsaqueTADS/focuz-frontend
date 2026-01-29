@@ -81,7 +81,7 @@ export function PaginaMapaEventoUnico() {
           </div>
 
           <div className="space-y-4">
-            <Card>
+            <Card className="card-hover">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <MapPin className="text-primary w-5 h-5" />
@@ -160,7 +160,7 @@ export function PaginaMapaEventoUnico() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="card-hover">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Calendar className="text-primary w-5 h-5" />
@@ -200,7 +200,7 @@ export function PaginaMapaEventoUnico() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="card-hover">
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
                   <div>

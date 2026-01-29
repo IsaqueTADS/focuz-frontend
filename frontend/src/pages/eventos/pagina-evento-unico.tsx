@@ -136,7 +136,7 @@ export function PaginaEventoUnico() {
           )}
         </div>
 
-        <div className="h-72 md:h-96 rounded-xl relative w-full overflow-hidden shadow-lg">
+        <div className="h-72 md:h-96 rounded-xl relative w-full overflow-hidden shadow-lg card-hover">
           <img
             src={evento?.banner_evento_url}
             alt={evento?.titulo}
@@ -159,7 +159,7 @@ export function PaginaEventoUnico() {
 
         <div className="lg:grid-cols-3 grid grid-cols-1 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <Card>
+            <Card className="card-hover">
               <CardHeader className="min-w-0">
                 <CardTitle className="min-w-0 w-full text-2xl md:text-3xl break-words whitespace-normal [overflow-wrap:anywhere]">
                   {evento?.titulo}
@@ -183,7 +183,7 @@ export function PaginaEventoUnico() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="card-hover">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Calendar className="text-primary w-5 h-5" />
@@ -233,7 +233,7 @@ export function PaginaEventoUnico() {
           </div>
 
           <div className="space-y-6">
-            <Card>
+            <Card className="card-hover">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <MapPin className="text-primary w-5 h-5" />
@@ -263,7 +263,7 @@ export function PaginaEventoUnico() {
                 </div>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="card-hover">
               <CardHeader>
                 <CardTitle>Informações de Contato</CardTitle>
                 <CardDescription>

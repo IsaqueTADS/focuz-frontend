@@ -65,7 +65,7 @@ export function PerfilUsuario() {
   return (
     <div className="lg:grid-cols-3 grid w-full grid-cols-1 gap-4">
       <Head title="Perfil" />
-      <Card className=" flex flex-col">
+      <Card className="card-hover flex flex-col">
         <CardHeader className=" pb-4">
           <div className=" flex flex-col items-center justify-center gap-4">
             <Avatar className="border-border w-30 h-30 overflow-hidden border-2 rounded-full shadow-sm">
@@ -114,7 +114,7 @@ export function PerfilUsuario() {
           </div>
         </CardContent>
       </Card>
-      <Card className="flex flex-col">
+      <Card className="card-hover flex flex-col">
         <CardHeader className="flex flex-col items-center justify-center flex-1 pb-6 space-y-3">
           <div className="text-muted-foreground flex items-center gap-2 text-xs">
             <IconeRelogio className="h-3.5 w-3.5" />
@@ -134,7 +134,7 @@ export function PerfilUsuario() {
           </p>
         </CardHeader>
       </Card>
-      <Card className="flex flex-col">
+      <Card className="card-hover flex flex-col">
         <CardContent className="flex items-center justify-center =pb-4">
           <Calendar
             mode="single"
@@ -160,7 +160,7 @@ export function PerfilUsuario() {
           />
         </CardContent>
       </Card>
-      <Card className="lg:col-span-3 col-span-1 p-5 @container/card">
+      <Card className="lg:col-span-3 col-span-1 p-5 @container/card card-hover">
         <CardHeader className="mb-3">
           <CardTitle>Eventos mais acessados</CardTitle>
           <CardDescription>

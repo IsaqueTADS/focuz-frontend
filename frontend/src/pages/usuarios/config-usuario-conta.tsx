@@ -41,7 +41,7 @@ export function ConfigUsuarioConta() {
   return (
     <div className=" container max-w-2xl p-0 pb-2 mt-0">
       <div className="space-y-6">
-        <Card>
+        <Card className="card-hover">
           <CardHeader>
             <CardTitle>Atualizar Senha</CardTitle>
             <CardDescription>
@@ -148,7 +148,7 @@ export function ConfigUsuarioConta() {
           </CardContent>
         </Card>
 
-        <Card className="border-destructive/50">
+        <Card className="border-destructive/50 card-hover">
           <CardHeader>
             <CardTitle className="text-destructive">Zona de Perigo</CardTitle>
             <CardDescription>

@@ -16,7 +16,7 @@ interface SlideEventoSProps {
   delay?: number;
 }
 
-export function SlideEventoS({
+export function SlideEvento({
   eventos,
   autoplay = false,
   delay = 2500,
@@ -55,7 +55,7 @@ export function SlideEventoS({
       className="mySwiper"
     >
       {eventos.map((evento) => (
-        <SwiperSlide key={evento.id}>
+        <SwiperSlide key={evento.id} className=" my-2">
           <EventoCard evento={evento} size="sm" />
         </SwiperSlide>
       ))}

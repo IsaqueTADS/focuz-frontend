@@ -82,7 +82,7 @@ export function ConfigUsuarioPerfil() {
   return (
     <div className=" container max-w-2xl p-0 pb-2 mt-0">
       <div className="space-y-6">
-        <Card>
+        <Card className="card-hover">
           <CardContent className="flex flex-col items-center gap-6">
             <div className="group relative">
               <Avatar className="border-border w-32 h-32 overflow-hidden rounded-full shadow-lg">
@@ -147,7 +147,7 @@ export function ConfigUsuarioPerfil() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="card-hover">
           <CardHeader>
             <CardTitle>Informações Pessoais</CardTitle>
             <CardDescription>Atualize suas informações básicas</CardDescription>
