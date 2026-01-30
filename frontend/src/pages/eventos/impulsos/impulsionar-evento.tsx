@@ -29,9 +29,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import { useEventoUnico } from "@/domains/eventos/hooks/use-evento-unico";
 import { useBuscarPlanosImpulso } from "@/domains/eventos/impulsos/hook/use-buscar-plano-impulso";
 import { useCriarImpulso } from "@/domains/eventos/impulsos/hook/use-criar-impulso";
 import Error from "@/helpers/error";
+import { formartarData, formatarDataHora } from "@/utils/formatar-data";
 
 const ImpulsionarEventos = () => {
   const [dataHoraSelecionadaInicio, setDataHoraSelecionadaInicio] =
@@ -47,6 +49,7 @@ const ImpulsionarEventos = () => {
   const [clicou, setClicou] = React.useState(false);
 
   const { eventoId } = useParams();
+  const { evento } = useEventoUnico({ eventoId: eventoId || "" });
   const { data: dataPlanoImpulso } = useBuscarPlanosImpulso();
   const {
     criarImpulsoFetch,
@@ -130,7 +133,7 @@ const ImpulsionarEventos = () => {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Card de Plano */}
-          <Card>
+          <Card className="card-hover">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Rocket className="text-primary w-5 h-5" />
@@ -168,6 +171,64 @@ const ImpulsionarEventos = () => {
                   </p>
                 </div>
               )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Calendar className="text-primary w-5 h-5" />
+                Período do Evento
+              </CardTitle>
+              <CardDescription>
+                Analise a data do evento para criar seu impulso
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent className="space-y-4">
+              <div className="bg-muted/40 grid gap-3 p-4 border rounded-lg">
+                <div className="sm:grid-cols-2 grid grid-cols-1 gap-3">
+                  {/* Início */}
+                  <div className="bg-background flex items-start gap-3 p-3 border rounded-lg">
+                    <div className="bg-primary/10 h-9 w-9 flex items-center justify-center rounded-full">
+                      <Clock className="text-primary w-4 h-4" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="text-muted-foreground text-xs">Início</p>
+                      <p className="text-sm font-semibold leading-tight">
+                        {evento?.data_hora_inicio
+                          ? formatarDataHora(evento.data_hora_inicio)
+                          : "—"}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Fim */}
+                  <div className="bg-background flex items-start gap-3 p-3 border rounded-lg">
+                    <div className="bg-primary/10 h-9 w-9 flex items-center justify-center rounded-full">
+                      <Clock className="text-primary w-4 h-4" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="text-muted-foreground text-xs">Término</p>
+                      <p className="text-sm font-semibold leading-tight">
+                        {evento?.data_hora_fim
+                          ? formatarDataHora(evento.data_hora_fim)
+                          : "—"}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* Dica/observação */}
+                <p className="text-muted-foreground text-xs">
+                  Confira se o período do impulso faz sentido com o período real
+                  do evento.
+                </p>
+              </div>
             </CardContent>
           </Card>
 

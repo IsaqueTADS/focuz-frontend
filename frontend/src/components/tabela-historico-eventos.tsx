@@ -247,10 +247,6 @@ export function TabelaHistoricoEvento() {
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="text-muted-foreground text-sm">
-            Mostrando {inicio}–{fim}
-          </span>
-
           <Pagination>
             <PaginationContent>
               <PaginationItem>

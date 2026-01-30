@@ -296,7 +296,7 @@ export function PaginaCriarEvento() {
               </Label>
               <SelectEstadoCidade
                 onCidadeChange={setCidade}
-                className="flex flex-wrap"
+                className="flex flex-wrap gap-2"
               />
             </div>
 
