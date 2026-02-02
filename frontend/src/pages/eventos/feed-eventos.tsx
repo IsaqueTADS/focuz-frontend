@@ -1,4 +1,5 @@
 import { ListFilterPlus, Search, X } from "lucide-react";
+import React from "react";
 
 import type { CidadeEstado } from "@/@types/cidades";
 import type { StatusEventos } from "@/@types/eventos";
@@ -91,6 +92,7 @@ export function FeedEventos({ usuarioId }: { usuarioId?: string }) {
       futuro: "Próximos",
       passado: "Encerrados",
       agora: "Acontecendo agora",
+      agoraFuturo: "Agora e Próximos",
     };
     return labels[status] || "Todos";
   };
