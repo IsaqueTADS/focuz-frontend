@@ -1,6 +1,8 @@
 import axios from "axios";
 import React from "react";
 
+import { deletarUsuario } from "../services/deletar-usuario";
+
 interface RetornoUseDeletarUsuario {
   loading: boolean;
   error: string | null;
@@ -19,7 +21,7 @@ export function useDeletarUsuario(): RetornoUseDeletarUsuario {
   const deletarUsuarioFetch = React.useCallback(async () => {
     try {
       setLoading(true);
-      await deletarUsuarioFetch();
+      await deletarUsuario();
       setError(null);
     } catch (err) {
       if (axios.isAxiosError(err)) {
