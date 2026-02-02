@@ -150,15 +150,6 @@ export function PaginaEditarEvento() {
       });
     }
 
-    // if (valores.latitude && valores.longitude) {
-    //   const coords = {
-    //     latitude: valores.latitude,
-    //     longitude: valores.longitude,
-    //   };
-    //   setLocal(coords);
-    //   setCoordenadas(coords);
-    // }
-
     if (valores.dataHoraInicio) {
       setDataHoraSelecionadaInicio(new Date(valores.dataHoraInicio));
     }
@@ -179,10 +170,12 @@ export function PaginaEditarEvento() {
 
   React.useEffect(() => {
     carregarDadosEvento();
+    setAtualizou(false);
   }, [evento]);
 
   React.useEffect(() => {
     if (!local) return;
+    setAtualizou(true);
     buscarEnderecoPorCoordenadas(local.latitude, local.longitude)
       .then((endereco) => setEnderecoTexto(endereco.enderecoCompleto ?? null))
       .catch(() => setEnderecoTexto(null));
@@ -190,7 +183,7 @@ export function PaginaEditarEvento() {
 
   React.useEffect(() => {
     if (!cidade) return;
-    setCidadeId(cidade.id)
+    setCidadeId(cidade.id);
     setLocal(undefined);
     setEnderecoTexto(null);
     buscarCoordenadasCidade(cidade.nome, cidade.estado.nome).then((res) => {
@@ -274,11 +267,6 @@ export function PaginaEditarEvento() {
       setErrorValidar("Data de término é obrigatória");
     }
 
-    if (!coordenadas) {
-      erros.push("Localização é obrigatória");
-      setErrorValidar("Localização é obrigatória");
-    }
-
     return erros.length === 0;
   };
 
@@ -338,11 +326,11 @@ export function PaginaEditarEvento() {
       formData.append("dataHoraFim", dataHoraSelecionadaFim!.toISOString());
     }
 
-    if (coordenadas?.latitude !== valoresIniciais.latitude) {
+    if (coordenadas?.latitude) {
       formData.append("latitude", coordenadas!.latitude.toString());
     }
 
-    if (coordenadas?.longitude !== valoresIniciais.longitude) {
+    if (coordenadas?.longitude) {
       formData.append("longitude", coordenadas!.longitude.toString());
     }
 
@@ -374,6 +362,8 @@ export function PaginaEditarEvento() {
       navigate(`/eventos/${eventoId}`);
     }
   };
+
+  console.log("atualizou?: ", atualizou);
 
   if (loadingEvento || !evento) return <Loading />;
 
@@ -510,9 +500,9 @@ export function PaginaEditarEvento() {
           <CardHeader>
             <CardTitle>Localização do Evento</CardTitle>
             <CardDescription>
-              Selecione onde o evento acontecerá <br/>
-               Caso você não selecione um novo
-              endereço, o endereço atual continuará sendo usado.
+              Selecione onde o evento acontecerá <br />
+              Caso você não selecione um novo endereço, o endereço atual
+              continuará sendo usado.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
