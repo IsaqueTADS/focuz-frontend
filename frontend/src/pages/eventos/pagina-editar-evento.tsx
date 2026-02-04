@@ -189,7 +189,6 @@ export function PaginaEditarEvento() {
     setCidadeId(cidade.id);
     setLocal(undefined);
     setEnderecoTexto(null);
-    console.log(cidade);
     buscarCoordenadasCidade(cidade.nome, cidade.estado.nome).then((res) => {
       setCoordenadas(res ?? null);
     });
@@ -365,7 +364,6 @@ export function PaginaEditarEvento() {
     }
   };
 
-  console.log(local)
 
   if (loadingEvento || !evento) return <Loading />;
 
