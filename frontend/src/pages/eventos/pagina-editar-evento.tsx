@@ -335,7 +335,7 @@ export function PaginaEditarEvento() {
     }
 
     if (local?.longitude) {
-      formData.append("longitude", coordenadas!.longitude.toString());
+      formData.append("longitude", local!.longitude.toString());
     }
 
     if (categoria !== valoresIniciais.categoriaEventoId) {
@@ -365,7 +365,7 @@ export function PaginaEditarEvento() {
     }
   };
 
-  console.log(coordenadas)
+  console.log(local)
 
   if (loadingEvento || !evento) return <Loading />;
 
