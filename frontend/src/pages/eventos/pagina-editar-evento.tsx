@@ -135,11 +135,6 @@ export function PaginaEditarEvento() {
     descricaoForm.setValue(valores.descricao);
     setPago(valores.isEventoPago);
     setCategoria(valores.categoriaEventoId);
-    setCidadeId(valores.cidadeId);
-    setEstadoId(valores.estadoId);
-    telefoneForm.setValue(valores.telefone);
-    emailForm.setValue(valores.email);
-    instagram.setValue(valores.instagram);
 
     if (evento.cidade) {
       setCidade({
@@ -148,6 +143,14 @@ export function PaginaEditarEvento() {
         estado_id: evento.cidade.estado.id,
         estado: evento.cidade.estado,
       });
+    }
+    setEstadoId("");
+    telefoneForm.setValue(valores.telefone);
+    emailForm.setValue(valores.email);
+    instagram.setValue(valores.instagram);
+
+    if (evento.cidade) {
+      setCidade(null);
     }
 
     if (valores.dataHoraInicio) {
@@ -186,6 +189,7 @@ export function PaginaEditarEvento() {
     setCidadeId(cidade.id);
     setLocal(undefined);
     setEnderecoTexto(null);
+    console.log(cidade);
     buscarCoordenadasCidade(cidade.nome, cidade.estado.nome).then((res) => {
       setCoordenadas(res ?? null);
     });
@@ -326,11 +330,11 @@ export function PaginaEditarEvento() {
       formData.append("dataHoraFim", dataHoraSelecionadaFim!.toISOString());
     }
 
-    if (coordenadas?.latitude) {
-      formData.append("latitude", coordenadas!.latitude.toString());
+    if (local?.latitude) {
+      formData.append("latitude", local!.latitude.toString());
     }
 
-    if (coordenadas?.longitude) {
+    if (local?.longitude) {
       formData.append("longitude", coordenadas!.longitude.toString());
     }
 
@@ -356,14 +360,12 @@ export function PaginaEditarEvento() {
 
     const error = await editarEventoFetch(formData, eventoId || "");
 
-    console.log(error);
-
     if (!error) {
       navigate(`/eventos/${eventoId}`);
     }
   };
 
-  console.log("atualizou?: ", atualizou);
+  console.log(coordenadas)
 
   if (loadingEvento || !evento) return <Loading />;
 
@@ -508,8 +510,8 @@ export function PaginaEditarEvento() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <CardDescription>
-                cidade: {evento.cidade.nome} , estado:{" "}
-                {evento.cidade.estado.nome}
+                Estado: {evento.cidade.estado.nome}, Cidade:{" "}
+                {evento.cidade.nome}
               </CardDescription>
               <Label>
                 Cidade e Estado <span className="text-destructive">*</span>

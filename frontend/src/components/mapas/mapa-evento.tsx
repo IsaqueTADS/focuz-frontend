@@ -155,7 +155,7 @@ export function MapaEvento({
           <div className="flex-1 min-h-0 overflow-hidden border rounded-lg">
             <MapContainer
               center={[centro.latitude, centro.longitude]}
-              zoom={13}
+              zoom={30}
               className="w-full h-full"
             >
               <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
