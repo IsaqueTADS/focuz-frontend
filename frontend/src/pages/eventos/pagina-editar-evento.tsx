@@ -135,6 +135,11 @@ export function PaginaEditarEvento() {
     descricaoForm.setValue(valores.descricao);
     setPago(valores.isEventoPago);
     setCategoria(valores.categoriaEventoId);
+    setCidadeId(valores.cidadeId);
+    setEstadoId(valores.estadoId);
+    telefoneForm.setValue(valores.telefone);
+    emailForm.setValue(valores.email);
+    instagram.setValue(valores.instagram);
 
     if (evento.cidade) {
       setCidade({
@@ -143,14 +148,6 @@ export function PaginaEditarEvento() {
         estado_id: evento.cidade.estado.id,
         estado: evento.cidade.estado,
       });
-    }
-    setEstadoId("");
-    telefoneForm.setValue(valores.telefone);
-    emailForm.setValue(valores.email);
-    instagram.setValue(valores.instagram);
-
-    if (evento.cidade) {
-      setCidade(null);
     }
 
     if (valores.dataHoraInicio) {
@@ -329,12 +326,12 @@ export function PaginaEditarEvento() {
       formData.append("dataHoraFim", dataHoraSelecionadaFim!.toISOString());
     }
 
-    if (local?.latitude) {
-      formData.append("latitude", local!.latitude.toString());
+    if (coordenadas?.latitude) {
+      formData.append("latitude", coordenadas!.latitude.toString());
     }
 
-    if (local?.longitude) {
-      formData.append("longitude", local!.longitude.toString());
+    if (coordenadas?.longitude) {
+      formData.append("longitude", coordenadas!.longitude.toString());
     }
 
     if (categoria !== valoresIniciais.categoriaEventoId) {
@@ -359,11 +356,14 @@ export function PaginaEditarEvento() {
 
     const error = await editarEventoFetch(formData, eventoId || "");
 
+    console.log(error);
+
     if (!error) {
       navigate(`/eventos/${eventoId}`);
     }
   };
 
+  console.log("atualizou?: ", atualizou);
 
   if (loadingEvento || !evento) return <Loading />;
 
@@ -508,8 +508,8 @@ export function PaginaEditarEvento() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <CardDescription>
-                Estado: {evento.cidade.estado.nome}, Cidade:{" "}
-                {evento.cidade.nome}
+                cidade: {evento.cidade.nome} , estado:{" "}
+                {evento.cidade.estado.nome}
               </CardDescription>
               <Label>
                 Cidade e Estado <span className="text-destructive">*</span>
